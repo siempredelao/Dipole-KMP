@@ -26,3 +26,37 @@ jobs:
             --title "$TAG" \
             --generate-notes \
             --verify-tag
+
+  # Each installer format can only be built on its own OS, so one job per OS builds its
+  # package and attaches it to the release created above.
+  installers:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            task: packageReleaseDeb
+            files: composeApp/build/compose/binaries/main-release/deb/*.deb
+          - os: macos-latest
+            task: packageReleaseDmg
+            files: composeApp/build/compose/binaries/main-release/dmg/*.dmg
+          - os: windows-latest
+            task: packageReleaseMsi
+            files: composeApp/build/compose/binaries/main-release/msi/*.msi
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the installer
+        run: ./gradlew :composeApp:${{ matrix.task }} --no-daemon
+      - name: Attach it to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release upload "$TAG" ${{ matrix.files }} --repo "$GITHUB_REPOSITORY" --clobber

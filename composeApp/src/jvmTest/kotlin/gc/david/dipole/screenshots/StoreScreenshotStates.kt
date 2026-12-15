@@ -39,7 +39,7 @@ import gc.david.dipole.ui.GameUiState
 internal object StoreScreenshotStates {
 
     /**
-     * A game against the computer with White to move. White has just played e1 to h4 and the
+     * A game against the computer with White to move. White has just played e1 to g3 and the
      * computer answered c7 to b6, so Undo is on and the last move is marked.
      */
     val midGame: GameSession = play(
@@ -53,7 +53,7 @@ internal object StoreScreenshotStates {
             ),
             toMove = Player.White,
         ),
-        Move(Square(0, 4), Direction.NorthEast, 3),
+        Move(Square(0, 4), Direction.NorthEast, 2),
         Move(Square(6, 2), Direction.SouthWest, 1),
     )
 

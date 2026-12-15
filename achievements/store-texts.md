@@ -1,4 +1,4 @@
-# Achievement texts for the stores
+# Achievement and leaderboard texts for the stores
 
 Paste these into Play Console (Play Games Services → Achievements) and App Store Connect (Game Center → Achievements). The stores show them, not the app.
 
@@ -217,3 +217,27 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Stamgäst | Besegra datorn 10 gånger. |
 | Dipole-mästare | Besegra datorn 50 gånger. |
 | AI-bedragare | Besegra datorn med bara de drag som Tips föreslår. |
+
+# Leaderboard texts for the stores
+
+One leaderboard, entered when the player beats the computer on Hard with no hint or undo; the score is the number of moves they took, so smaller is better. Paste these into Play Console (Play Games Services → Leaderboards) and App Store Connect (Game Center → Leaderboards). The icon is `art/leaderboards/png/fastest_hard_win.png`.
+
+| Key | Play name (`leaderboard_<key>` in games-ids.xml) | Apple ID | Order | Score format |
+|---|---|---|---|---|
+| `fastest_hard_win` | Fastest Hard win | `gc.david.dipole.leaderboard_fastest_hard_win` | Smaller is better (Apple: low to high) | Integer, no decimals |
+
+Name the English leaderboard exactly as above: Play turns the name into the resource name ("Fastest Hard win" → `leaderboard_fastest_hard_win`), which the app looks up. Like the achievements, the names avoid commas, and the difficulty is written the way the app writes it.
+
+| Locale | Name |
+|---|---|
+| en-US | Fastest Hard win |
+| es-ES | Victoria más rápida en Difícil |
+| fr-FR | Victoire la plus rapide en Difficile |
+| it-IT | Vittoria più veloce in Difficile |
+| pt-BR | Vitória mais rápida no Difícil |
+| de-DE | Schnellster Sieg auf Schwer |
+| pl-PL | Najszybsza wygrana na Trudnym |
+| tr-TR | Zor seviyede en hızlı galibiyet |
+| da-DK | Hurtigste sejr på Svær |
+| no-NO | Raskeste seier på Vanskelig |
+| sv-SE | Snabbaste segern på Svår |

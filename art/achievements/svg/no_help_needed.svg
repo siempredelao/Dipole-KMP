@@ -4,5 +4,5 @@
 <circle cx="256" cy="262" r="210" fill="#8A5A00" opacity="0.5"/>
 <circle cx="256" cy="256" r="210" fill="#8A5A00"/><circle cx="256" cy="256" r="192" fill="url(#m)"/>
 <circle cx="256" cy="256" r="172" fill="none" stroke="#8A5A00" stroke-width="4" opacity="0.6"/>
-<path d="M256 150a70 70 0 0 0-40 128v30h80v-30a70 70 0 0 0-40-128z" fill="#F5F0E6" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 340h64" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 166l180 180" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#C0392B" stroke-width="18"/>
+<path d="M256 150a70 70 0 0 0-40 128v30h80v-30a70 70 0 0 0-40-128z" fill="#F5F0E6" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 340h64" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 166l180 180" stroke="#2B1A0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

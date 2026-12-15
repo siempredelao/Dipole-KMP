@@ -27,6 +27,7 @@ import platform.GameKit.GKGameCenterViewControllerStateAchievements
 import platform.GameKit.GKGameCenterViewControllerStateLeaderboards
 import platform.GameKit.GKLeaderboard
 import platform.GameKit.GKLocalPlayer
+import platform.GameKit.authenticateHandler
 import platform.UIKit.UIApplication
 import platform.UIKit.UISceneActivationStateForegroundActive
 import platform.UIKit.UIViewController

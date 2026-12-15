@@ -136,8 +136,8 @@ covers this implementation only.
 
 ### Signed release for Google Play
 
-Put the upload key's details in `keystore.properties` at the project root (it is git-ignored, as
-are `*.jks` and `*.keystore` files). `storeFile` is relative to the project root:
+Put the upload key's details in `androidApp/keystore.properties` (it is git-ignored, as
+are `*.jks` and `*.keystore` files). `storeFile` is relative to `androidApp/` (an absolute path works too):
 
 ```properties
 storeFile=dipole-upload.jks

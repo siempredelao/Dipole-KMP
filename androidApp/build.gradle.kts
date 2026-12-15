@@ -25,9 +25,9 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
-// The upload key for Google Play, kept out of git in keystore.properties at the project root
+// The upload key for Google Play, kept out of git in androidApp/keystore.properties
 // (storeFile, storePassword, keyAlias, keyPassword). Without it, release builds come out unsigned.
-val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystorePropertiesFile = file("keystore.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) keystorePropertiesFile.inputStream().use { load(it) }
 }
@@ -47,7 +47,7 @@ android {
     signingConfigs {
         if (keystorePropertiesFile.exists()) {
             create("release") {
-                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")

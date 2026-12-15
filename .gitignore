@@ -15,3 +15,6 @@ Pods/
 keystore.properties
 *.jks
 *.keystore
+
+# Release bundle and R8 mapping written by the signed release build
+androidApp/release/

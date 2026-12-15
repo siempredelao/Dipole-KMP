@@ -1,4 +1,4 @@
-// Draws the 13 achievement icons as SVG. Render to PNG with render.mjs (scratch tool, Playwright).
+// Draws the 13 achievement icons and the leaderboard icons as SVG. Render to PNG with render.mjs (scratch tool, Playwright).
 import fs from 'fs';
 const here = new URL('.', import.meta.url).pathname;
 
@@ -30,12 +30,19 @@ const glyphs = {
   ai_impostor: ['gold', `<path d="M256 150v-20" ${s}/><circle cx="256" cy="124" r="12" fill="${amber}" ${s} stroke-width="6"/><rect x="166" y="160" width="180" height="150" rx="34" fill="#B8C4CE" ${s}/><path d="M184 214h144v34h-144z" fill="${ink}"/><path d="M206 280q50 -24 100 0q-50 14 -100 0z" fill="${ink}"/><path d="M200 330h112v40h-112z" fill="#B8C4CE" ${s}/>`],
 };
 
+// Leaderboard icons, drawn the same way but kept in ../leaderboards. `line` is the outline with a width.
+const line = (w) => `stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const leaderboardGlyphs = {
+  fastest_hard_win: ['gold', `<path d="M236 148h40v26h-40z" fill="${ink}"/><path d="M340 178l22 -22" ${line(18)}/><circle cx="256" cy="288" r="104" fill="${light}" ${line(10)}/><path d="M256 288v-84a84 84 0 0 1 72 42z" fill="${amber}"/><path d="M256 288l62 -36" ${line(14)}/><circle cx="256" cy="288" r="12" fill="${ink}"/><path d="M256 196v18M256 362v18M164 288h18M330 288h18" ${line(8)}/>`],
+};
+
 // Light/dark board squares behind a medal, matching the app icon.
 const board = Array.from({ length: 64 }, (_, i) => (i % 8 + (i >> 3)) % 2 ? `<rect x="${(i % 8) * 64}" y="${(i >> 3) * 64}" width="64" height="64"/>` : '').join('');
-fs.mkdirSync(here + 'svg', { recursive: true });
-for (const [key, [tier, art]] of Object.entries(glyphs)) {
-  const [hi, mid, lo] = tiers[tier];
-  fs.writeFileSync(`${here}svg/${key}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+const write = (dir, glyphSet) => {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [key, [tier, art]] of Object.entries(glyphSet)) {
+    const [hi, mid, lo] = tiers[tier];
+    fs.writeFileSync(`${dir}/${key}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs><radialGradient id="m" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${mid}"/></radialGradient></defs>
 <rect width="512" height="512" fill="#EBD3A8"/><g fill="#7A4E2D">${board}</g>
 <circle cx="256" cy="262" r="210" fill="${lo}" opacity="0.5"/>
@@ -43,4 +50,7 @@ for (const [key, [tier, art]] of Object.entries(glyphs)) {
 <circle cx="256" cy="256" r="172" fill="none" stroke="${lo}" stroke-width="4" opacity="0.6"/>
 ${art}
 </svg>`);
-}
+  }
+};
+write(here + 'svg', glyphs);
+write(here + '../leaderboards/svg', leaderboardGlyphs);

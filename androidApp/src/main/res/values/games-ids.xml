@@ -38,4 +38,6 @@
     <string name="achievement_regular" translatable="false">CgkIwcXg6cYfEAIQAw</string>
     <string name="achievement_dipole_master" translatable="false">CgkIwcXg6cYfEAIQDA</string>
     <string name="achievement_ai_impostor" translatable="false">CgkIwcXg6cYfEAIQCw</string>
+
+    <string name="leaderboard_fastest_hard_win" translatable="false">CgkIwcXg6cYfEAIQDw</string>
 </resources>

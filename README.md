@@ -109,6 +109,18 @@ once the player is signed in, so nothing is lost while signed out.
   Connect IDs are `gc.david.dipole.<key>`.
 - Desktop and web have no achievements.
 
+## Leaderboards
+
+One leaderboard so far: **Fastest Hard win**, the number of moves you took to beat the computer on
+Hard with no hints or undo (smaller is better). `LeaderboardRules` decides what a finished game
+scores, and `AchievementTracker` sends only new personal bests, plus the best again after signing in.
+The "Leaderboards" menu entry shows once the service has the leaderboard set up.
+
+- **Android:** create the leaderboard in Play Console (Play Games Services > Leaderboards, "smaller is
+  better", no decimals) and add its ID to `games-ids.xml` as `leaderboard_fastest_hard_win`.
+- **iOS:** create it in App Store Connect with the ID `gc.david.dipole.leaderboard_fastest_hard_win`,
+  ascending order.
+
 ## Credits
 
 Dipole was designed by Mark Steere. Copyright © May 2007 by Mark Steere.

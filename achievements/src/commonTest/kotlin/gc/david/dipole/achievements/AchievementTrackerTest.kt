@@ -46,6 +46,10 @@ class AchievementTrackerTest {
         override fun unlock(achievement: Achievement) { unlocked += achievement }
         override fun setProgress(achievement: Achievement, steps: Int) { progress[achievement] = steps }
         override fun showAchievements() = Unit
+        override val hasLeaderboards = true
+        val scores = mutableListOf<Int>()
+        override fun submitScore(leaderboard: Leaderboard, score: Int) { scores += score }
+        override fun showLeaderboards() = Unit
     }
 
     private val settings = MapSettings()
@@ -53,10 +57,14 @@ class AchievementTrackerTest {
     private val tracker = AchievementTracker(store)
     private val client = RecordingClient()
 
-    private fun finishedGame(mode: GameMode = GameMode.VsComputer, humanSide: Player = Player.White): FinishedGame {
+    private fun finishedGame(
+        mode: GameMode = GameMode.VsComputer,
+        humanSide: Player = Player.White,
+        difficulty: Difficulty = Difficulty.Easy,
+    ): FinishedGame {
         val start = GameState(mapOf(Square(2, 2) to Stack(Player.White, 1), Square(3, 3) to Stack(Player.Black, 1)), Player.White)
         val session = GameSessions.play(
-            GameSessions.new(mode, Difficulty.Easy, start, humanSide),
+            GameSessions.new(mode, difficulty, start, humanSide),
             Move(Square(2, 2), Direction.NorthEast, 1),
         )
         return FinishedGame(session, usedHint = false, usedUndo = false, hintedMoves = emptySet())
@@ -104,6 +112,29 @@ class AchievementTrackerTest {
 
         assertTrue(client.unlocked.containsAll(listOf(Achievement.FirstSteps, Achievement.FirstVictory)))
         assertEquals(1, client.progress[Achievement.DipoleMaster])
+    }
+
+    @Test
+    fun aHardWinEntersTheLeaderboardOnlyWhenItIsANewBest() {
+        tracker.attach(client)
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Easy))
+        assertTrue(client.scores.isEmpty())
+
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
+
+        assertEquals(listOf(1), client.scores)
+        assertEquals(1, store.bestHardWinMoves)
+    }
+
+    @Test
+    fun theBestScoreIsSentOnceSignedIn() {
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
+        tracker.attach(client)
+        assertTrue(client.scores.isEmpty())
+
+        client.signIn!!()
+        assertEquals(listOf(1), client.scores)
     }
 
     @Test

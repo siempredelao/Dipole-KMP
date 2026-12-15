@@ -24,6 +24,8 @@ package gc.david.dipole.achievements
 import platform.GameKit.GKAccessPoint
 import platform.GameKit.GKAchievement
 import platform.GameKit.GKGameCenterViewControllerStateAchievements
+import platform.GameKit.GKGameCenterViewControllerStateLeaderboards
+import platform.GameKit.GKLeaderboard
 import platform.GameKit.GKLocalPlayer
 import platform.UIKit.UIApplication
 import platform.UIKit.UISceneActivationStateForegroundActive
@@ -31,8 +33,8 @@ import platform.UIKit.UIViewController
 import platform.UIKit.UIWindowScene
 
 /**
- * Apple's Game Center. The achievement IDs are [Achievement.appleId], created with the same IDs in App
- * Store Connect. If the player isn't signed in to Game Center, nothing is reported.
+ * Apple's Game Center. The achievement and leaderboard IDs are [Achievement.appleId] and
+ * [Leaderboard.appleId], created with the same IDs in App Store Connect. If the player isn't signed in to Game Center, nothing is reported.
  */
 class GameCenterAchievementsClient : AchievementsClient {
 
@@ -59,6 +61,23 @@ class GameCenterAchievementsClient : AchievementsClient {
 
     override fun showAchievements() {
         GKAccessPoint.shared.triggerAccessPointWithState(GKGameCenterViewControllerStateAchievements) {}
+    }
+
+    override val hasLeaderboards = true
+
+    override fun submitScore(leaderboard: Leaderboard, score: Int) {
+        if (!player.authenticated) return
+        GKLeaderboard.submitScore(
+            score = score.toLong(),
+            context = 0u,
+            player = player,
+            leaderboardIDs = listOf(leaderboard.appleId),
+            completionHandler = {},
+        )
+    }
+
+    override fun showLeaderboards() {
+        GKAccessPoint.shared.triggerAccessPointWithState(GKGameCenterViewControllerStateLeaderboards) {}
     }
 
     private fun report(achievement: Achievement, percent: Double) {

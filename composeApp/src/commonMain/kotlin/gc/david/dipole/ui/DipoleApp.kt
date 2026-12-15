@@ -93,6 +93,7 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onSettingsAction = settingsViewModel::onAction,
                     onRulesClick = { navController.navigate(RulesRoute) },
                     onAchievementsClick = if (achievements.isAvailable) achievements::showAchievements else null,
+                    onLeaderboardsClick = if (achievements.hasLeaderboards) achievements::showLeaderboards else null,
                 )
             }
 

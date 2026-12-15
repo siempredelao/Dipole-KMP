@@ -69,7 +69,7 @@ object AchievementRules {
         Achievement.entries.mapNotNull { a -> a.steps?.let { a to minOf(totals.winsVsComputer, it) } }.toMap()
 
     /** Indexes in the session's moves of the moves [player] made. */
-    private fun humanMoves(game: FinishedGame, player: Player): List<Int> =
+    internal fun humanMoves(game: FinishedGame, player: Player): List<Int> =
         game.session.moves.indices.filter { game.session.positions[it].toMove == player }
 
     /** The biggest enemy stack [player] took in one move. */

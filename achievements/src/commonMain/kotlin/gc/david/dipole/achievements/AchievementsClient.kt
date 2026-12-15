@@ -38,6 +38,15 @@ interface AchievementsClient {
     /** Opens the service's own achievements screen. */
     fun showAchievements()
 
+    /** False until the service has the leaderboards set up, which hides the Leaderboards menu entry. */
+    val hasLeaderboards: Boolean
+
+    /** Enters [score] in [leaderboard]; the service keeps the player's best one. */
+    fun submitScore(leaderboard: Leaderboard, score: Int)
+
+    /** Opens the service's own leaderboards screen. */
+    fun showLeaderboards()
+
     /** For platforms without a game service, previews and tests. */
     object None : AchievementsClient {
         override val isAvailable = false
@@ -45,5 +54,8 @@ interface AchievementsClient {
         override fun unlock(achievement: Achievement) = Unit
         override fun setProgress(achievement: Achievement, steps: Int) = Unit
         override fun showAchievements() = Unit
+        override val hasLeaderboards = false
+        override fun submitScore(leaderboard: Leaderboard, score: Int) = Unit
+        override fun showLeaderboards() = Unit
     }
 }

@@ -29,8 +29,9 @@ import gc.david.dipole.game.GameMode
  * earned, keeps it on the device and reports it to the [AchievementsClient] in use.
  *
  * The client belongs to the current screen (on Android, the Activity), so the app [attach]es it. Once
- * the player is signed in, everything earned so far is sent again: the stores ignore repeats, and this
- * catches up on anything earned while signed out or before the store was set up.
+ * the player is signed in, everything earned so far, and the best leaderboard score, is sent again: the
+ * stores ignore repeats, and this catches up on anything earned while signed out or before the store
+ * was set up.
  */
 class AchievementTracker(
     private val store: AchievementStore,
@@ -59,6 +60,16 @@ class AchievementTracker(
             AchievementRules.progress(store.totals).forEach { (achievement, steps) -> client.setProgress(achievement, steps) }
         }
         earn(AchievementRules.earned(game, store.totals))
+        LeaderboardRules.fastestHardWin(game)?.let(::enterFastestHardWin)
+    }
+
+    /** Only a new best is worth sending: the services keep the player's best score themselves. */
+    private fun enterFastestHardWin(moves: Int) {
+        val best = store.bestHardWinMoves
+        if (best != null && moves >= best) return
+
+        store.bestHardWinMoves = moves
+        client.submitScore(Leaderboard.FastestHardWin, moves)
     }
 
     private fun earn(achievements: Set<Achievement>) {
@@ -72,5 +83,6 @@ class AchievementTracker(
     private fun sendAll(client: AchievementsClient) {
         store.earned.filter { it.steps == null }.forEach(client::unlock)
         AchievementRules.progress(store.totals).forEach { (achievement, steps) -> client.setProgress(achievement, steps) }
+        store.bestHardWinMoves?.let { client.submitScore(Leaderboard.FastestHardWin, it) }
     }
 }

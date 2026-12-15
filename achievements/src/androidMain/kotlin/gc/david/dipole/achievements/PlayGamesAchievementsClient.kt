@@ -28,7 +28,8 @@ import com.google.android.gms.games.PlayGamesSdk
 
 /**
  * Google Play Games. The IDs come from `games-ids.xml`, exported from Play Console into the app's
- * resources: `game_services_project_id` and one `achievement_<key>` string per [Achievement]. Play
+ * resources: `game_services_project_id`, one `achievement_<key>` string per [Achievement] and one
+ * `leaderboard_<key>` string per [Leaderboard]. Play
  * signs the player in silently; without a Play Games profile the reports are simply dropped.
  */
 class PlayGamesAchievementsClient private constructor(
@@ -62,13 +63,33 @@ class PlayGamesAchievementsClient private constructor(
         }
     }
 
+    // Shown only once the leaderboard is in games-ids.xml; until then the menu entry stays hidden.
+    override val hasLeaderboards get() = idOf(Leaderboard.FastestHardWin) != null
+
+    override fun submitScore(leaderboard: Leaderboard, score: Int) {
+        val id = idOf(leaderboard) ?: return
+        PlayGames.getLeaderboardsClient(activity).submitScore(id, score.toLong())
+    }
+
+    override fun showLeaderboards() {
+        PlayGames.getLeaderboardsClient(activity).allLeaderboardsIntent.addOnSuccessListener { intent ->
+            @Suppress("DEPRECATION")
+            activity.startActivityForResult(intent, SHOW_LEADERBOARDS_REQUEST)
+        }
+    }
+
     /** The Play ID for [achievement], or null until it's in `games-ids.xml`. */
     private fun idOf(achievement: Achievement): String? =
         activity.stringResource("achievement_${achievement.key}")
 
+    /** The Play ID for [leaderboard], or null until it's in `games-ids.xml`. */
+    private fun idOf(leaderboard: Leaderboard): String? =
+        activity.stringResource("leaderboard_${leaderboard.key}")
+
     companion object {
 
         private const val SHOW_ACHIEVEMENTS_REQUEST = 9_001
+        private const val SHOW_LEADERBOARDS_REQUEST = 9_002
 
         /** Play Games for [activity], or [AchievementsClient.None] until the app has a Play Games project ID. */
         fun createOrNone(activity: Activity): AchievementsClient =

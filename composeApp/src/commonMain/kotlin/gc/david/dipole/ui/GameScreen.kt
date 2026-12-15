@@ -98,6 +98,7 @@ import gc.david.dipole.resources.hint_pick_stack
 import gc.david.dipole.resources.hint_thinking
 import gc.david.dipole.resources.ic_info
 import gc.david.dipole.resources.ic_settings
+import gc.david.dipole.resources.leaderboards
 import gc.david.dipole.resources.load_game_title
 import gc.david.dipole.resources.new_game
 import gc.david.dipole.resources.play_again
@@ -146,6 +147,7 @@ fun GameScreen(
     onRulesClick: () -> Unit,
     /** Opens the platform's achievements screen; null where there is none, which hides the menu entry. */
     onAchievementsClick: (() -> Unit)? = null,
+    onLeaderboardsClick: (() -> Unit)? = null,
 ) {
     val session = uiState.session
     val state = uiState.state
@@ -185,7 +187,7 @@ fun GameScreen(
                         )
                     }
                 }
-                SettingsMenu(uiState, settings, onAction, onSettingsAction, onAchievementsClick, Modifier.align(Alignment.CenterEnd))
+                SettingsMenu(uiState, settings, onAction, onSettingsAction, onAchievementsClick, onLeaderboardsClick, Modifier.align(Alignment.CenterEnd))
             }
             Text(
                 modeLabel(session.mode, session.difficulty),
@@ -338,6 +340,7 @@ private fun SettingsMenu(
     onAction: (GameAction) -> Unit,
     onSettingsAction: (SettingsAction) -> Unit,
     onAchievementsClick: (() -> Unit)?,
+    onLeaderboardsClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier) {
@@ -380,7 +383,7 @@ private fun SettingsMenu(
             )
 
             val storePage = remember { StoreLinks.storePageUrl(DIPOLE_IN_STORES) }
-            if (onAchievementsClick != null || storePage != null) HorizontalDivider()
+            if (onAchievementsClick != null || onLeaderboardsClick != null || storePage != null) HorizontalDivider()
 
             if (onAchievementsClick != null) {
                 DropdownMenuItem(
@@ -388,6 +391,16 @@ private fun SettingsMenu(
                     onClick = {
                         onAction(GameAction.MenuDismissed)
                         onAchievementsClick()
+                    },
+                )
+            }
+
+            if (onLeaderboardsClick != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.leaderboards)) },
+                    onClick = {
+                        onAction(GameAction.MenuDismissed)
+                        onLeaderboardsClick()
                     },
                 )
             }

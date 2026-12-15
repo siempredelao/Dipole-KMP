@@ -107,6 +107,8 @@ compose.resources {
 compose.desktop {
     application {
         mainClass = "gc.david.dipole.MainKt"
+        // Read by AppVersion.jvm.kt.
+        jvmArgs += "-Ddipole.version=${libs.versions.android.versionName.get()}"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Dipole"
@@ -129,4 +131,11 @@ tasks.register<JavaExec>("storeScreenshots") {
     classpath(jvmTest.output.allOutputs, jvmTest.runtimeDependencyFiles ?: files())
     mainClass = "gc.david.dipole.screenshots.StoreScreenshotsKt"
     args(layout.buildDirectory.dir("store-screenshots").get().asFile.path)
+}
+
+// Puts the version in the web page, where AppVersion.wasmJs.kt reads it.
+tasks.named<ProcessResources>("wasmJsProcessResources") {
+    val version = libs.versions.android.versionName.get()
+    inputs.property("version", version)
+    filesMatching("index.html") { expand("version" to version) }
 }

@@ -146,6 +146,12 @@ covers this implementation only.
 | Web      | `./gradlew :composeApp:wasmJsBrowserDevelopmentRun` |
 | iOS      | Open `iosApp/iosApp.xcodeproj` in Xcode and run (set your team in `iosApp/Configuration/Config.xcconfig`) |
 
+### App version
+
+`android-versionName` and `android-versionCode` in `gradle/libs.versions.toml` set the version on every
+platform; nothing else needs changing for a release. `appVersion()` reads it back from the running app.
+On iOS the "Set Version" build phase (`iosApp/Configuration/set-version.sh`) copies both into the app.
+
 ### Signed release for Google Play
 
 Put the upload key's details in `androidApp/keystore.properties` (it is git-ignored, as

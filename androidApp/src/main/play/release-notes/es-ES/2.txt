@@ -1,0 +1,4 @@
+• 13 logros con Google Play Juegos
+• Botón «¿Nueva partida?» al terminar una partida
+• Las blancas empiezan ahora en e1, como en las reglas de Mark Steere
+• Valora Dipole desde el menú

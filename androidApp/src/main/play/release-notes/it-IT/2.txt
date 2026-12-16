@@ -1,0 +1,4 @@
+• 13 obiettivi con Google Play Giochi
+• Pulsante "Nuova partita?" alla fine di una partita
+• Il bianco ora parte da e1, come nelle regole di Mark Steere
+• Valuta Dipole dal menu

@@ -185,10 +185,13 @@ the bundle is built unsigned. Release builds are shrunk with R8 (rules in
 readable crash stack traces. Raise `android-versionCode` in `gradle/libs.versions.toml` before
 each upload; Google Play rejects a code it has already seen.
 
+`scripts/upload_release.sh` builds the bundle and uploads it to open testing: see
+[RELEASING.md](RELEASING.md).
+
 ### Google Play listing
 
-The store texts and graphics live in `androidApp/src/main/play`, laid out the way Gradle Play
-Publisher expects in case uploads are automated later:
+The store texts and graphics live in `androidApp/src/main/play`. Only the release notes are uploaded
+by a script; the listing goes in by hand in Play Console:
 
 - `listings/<language>/title.txt`, `short-description.txt` and `full-description.txt` for each
   of the 11 languages (Play's limits: 30, 80 and 4000 characters).
@@ -196,6 +199,7 @@ Publisher expects in case uploads are automated later:
   `listings/en-US/graphics/feature-graphic/feature-graphic.png` (1024 × 500). Play shows the
   English graphics for every language. The icon is `art/app-icon.svg` cropped like the iOS icon;
   the feature graphic is drawn by `art/feature-graphic.html`.
+- `release-notes/<language>/<versionCode>.txt`, up to 500 characters.
 
 `./gradlew :composeApp:storeScreenshots` renders the screenshots from the real screens on the
 desktop JVM, in every language, for phones and for 7- and 10-inch tablets, into

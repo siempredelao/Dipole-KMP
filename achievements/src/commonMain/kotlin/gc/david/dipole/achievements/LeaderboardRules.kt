@@ -28,15 +28,24 @@ import gc.david.dipole.game.GameMode
 object LeaderboardRules {
 
     /**
-     * The number of moves the player took to beat the computer on Hard, or null if [game] doesn't
-     * count: not a win against the computer, not on Hard, or played with a hint or undo. A game loaded
-     * from a save never counts, since nothing is known about how it was played.
+     * The number of moves the player took to beat the computer, or null if [game] doesn't count for
+     * [leaderboardDifficulty]: not a win against the computer, not on that difficulty, or played with a
+     * hint or undo. A game loaded from a save never counts, since nothing is known about how it was played.
      */
-    fun fastestHardWin(game: FinishedGame): Int? {
+    fun score(leaderboardDifficulty: Difficulty, game: FinishedGame): Int? {
         val session = game.session
-        if (session.mode != GameMode.VsComputer || session.difficulty != Difficulty.Hard) return null
-        if (DipoleRules.winner(session.state) != session.humanSide) return null
-        if (game.usedHint || game.usedUndo) return null
+        if (session.mode != GameMode.VsComputer || session.difficulty != leaderboardDifficulty) {
+            return null
+        }
+
+        if (DipoleRules.winner(session.state) != session.humanSide) {
+            return null
+        }
+
+        if (game.usedHint || game.usedUndo) {
+            return null
+        }
+
         return AchievementRules.humanMoves(game, session.humanSide).size
     }
 }

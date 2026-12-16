@@ -36,10 +36,10 @@ Apple account.
 
 ## Leaderboards
 
-If you are signed in to Google Play Games or Game Center, your fastest win on Hard (the number of
-moves) is sent to the leaderboard there. Those services may show it to other players with the name and
-avatar of your profile, depending on your privacy settings there. Dipole does not receive anything
-back about other players. If you don't sign in, your scores are not sent.
+If you are signed in to Google Play Games or Game Center, your fastest wins on Medium and on Hard
+(the number of moves) are sent to the leaderboards there. Those services may show them to other
+players with the name and avatar of your profile, depending on your privacy settings there. Dipole
+does not receive anything back about other players. If you don't sign in, your scores are not sent.
 
 ## Ratings
 
@@ -51,10 +51,10 @@ Apple under their policies. Reviews you post are public, so the developer can re
 
 The app keeps your settings (sound, appearance, last difficulty and side, whether you have seen the
 tutorial), the games you choose to save, a few counters (games finished, wins against the computer,
-app launches, when you first opened it and when it last asked for a review), your best Hard win and
-the achievements earned on this device. They are kept in the app's private storage, and Dipole doesn't
-send them anywhere, except for the achievements, the progress towards them and the best Hard win, as
-described above.
+app launches, when you first opened it and when it last asked for a review), your best Medium and
+Hard wins and the achievements earned on this device. They are kept in the app's private storage, and
+Dipole doesn't send them anywhere, except for the achievements, the progress towards them and the
+best Medium and Hard wins, as described above.
 
 If you have backups turned on, your device may include this information in its own backup, in your
 Google or Apple account, and restore it when you reinstall the app or change device. The developer

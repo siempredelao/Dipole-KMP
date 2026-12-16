@@ -20,15 +20,18 @@
 
 package gc.david.dipole.achievements
 
+import gc.david.dipole.game.Difficulty
+
 /**
  * The rankings players can enter. [key] names them in the stores: Game Center uses
  * `gc.david.dipole.leaderboard_<key>` and the Play Games IDs are looked up as `leaderboard_<key>` in
  * the app's resources. Keys never change once published. In the stores they are set up as "smaller
- * is better", since the score is a number of moves.
+ * is better", since the score is a number of moves: the fewest it took the player to beat the
+ * computer on [difficulty], with no hints or undo.
  */
-enum class Leaderboard(val key: String) {
-    /** The fewest moves it took the player to beat the computer on Hard, with no hints or undo. */
-    FastestHardWin("fastest_hard_win"),
+enum class Leaderboard(val key: String, val difficulty: Difficulty) {
+    FastestMediumWin("fastest_medium_win", Difficulty.Medium),
+    FastestHardWin("fastest_hard_win", Difficulty.Hard),
     ;
 
     val appleId: String get() = "gc.david.dipole.leaderboard_$key"

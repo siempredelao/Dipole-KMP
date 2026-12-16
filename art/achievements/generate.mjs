@@ -32,8 +32,10 @@ const glyphs = {
 
 // Leaderboard icons, drawn the same way but kept in ../leaderboards. `line` is the outline with a width.
 const line = (w) => `stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const stopwatch = `<path d="M236 148h40v26h-40z" fill="${ink}"/><path d="M340 178l22 -22" ${line(18)}/><circle cx="256" cy="288" r="104" fill="${light}" ${line(10)}/><path d="M256 288v-84a84 84 0 0 1 72 42z" fill="${amber}"/><path d="M256 288l62 -36" ${line(14)}/><circle cx="256" cy="288" r="12" fill="${ink}"/><path d="M256 196v18M256 362v18M164 288h18M330 288h18" ${line(8)}/>`;
 const leaderboardGlyphs = {
-  fastest_hard_win: ['gold', `<path d="M236 148h40v26h-40z" fill="${ink}"/><path d="M340 178l22 -22" ${line(18)}/><circle cx="256" cy="288" r="104" fill="${light}" ${line(10)}/><path d="M256 288v-84a84 84 0 0 1 72 42z" fill="${amber}"/><path d="M256 288l62 -36" ${line(14)}/><circle cx="256" cy="288" r="12" fill="${ink}"/><path d="M256 196v18M256 362v18M164 288h18M330 288h18" ${line(8)}/>`],
+  fastest_medium_win: ['silver', stopwatch],
+  fastest_hard_win: ['gold', stopwatch],
 };
 
 // Light/dark board squares behind a medal, matching the app icon.

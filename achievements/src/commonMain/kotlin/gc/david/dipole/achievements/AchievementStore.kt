@@ -30,8 +30,10 @@ interface AchievementStore {
 
     var earned: Set<Achievement>
 
-    /** The fewest moves in a [Leaderboard.FastestHardWin] game on this device, or null if none yet. */
-    var bestHardWinMoves: Int?
+    /** The player's best score in [leaderboard] on this device, or null if none yet. */
+    fun bestScore(leaderboard: Leaderboard): Int?
+
+    fun setBestScore(leaderboard: Leaderboard, score: Int)
 }
 
 /** Stores them in [settings] under keys starting with `achievements_`, so it can share the app's store. */
@@ -49,14 +51,15 @@ class SettingsAchievementStore(
             .toSet()
         set(value) = settings.putString(EARNED_KEY, value.joinToString(",") { it.key })
 
-    override var bestHardWinMoves: Int?
-        get() = settings.getIntOrNull(BEST_HARD_WIN_KEY)
-        set(value) = if (value == null) settings.remove(BEST_HARD_WIN_KEY) else settings.putInt(BEST_HARD_WIN_KEY, value)
+    override fun bestScore(leaderboard: Leaderboard): Int? = settings.getIntOrNull(bestScoreKey(leaderboard))
+
+    override fun setBestScore(leaderboard: Leaderboard, score: Int) = settings.putInt(bestScoreKey(leaderboard), score)
 
     private companion object {
 
         const val WINS_KEY = "achievements_wins_vs_computer"
         const val EARNED_KEY = "achievements_earned"
-        const val BEST_HARD_WIN_KEY = "achievements_best_hard_win_moves"
+
+        fun bestScoreKey(leaderboard: Leaderboard) = "achievements_best_${leaderboard.key}"
     }
 }

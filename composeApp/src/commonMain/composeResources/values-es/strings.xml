@@ -84,7 +84,7 @@
     <string name="about_hello">Gracias por descargar Dipole, significa mucho para mí. Soy David y he desarrollado este juego para aprender. Espero que disfrutes jugando tanto como yo disfruté creándolo.</string>
     <string name="about_whats_new">Novedades</string>
     <string-array name="about_whats_new_items">
-        <item>Clasificaciones en Android y iOS: ¿en cuántos movimientos puedes ganar en Difícil?</item>
+        <item>Clasificaciones en Android y iOS: ¿en cuántos movimientos puedes ganar en Medio o Difícil?</item>
         <item>Esta pantalla. ¡Toca la ficha de ahí arriba!</item>
     </string-array>
     <string name="about_github">Perfil de GitHub</string>

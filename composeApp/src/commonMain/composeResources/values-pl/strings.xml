@@ -84,7 +84,7 @@
     <string name="about_hello">Dzięki za pobranie Dipole, to wiele dla mnie znaczy. Nazywam się David, a ta gra to mój własny projekt, stworzony w celach edukacyjnych. Mam nadzieję, że granie sprawi Ci tyle radości, ile mnie sprawiło jej tworzenie.</string>
     <string name="about_whats_new">Co nowego</string>
     <string-array name="about_whats_new_items">
-        <item>Rankingi na Androidzie i iOS: ilu ruchów potrzebujesz, żeby wygrać na poziomie Trudny?</item>
+        <item>Rankingi na Androidzie i iOS: ilu ruchów potrzebujesz, żeby wygrać na poziomie Średni lub Trudny?</item>
         <item>Ten ekran. Dotknij pionka u góry!</item>
     </string-array>
     <string name="about_github">Profil na GitHubie</string>

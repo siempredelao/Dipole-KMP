@@ -47,8 +47,8 @@ class AchievementTrackerTest {
         override fun setProgress(achievement: Achievement, steps: Int) { progress[achievement] = steps }
         override fun showAchievements() = Unit
         override val hasLeaderboards = true
-        val scores = mutableListOf<Int>()
-        override fun submitScore(leaderboard: Leaderboard, score: Int) { scores += score }
+        val scores = mutableListOf<Pair<Leaderboard, Int>>()
+        override fun submitScore(leaderboard: Leaderboard, score: Int) { scores += leaderboard to score }
         override fun showLeaderboards() = Unit
     }
 
@@ -115,7 +115,7 @@ class AchievementTrackerTest {
     }
 
     @Test
-    fun aHardWinEntersTheLeaderboardOnlyWhenItIsANewBest() {
+    fun aWinEntersItsLeaderboardOnlyWhenItIsANewBest() {
         tracker.attach(client)
         tracker.onGameFinished(finishedGame(difficulty = Difficulty.Easy))
         assertTrue(client.scores.isEmpty())
@@ -123,18 +123,32 @@ class AchievementTrackerTest {
         tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
         tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
 
-        assertEquals(listOf(1), client.scores)
-        assertEquals(1, store.bestHardWinMoves)
+        assertEquals(listOf(Leaderboard.FastestHardWin to 1), client.scores)
+        assertEquals(1, store.bestScore(Leaderboard.FastestHardWin))
     }
 
     @Test
-    fun theBestScoreIsSentOnceSignedIn() {
+    fun eachLeaderboardKeepsItsOwnBest() {
+        store.setBestScore(Leaderboard.FastestMediumWin, 20)
+        tracker.attach(client)
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
+
+        assertEquals(20, store.bestScore(Leaderboard.FastestMediumWin))
+        assertEquals(1, store.bestScore(Leaderboard.FastestHardWin))
+
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Medium))
+        assertEquals(1, store.bestScore(Leaderboard.FastestMediumWin))
+    }
+
+    @Test
+    fun theBestScoresAreSentOnceSignedIn() {
+        tracker.onGameFinished(finishedGame(difficulty = Difficulty.Medium))
         tracker.onGameFinished(finishedGame(difficulty = Difficulty.Hard))
         tracker.attach(client)
         assertTrue(client.scores.isEmpty())
 
         client.signIn!!()
-        assertEquals(listOf(1), client.scores)
+        assertEquals(listOf(Leaderboard.FastestMediumWin to 1, Leaderboard.FastestHardWin to 1), client.scores)
     }
 
     @Test

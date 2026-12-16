@@ -111,14 +111,16 @@ once the player is signed in, so nothing is lost while signed out.
 
 ## Leaderboards
 
-One leaderboard so far: **Fastest Hard win**, the number of moves you took to beat the computer on
-Hard with no hints or undo (smaller is better). `LeaderboardRules` decides what a finished game
-scores, and `AchievementTracker` sends only new personal bests, plus the best again after signing in.
-The "Leaderboards" menu entry shows once the service has the leaderboard set up.
+Two leaderboards, **Fastest Medium win** and **Fastest Hard win**: the number of moves you took to beat
+the computer on that difficulty with no hints or undo (smaller is better). `LeaderboardRules` decides
+what a finished game scores, and `AchievementTracker` sends only new personal bests, plus the best
+again after signing in.
+The "Leaderboards" menu entry shows once the service has a leaderboard set up.
 
-- **Android:** create the leaderboard in Play Console (Play Games Services > Leaderboards, "smaller is
-  better", no decimals) and add its ID to `games-ids.xml` as `leaderboard_fastest_hard_win`.
-- **iOS:** create it in App Store Connect with the ID `gc.david.dipole.leaderboard_fastest_hard_win`,
+- **Android:** create each leaderboard in Play Console (Play Games Services > Leaderboards, "smaller is
+  better", no decimals) and add its ID to `games-ids.xml` as `leaderboard_<key>`, such as
+  `leaderboard_fastest_hard_win`.
+- **iOS:** create each one in App Store Connect with the ID `gc.david.dipole.leaderboard_<key>`,
   ascending order.
 
 ## Credits

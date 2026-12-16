@@ -84,7 +84,7 @@
     <string name="about_hello">Takk for at du lastet ned Dipole, det betyr mye for meg. Jeg heter David, og jeg har utviklet dette spillet for å lære. Jeg håper du får like mye glede av å spille det som jeg hadde av å lage det.</string>
     <string name="about_whats_new">Nyheter</string>
     <string-array name="about_whats_new_items">
-        <item>Topplister på Android og iOS: Hvor få trekk trenger du for å vinne på Vanskelig?</item>
+        <item>Topplister på Android og iOS: Hvor få trekk trenger du for å vinne på Middels eller Vanskelig?</item>
         <item>Denne skjermen. Trykk på brikken der oppe!</item>
     </string-array>
     <string name="about_github">GitHub-profil</string>

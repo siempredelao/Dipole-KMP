@@ -84,7 +84,7 @@
     <string name="about_hello">Thanks for downloading Dipole, it means a lot to me. I’m David and this game was developed by me for learning purposes. I hope you enjoy playing it as much as I enjoyed making it.</string>
     <string name="about_whats_new">What’s new</string>
     <string-array name="about_whats_new_items">
-        <item>Leaderboards on Android and iOS: how few moves do you need to win on Hard?</item>
+        <item>Leaderboards on Android and iOS: how few moves do you need to win on Medium or Hard?</item>
         <item>This screen. Tap the checker up there!</item>
     </string-array>
     <string name="about_github">GitHub profile</string>

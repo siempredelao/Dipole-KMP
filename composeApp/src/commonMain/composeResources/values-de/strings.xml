@@ -84,7 +84,7 @@
     <string name="about_hello">Danke, dass du Dipole heruntergeladen hast, das bedeutet mir viel. Ich bin David und habe dieses Spiel entwickelt, um zu lernen. Ich hoffe, du hast beim Spielen so viel Spaß wie ich beim Entwickeln.</string>
     <string name="about_whats_new">Neuigkeiten</string>
     <string-array name="about_whats_new_items">
-        <item>Bestenlisten auf Android und iOS: Wie wenige Züge brauchst du, um auf Schwer zu gewinnen?</item>
+        <item>Bestenlisten auf Android und iOS: Wie wenige Züge brauchst du, um auf Mittel oder Schwer zu gewinnen?</item>
         <item>Dieser Bildschirm. Tippe oben auf den Stein!</item>
     </string-array>
     <string name="about_github">GitHub-Profil</string>

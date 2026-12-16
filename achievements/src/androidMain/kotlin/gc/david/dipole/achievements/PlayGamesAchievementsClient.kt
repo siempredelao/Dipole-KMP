@@ -63,8 +63,8 @@ class PlayGamesAchievementsClient private constructor(
         }
     }
 
-    // Shown only once the leaderboard is in games-ids.xml; until then the menu entry stays hidden.
-    override val hasLeaderboards get() = idOf(Leaderboard.FastestHardWin) != null
+    // Shown only once a leaderboard is in games-ids.xml; until then the menu entry stays hidden.
+    override val hasLeaderboards get() = Leaderboard.entries.any { idOf(it) != null }
 
     override fun submitScore(leaderboard: Leaderboard, score: Int) {
         val id = idOf(leaderboard) ?: return

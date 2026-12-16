@@ -40,4 +40,5 @@
     <string name="achievement_ai_impostor" translatable="false">CgkIwcXg6cYfEAIQCw</string>
 
     <string name="leaderboard_fastest_hard_win" translatable="false">CgkIwcXg6cYfEAIQDw</string>
+    <string name="leaderboard_fastest_medium_win" translatable="false">CgkIwcXg6cYfEAIQEA</string>
 </resources>

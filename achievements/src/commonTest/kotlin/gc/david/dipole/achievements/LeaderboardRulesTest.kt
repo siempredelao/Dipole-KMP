@@ -49,18 +49,30 @@ class LeaderboardRulesTest {
         return moves.fold(GameSessions.new(mode, difficulty, GameState(board, Player.White), humanSide), GameSessions::play)
     }
 
-    private fun score(session: GameSession, usedHint: Boolean = false, usedUndo: Boolean = false) =
-        LeaderboardRules.fastestHardWin(FinishedGame(session, usedHint, usedUndo, hintedMoves = emptySet()))
+    private fun score(
+        session: GameSession,
+        leaderboard: Leaderboard = Leaderboard.FastestHardWin,
+        usedHint: Boolean = false,
+        usedUndo: Boolean = false,
+    ) = LeaderboardRules.score(
+        leaderboard.difficulty,
+        FinishedGame(session, usedHint, usedUndo, hintedMoves = emptySet())
+    )
 
     @Test
-    fun aHardWinScoresTheHumansMoves() {
+    fun aWinScoresTheHumansMoves() {
         assertEquals(1, score(game()))
     }
 
     @Test
-    fun onlyHardCounts() {
-        assertNull(score(game(difficulty = Difficulty.Medium)))
-        assertNull(score(game(difficulty = Difficulty.Easy)))
+    fun aWinCountsOnlyInTheLeaderboardOfItsDifficulty() {
+        val leaderboardsOf = { difficulty: Difficulty ->
+            Leaderboard.entries.filter { score(game(difficulty = difficulty), it) != null }
+        }
+
+        assertEquals(emptyList(), leaderboardsOf(Difficulty.Easy))
+        assertEquals(listOf(Leaderboard.FastestMediumWin), leaderboardsOf(Difficulty.Medium))
+        assertEquals(listOf(Leaderboard.FastestHardWin), leaderboardsOf(Difficulty.Hard))
     }
 
     @Test

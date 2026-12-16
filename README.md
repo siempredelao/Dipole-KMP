@@ -44,11 +44,11 @@ colour-blind and low-vision players.
   Games (`androidMain`) or Game Center (`iosMain`). It reads games from `core`; `core` doesn't know it.
 - `composeApp/src/commonMain/composeResources` - UI strings: English in `values`, translations in
   `values-<language>`.
-- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between four
+- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between five
   screens: the game (`GameViewModel` + `GameScreen`), the rules, the tutorial
-  (`TutorialViewModel` + `TutorialScreen`) and About. `SettingsViewModel` holds the appearance and sound
-  settings for the whole app. `GameUiStateMapper` works out what the game screen shows (movable
-  stacks, targets, status), so the composables only read fields.
+  (`TutorialViewModel` + `TutorialScreen`), About and the licenses. `SettingsViewModel` holds the
+  appearance and sound settings for the whole app. `GameUiStateMapper` works out what the game
+  screen shows (movable stacks, targets, status), so the composables only read fields.
 - `composeApp/src/commonMain/.../di` - dependency injection with Koin: `AppModules.kt` declares
   storage, the computer players and the ViewModels, and `DipoleApp` starts Koin on every platform.
   `AppModulesTest` builds the whole graph, so a missing binding fails the tests.
@@ -152,6 +152,19 @@ covers this implementation only.
 platform. For a release, change them and the "What's new" items on the About screen
 (`about_whats_new_items` in every `strings.xml`). `appVersion()` reads it back from the running app.
 On iOS the "Set Version" build phase (`iosApp/Configuration/set-version.sh`) copies both into the app.
+
+### Licenses screen
+
+The list of libraries is generated with [AboutLibraries](https://github.com/mikepenz/AboutLibraries) and
+committed as `composeApp/src/commonMain/composeResources/files/aboutlibraries.json`. After adding or removing
+a dependency, or before a release, update it and commit the result:
+
+```
+./gradlew :composeApp:exportLibraryDefinitions
+```
+
+What the plugin can't see, such as a dependency only `androidApp` has or bundled artwork, goes in
+`composeApp/aboutlibraries/libraries`, one file each.
 
 ### Signed release for Google Play
 

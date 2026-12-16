@@ -28,7 +28,7 @@ import gc.david.dipole.appearance.BoardTheme
 @Composable
 private fun AboutPreview(mode: AppearanceMode, board: BoardTheme, storePage: String? = "store") {
     DipoleTheme(mode, board) {
-        AboutScreen(version = "1.1", soundOn = false, onBack = {}, storePage = storePage)
+        AboutScreen(version = "1.1", soundOn = false, onBack = {}, onLicensesClick = {}, storePage = storePage)
     }
 }
 

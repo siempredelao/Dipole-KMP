@@ -31,10 +31,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.AchievementsClient
 import gc.david.dipole.appVersion
 import gc.david.dipole.di.appModules
+import gc.david.dipole.resources.Res
 import gc.david.dipole.review.ReviewPrompter
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.saves.GamePreferences
@@ -111,7 +113,13 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     version = appVersion(),
                     soundOn = settings.soundOn,
                     onBack = { navController.popBackStack() },
+                    onLicensesClick = { navController.navigate(LicensesRoute) },
                 )
+            }
+
+            composable<LicensesRoute> {
+                val libraries by produceLibraries { Res.readBytes("files/aboutlibraries.json").decodeToString() }
+                LicensesScreen(libraries, onBack = { navController.popBackStack() })
             }
 
             composable<TutorialRoute> {

@@ -34,3 +34,6 @@ data object TutorialRoute
 
 @Serializable
 data object AboutRoute
+
+@Serializable
+data object LicensesRoute

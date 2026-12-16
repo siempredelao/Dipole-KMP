@@ -92,6 +92,10 @@
     <string name="about_privacy">Gizlilik politikası</string>
     <string name="about_translations_title">Kötü bir çeviri mi gördün?</string>
     <string name="about_translations">Dipole 11 dil konuşuyor. Daha iyi bir ifadeyi bana e-postayla göndermek için dokun.</string>
+    <string name="licenses">Lisanslar</string>
+    <string name="licenses_source">Kaynak kodu</string>
+    <string name="licenses_website">Web sitesi</string>
+    <string name="licenses_license">Lisans</string>
     <string name="cancel">İptal</string>
     <string name="back">Geri</string>
     <string name="save_game_title">Oyunu kaydet</string>

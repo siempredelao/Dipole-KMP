@@ -1,0 +1,14 @@
+{
+  "uniqueId": "com.google.fonts:material-icons",
+  "name": "Material Icons",
+  "description": "The app's button and menu icons.",
+  "website": "https://github.com/google/material-design-icons",
+  "developers": [
+    {
+      "name": "Google"
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ]
+}

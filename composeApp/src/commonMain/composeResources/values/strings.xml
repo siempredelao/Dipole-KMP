@@ -92,6 +92,10 @@
     <string name="about_privacy">Privacy policy</string>
     <string name="about_translations_title">Found a bad translation?</string>
     <string name="about_translations">Dipole speaks 11 languages. Tap to email me a better wording.</string>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_source">Source code</string>
+    <string name="licenses_website">Website</string>
+    <string name="licenses_license">License</string>
     <string name="cancel">Cancel</string>
     <string name="back">Back</string>
     <string name="save_game_title">Save game</string>

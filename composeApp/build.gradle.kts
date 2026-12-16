@@ -21,6 +21,7 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.regex.Pattern
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -28,6 +29,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.aboutLibraries)
 }
 
 kotlin {
@@ -81,6 +83,7 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
+            implementation(libs.aboutlibraries.compose.m3)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -102,6 +105,33 @@ dependencies {
 
 compose.resources {
     packageOfResClass = "gc.david.dipole.resources"
+}
+
+// The libraries on the licenses screen. After adding or removing a dependency, update the list with
+// ./gradlew :composeApp:exportLibraryDefinitions and commit it.
+aboutLibraries {
+    collect {
+        // What the plugin can't see here: the dependencies only androidApp has, and bundled artwork.
+        configPath = file("aboutlibraries")
+        includePlatform = false
+    }
+    library {
+        mergePlatformArtifacts = true
+        exclusionPatterns.addAll(
+            // Development tools, which aren't part of the app.
+            Pattern.compile("""org\.jetbrains\.compose\.hot-reload:.*"""),
+            Pattern.compile(""".*:ui-tooling(-data)?"""),
+            // Their names depend on the computer that makes the list.
+            Pattern.compile("""org\.jetbrains\.compose\.desktop:desktop-jvm-.*"""),
+            Pattern.compile("""org\.jetbrains\.skiko:skiko-awt-runtime-.*"""),
+        )
+    }
+    export {
+        outputFile = file("src/commonMain/composeResources/files/aboutlibraries.json")
+        // Without versions, the list only changes when a library is added or removed.
+        excludeFields.addAll("Library.artifactVersion", "funding")
+        prettyPrint = true
+    }
 }
 
 compose.desktop {

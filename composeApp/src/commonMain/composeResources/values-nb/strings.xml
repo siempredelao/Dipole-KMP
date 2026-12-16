@@ -92,6 +92,10 @@
     <string name="about_privacy">Personvernerklæring</string>
     <string name="about_translations_title">Fant du en dårlig oversettelse?</string>
     <string name="about_translations">Dipole snakker 11 språk. Trykk for å sende meg en bedre formulering på e-post.</string>
+    <string name="licenses">Lisenser</string>
+    <string name="licenses_source">Kildekode</string>
+    <string name="licenses_website">Nettsted</string>
+    <string name="licenses_license">Lisens</string>
     <string name="cancel">Avbryt</string>
     <string name="back">Tilbake</string>
     <string name="save_game_title">Lagre spill</string>

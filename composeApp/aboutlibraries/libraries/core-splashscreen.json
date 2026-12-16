@@ -1,0 +1,14 @@
+{
+  "uniqueId": "androidx.core:core-splashscreen",
+  "name": "SplashScreen",
+  "description": "SplashScreen provides the compat library for the SplashScreen feature introduced in Android 12",
+  "website": "https://developer.android.com/jetpack/androidx/releases/core",
+  "developers": [
+    {
+      "name": "The Android Open Source Project"
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ]
+}

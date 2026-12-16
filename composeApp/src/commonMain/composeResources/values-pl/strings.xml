@@ -92,6 +92,10 @@
     <string name="about_privacy">Polityka prywatności</string>
     <string name="about_translations_title">Widzisz złe tłumaczenie?</string>
     <string name="about_translations">Dipole mówi w 11 językach. Dotknij, żeby wysłać mi lepszą wersję e-mailem.</string>
+    <string name="licenses">Licencje</string>
+    <string name="licenses_source">Kod źródłowy</string>
+    <string name="licenses_website">Strona WWW</string>
+    <string name="licenses_license">Licencja</string>
     <string name="cancel">Anuluj</string>
     <string name="back">Wstecz</string>
     <string name="save_game_title">Zapisz grę</string>

@@ -80,9 +80,11 @@ import gc.david.dipole.resources.about_whats_new_items
 import gc.david.dipole.resources.emoji_grin
 import gc.david.dipole.resources.emoji_wave
 import gc.david.dipole.resources.ic_code
+import gc.david.dipole.resources.ic_document
 import gc.david.dipole.resources.ic_mail
 import gc.david.dipole.resources.ic_shield
 import gc.david.dipole.resources.ic_star
+import gc.david.dipole.resources.licenses
 import gc.david.dipole.review.StoreLinks
 import gc.david.dipole.sound.GameSound
 import gc.david.dipole.sound.playSound
@@ -101,6 +103,7 @@ fun AboutScreen(
     version: String,
     soundOn: Boolean,
     onBack: () -> Unit,
+    onLicensesClick: () -> Unit,
     storePage: String? = remember { StoreLinks.storePageUrl(DIPOLE_IN_STORES) },
 ) {
     OnBack(onBack)
@@ -141,6 +144,7 @@ fun AboutScreen(
                                 Res.string.about_store
                             ) { uriHandler.openUri(it) }
                         },
+                        Link(Res.drawable.ic_document, Res.string.licenses, onLicensesClick),
                         Link(Res.drawable.ic_shield, Res.string.about_privacy) {
                             uriHandler.openUri(
                                 PRIVACY_POLICY_URL

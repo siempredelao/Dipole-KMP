@@ -1,0 +1,14 @@
+{
+  "uniqueId": "com.google.fonts:noto-emoji",
+  "name": "Noto Emoji",
+  "description": "The emoji images on the About screen.",
+  "website": "https://github.com/googlefonts/noto-emoji",
+  "developers": [
+    {
+      "name": "Google"
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ]
+}

@@ -24,9 +24,11 @@
     <string name="difficulty_easy">Fácil</string>
     <string name="difficulty_medium">Medio</string>
     <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_expert">Experto</string>
     <string name="difficulty_easy_description">comete errores</string>
     <string name="difficulty_medium_description">juega con solidez</string>
     <string name="difficulty_hard_description">piensa con antelación</string>
+    <string name="difficulty_expert_description">ve mucho más allá</string>
     <string name="player_white">Blancas</string>
     <string name="player_black">Negras</string>
     <string name="status_you_win">¡Has ganado!</string>

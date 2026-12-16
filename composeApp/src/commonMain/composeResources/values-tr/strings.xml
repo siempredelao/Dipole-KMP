@@ -24,9 +24,11 @@
     <string name="difficulty_easy">Kolay</string>
     <string name="difficulty_medium">Orta</string>
     <string name="difficulty_hard">Zor</string>
+    <string name="difficulty_expert">Uzman</string>
     <string name="difficulty_easy_description">hata yapar</string>
     <string name="difficulty_medium_description">sağlam oynar</string>
     <string name="difficulty_hard_description">ileriyi düşünür</string>
+    <string name="difficulty_expert_description">çok ileriyi görür</string>
     <string name="player_white">Beyaz</string>
     <string name="player_black">Siyah</string>
     <string name="status_you_win">Kazandın!</string>

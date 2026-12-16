@@ -59,3 +59,20 @@ kotlin {
         }
     }
 }
+
+// Plays two difficulty levels against each other, to check that one is really stronger:
+// ./gradlew :core:engineMatch -Pfirst=Hard -Psecond=Medium -Pgames=40 -PtimeScale=1
+// The code is in jvmTest (strength/EngineMatch.kt) so it stays out of the app.
+tasks.register<JavaExec>("engineMatch") {
+    description = "Plays two difficulty levels against each other."
+    val jvmTest = kotlin.jvm().compilations.getByName("test")
+    dependsOn(jvmTest.compileAllTaskName)
+    classpath(jvmTest.output.allOutputs, jvmTest.runtimeDependencyFiles ?: files())
+    mainClass = "gc.david.dipole.strength.EngineMatchKt"
+    args(
+        providers.gradleProperty("first").getOrElse("Hard"),
+        providers.gradleProperty("second").getOrElse("Medium"),
+        providers.gradleProperty("games").getOrElse("40"),
+        providers.gradleProperty("timeScale").getOrElse("1"),
+    )
+}

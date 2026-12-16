@@ -26,8 +26,8 @@ colour-blind and low-vision players.
   the UI; `composeApp` depends on it.
 - `core/src/commonMain/.../game` - the pieces as plain data (`Dipole.kt`), the rules
   (`DipoleRules.kt`) and the computer opponent (`ComputerPlayer.kt`, which also works out the move
-  hints). `GameSession` is a game in progress (mode, moves, positions) and `GameSessions` plays,
-  undoes and replays it.
+  hints; Expert and the hints use the stronger `DeepSearch.kt`). `GameSession` is a game in progress
+  (mode, moves, positions) and `GameSessions` plays, undoes and replays it.
 - `core/src/commonMain/.../saves` - saved games (`SavedGame`), created by `SavedGameFactory`,
   turned into text by `SavedGameCodec` and stored with multiplatform-settings.
 - `core/src/commonMain/.../sound` - move and capture sounds, synthesized in code (`ToneSynth`) and
@@ -147,6 +147,12 @@ covers this implementation only.
 | Android  | `./gradlew :androidApp:installDebug` (or run `androidApp` from Android Studio) |
 | Web      | `./gradlew :composeApp:wasmJsBrowserDevelopmentRun` |
 | iOS      | Open `iosApp/iosApp.xcodeproj` in Xcode and run (set your team in `iosApp/Configuration/Config.xcconfig`) |
+
+### Strength of the computer levels
+
+`./gradlew :core:engineMatch -Pfirst=Expert -Psecond=Hard -Pgames=40` plays two levels against each other and
+prints how often the first one wins. Run it after changing the search. `-PtimeScale=0.25` gives both a quarter
+of their thinking time, to stand in for a slower device.
 
 ### App version
 

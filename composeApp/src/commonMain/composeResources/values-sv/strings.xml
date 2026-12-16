@@ -24,9 +24,11 @@
     <string name="difficulty_easy">Lätt</string>
     <string name="difficulty_medium">Medel</string>
     <string name="difficulty_hard">Svår</string>
+    <string name="difficulty_expert">Expert</string>
     <string name="difficulty_easy_description">gör misstag</string>
     <string name="difficulty_medium_description">spelar stabilt</string>
     <string name="difficulty_hard_description">tänker framåt</string>
+    <string name="difficulty_expert_description">ser långt fram</string>
     <string name="player_white">Vit</string>
     <string name="player_black">Svart</string>
     <string name="status_you_win">Du vann!</string>

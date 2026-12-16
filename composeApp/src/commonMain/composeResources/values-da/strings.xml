@@ -24,9 +24,11 @@
     <string name="difficulty_easy">Let</string>
     <string name="difficulty_medium">Mellem</string>
     <string name="difficulty_hard">Svær</string>
+    <string name="difficulty_expert">Ekspert</string>
     <string name="difficulty_easy_description">laver fejl</string>
     <string name="difficulty_medium_description">spiller solidt</string>
     <string name="difficulty_hard_description">tænker fremad</string>
+    <string name="difficulty_expert_description">ser langt frem</string>
     <string name="player_white">Hvid</string>
     <string name="player_black">Sort</string>
     <string name="status_you_win">Du vandt!</string>

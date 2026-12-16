@@ -51,8 +51,8 @@ class ComputerPlayerTest {
     }
 
     @Test
-    fun mediumAndHardTakeAFreeCapture() {
-        listOf(Difficulty.Medium, Difficulty.Hard).forEach {
+    fun mediumAndUpTakeAFreeCapture() {
+        listOf(Difficulty.Medium, Difficulty.Hard, Difficulty.Expert).forEach {
             assertEquals(Square(4, 4), ComputerPlayer.forDifficulty(it, Random(1)).chooseMove(freeCapture)?.to)
         }
     }
@@ -87,6 +87,24 @@ class ComputerPlayerTest {
         val hint = ComputerPlayer.forDifficulty(Difficulty.Hard).hint(freeCapture, Square(2, 2))
         assertEquals(Move(Square(2, 2), Direction.NorthEast, 2), hint?.move)
         assertEquals(false, hint?.betterMoveElsewhere)
+    }
+
+    @Test
+    fun theHintPlayerFollowsTheSameRules() {
+        val hinter = ComputerPlayer.forHints()
+        assertEquals(Hint(Move(Square(2, 2), Direction.NorthEast, 2), betterMoveElsewhere = false), hinter.hint(freeCapture, Square(2, 2)))
+
+        // Taking Black's last stack from c3 wins at once; the lone checker on a1 can't.
+        val winning = GameState(
+            mapOf(
+                Square(0, 0) to Stack(Player.White, 1),
+                Square(2, 2) to Stack(Player.White, 2),
+                Square(4, 4) to Stack(Player.Black, 2),
+            ),
+            toMove = Player.White,
+        )
+        assertEquals(false, hinter.hint(winning, Square(2, 2))?.betterMoveElsewhere)
+        assertEquals(true, hinter.hint(winning, Square(0, 0))?.betterMoveElsewhere)
     }
 
     @Test

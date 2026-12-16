@@ -28,6 +28,8 @@ import gc.david.dipole.resources.Res
 import gc.david.dipole.resources.date_format
 import gc.david.dipole.resources.difficulty_easy
 import gc.david.dipole.resources.difficulty_easy_description
+import gc.david.dipole.resources.difficulty_expert
+import gc.david.dipole.resources.difficulty_expert_description
 import gc.david.dipole.resources.difficulty_hard
 import gc.david.dipole.resources.difficulty_hard_description
 import gc.david.dipole.resources.difficulty_medium
@@ -54,6 +56,7 @@ val Difficulty.label: StringResource
         Difficulty.Easy -> Res.string.difficulty_easy
         Difficulty.Medium -> Res.string.difficulty_medium
         Difficulty.Hard -> Res.string.difficulty_hard
+        Difficulty.Expert -> Res.string.difficulty_expert
     }
 
 val Difficulty.description: StringResource
@@ -61,7 +64,21 @@ val Difficulty.description: StringResource
         Difficulty.Easy -> Res.string.difficulty_easy_description
         Difficulty.Medium -> Res.string.difficulty_medium_description
         Difficulty.Hard -> Res.string.difficulty_hard_description
+        Difficulty.Expert -> Res.string.difficulty_expert_description
     }
+
+/** The computer opponent's name on this level, from the world of magnets. The same in every language. */
+val Difficulty.opponentName: String
+    get() = when (this) {
+        Difficulty.Easy -> "Spark"
+        Difficulty.Medium -> "Compass"
+        Difficulty.Hard -> "Magnet"
+        Difficulty.Expert -> "Polaris"
+    }
+
+/** "Easy · Spark". */
+@Composable
+fun levelName(difficulty: Difficulty): String = "${stringResource(difficulty.label)} · ${difficulty.opponentName}"
 
 val Player.label: StringResource
     get() = if (this == Player.White) Res.string.player_white else Res.string.player_black
@@ -73,11 +90,11 @@ val GameMessage.text: StringResource
         GameMessage.SaveUnreadable -> Res.string.message_save_unreadable
     }
 
-/** "vs Computer · Easy" or "2 Players". */
+/** "vs Computer · Easy · Spark" or "2 Players". */
 @Composable
 fun modeLabel(mode: GameMode, difficulty: Difficulty): String =
     if (mode == GameMode.VsComputer) {
-        "${stringResource(Res.string.mode_vs_computer)} · ${stringResource(difficulty.label)}"
+        "${stringResource(Res.string.mode_vs_computer)} · ${levelName(difficulty)}"
     } else {
         stringResource(Res.string.mode_two_players)
     }

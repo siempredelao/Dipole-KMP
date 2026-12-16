@@ -84,7 +84,9 @@ class AchievementRulesTest {
     fun harderDifficultiesEarnMore() {
         assertTrue(RisingPlayer in earned(game(difficulty = Difficulty.Medium)))
         assertFalse(Grandmaster in earned(game(difficulty = Difficulty.Medium)))
-        assertTrue(setOf(RisingPlayer, Grandmaster, NoHelpNeeded).all { it in earned(game(difficulty = Difficulty.Hard)) })
+        listOf(Difficulty.Hard, Difficulty.Expert).forEach { difficulty ->
+            assertTrue(setOf(RisingPlayer, Grandmaster, NoHelpNeeded).all { it in earned(game(difficulty = difficulty)) })
+        }
     }
 
     @Test

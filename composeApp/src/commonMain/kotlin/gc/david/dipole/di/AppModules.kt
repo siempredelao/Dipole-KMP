@@ -26,7 +26,6 @@ import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.SettingsAchievementStore
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.ComputerPlayerFactory
-import gc.david.dipole.game.Difficulty
 import gc.david.dipole.review.ReviewStore
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.review.SettingsReviewStore
@@ -67,7 +66,7 @@ val dataModule = module {
 
 val gameModule = module {
     single<ComputerPlayerFactory> { ComputerPlayerFactory { ComputerPlayer.forDifficulty(it) } }
-    single(HINTER) { ComputerPlayer.forDifficulty(Difficulty.Hard) }
+    single(HINTER) { ComputerPlayer.forHints() }
     single<CoroutineDispatcher>(COMPUTE) { Dispatchers.Default }
 }
 

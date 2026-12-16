@@ -53,10 +53,10 @@ object AchievementRules {
         val humanMoves = humanMoves(game, human)
         add(Achievement.FirstVictory)
         if (session.difficulty >= Difficulty.Medium) add(Achievement.RisingPlayer)
-        if (session.difficulty == Difficulty.Hard) add(Achievement.Grandmaster)
+        if (session.difficulty >= Difficulty.Hard) add(Achievement.Grandmaster)
         if (human == Player.Black) add(Achievement.BothSides)
         if (capturedCheckers(game, human) == 0) add(Achievement.Flawless)
-        if (session.difficulty == Difficulty.Hard && !game.usedHint && !game.usedUndo) add(Achievement.NoHelpNeeded)
+        if (session.difficulty >= Difficulty.Hard && !game.usedHint && !game.usedUndo) add(Achievement.NoHelpNeeded)
         if (humanMoves.size <= SWIFT_VICTORY_MOVES) add(Achievement.SwiftVictory)
         if (humanMoves.all { it in game.hintedMoves }) add(Achievement.AiImpostor)
         for (achievement in listOf(Achievement.Regular, Achievement.DipoleMaster)) {

@@ -26,7 +26,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
-enum class Difficulty { Easy, Medium, Hard }
+enum class Difficulty { Easy, Medium, Hard, Expert }
 
 /** A recommended [move] from one stack, and whether another stack has a clearly better move. */
 data class Hint(val move: Move, val betterMoveElsewhere: Boolean)
@@ -44,14 +44,21 @@ class ComputerPlayer(
     private val timeBudget: Duration = Duration.INFINITE,
     private val randomMoveChance: Double = 0.0,
     private val countThreats: Boolean = false,
+    /** Uses the stronger [DeepSearch] instead of the search above; then only [timeBudget] counts. */
+    private val useDeepSearch: Boolean = false,
     private val random: Random = Random.Default,
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) {
+
+    /** What one checker is worth in the scores of the search in use. */
+    private val checkerValue get() = if (useDeepSearch) DeepSearch.CHECKER_VALUE else MATERIAL_WEIGHT
 
     fun chooseMove(state: GameState): Move? {
         val moves = ordered(state, DipoleRules.legalMoves(state))
         if (moves.isEmpty()) return null
         if (randomMoveChance > 0 && random.nextDouble() < randomMoveChance) return moves.random(random)
+
+        if (useDeepSearch) return newDeepSearch().bestMove(state, timeBudget)
 
         val scores = scoreMoves(state, moves)
         val bestScore = scores.values.max()
@@ -65,11 +72,14 @@ class ComputerPlayer(
     fun hint(state: GameState, from: Square): Hint? {
         val moves = ordered(state, DipoleRules.legalMoves(state))
         if (moves.none { it.from == from }) return null
-        val scores = scoreMoves(state, moves)
+        val scores = if (useDeepSearch) newDeepSearch().scoreMoves(state, timeBudget) else scoreMoves(state, moves)
         val best = moves.filter { it.from == from }.maxBy { scores.getValue(it) }
         val margin = scores.values.max() - scores.getValue(best)
-        return Hint(best, betterMoveElsewhere = margin >= MATERIAL_WEIGHT)
+        return Hint(best, betterMoveElsewhere = margin >= checkerValue)
     }
+
+    /** A new one each time: a hint can be asked for while the search for the last one is still running. */
+    private fun newDeepSearch() = DeepSearch(random, timeSource)
 
     /**
      * Scores every move in [moves], searching [depth] plies and then deeper while the time budget
@@ -160,15 +170,28 @@ class ComputerPlayer(
         private const val MATERIAL_WEIGHT = 10
         private const val THREAT_WEIGHT = 8
 
-        fun forDifficulty(difficulty: Difficulty, random: Random = Random.Default): ComputerPlayer = when (difficulty) {
+        /** The player that works out hints: the strongest search, kept short enough to wait for. */
+        fun forHints(): ComputerPlayer = ComputerPlayer(timeBudget = 1_500.milliseconds, useDeepSearch = true)
+
+        /** The player for [difficulty]. [timeScale] changes its thinking time, to try out other devices' speeds. */
+        fun forDifficulty(
+            difficulty: Difficulty,
+            random: Random = Random.Default,
+            timeScale: Double = 1.0,
+        ): ComputerPlayer = when (difficulty) {
             Difficulty.Easy -> ComputerPlayer(depth = 1, randomMoveChance = 0.35, random = random)
             Difficulty.Medium -> ComputerPlayer(depth = 3, random = random)
             Difficulty.Hard -> ComputerPlayer(
                 depth = 3,
                 maxDepth = 6,
-                timeBudget = 1_500.milliseconds,
+                timeBudget = 1_500.milliseconds * timeScale,
                 countThreats = true,
                 random = random,
+            )
+            Difficulty.Expert -> ComputerPlayer(
+                timeBudget = 1_500.milliseconds * timeScale,
+                random = random,
+                useDeepSearch = true,
             )
         }
     }

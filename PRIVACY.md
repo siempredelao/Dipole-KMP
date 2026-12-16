@@ -1,17 +1,20 @@
 # Dipole privacy policy
 
-Last updated: 10 October 2026
+Last updated: 16 December 2026
 
 Dipole is a board game made by David Aguiar González. This policy explains what the app does with
 your information.
 
 ## Information collected
 
-Dipole itself collects nothing. It does not collect, store on any server, share or sell any personal
-or usage data, and it has no accounts of its own, advertising, analytics or crash-reporting
-services. Achievements and leaderboard scores are the only things that leave your device, and only to your own
-Google Play Games or Game Center account (see below). On Android the app has internet access for that and for
-the store's review popup; it asks for no other permission.
+Dipole sends no personal or usage data to its developer. It has no server, accounts, analytics or
+crash reporting of its own, and no advertising. It asks for no access to your contacts, location,
+camera or anything else on your device.
+
+Some features use services from Google and Apple, which handle data under their own policies:
+achievements, leaderboards and ratings. The sections below explain what each one involves. Google and
+Apple also give developers statistics about their apps, such as how many players earned an
+achievement.
 
 ## Achievements
 
@@ -23,38 +26,56 @@ you earned; it does not receive your name, email address or any other details fr
 [Apple's privacy policy](https://www.apple.com/legal/privacy/) apply to that data.
 
 You can play without them: if you don't sign in to Play Games, or turn off Game Center in your
-device's Settings, nothing leaves your device. You can delete your Play Games data from your Google
-account, and your Game Center data from your Apple account.
+device's Settings, your achievements and scores are not sent. On Android, Google's Play Games
+software, which is part of the app, also
+[collects analytics and diagnostics](https://developer.android.com/games/pgs/data-collection) for
+Google, to keep it stable and improve it.
+
+You can delete your Play Games data from your Google account, and your Game Center data from your
+Apple account.
 
 ## Leaderboards
 
 If you are signed in to Google Play Games or Game Center, your fastest win on Hard (the number of
-moves) is sent to the leaderboard there, together with the name and avatar of your Play Games or Game
-Center profile, which those services show to other players under their own policies. Dipole does not
-receive anything back about other players. Not signing in keeps your scores on your device.
+moves) is sent to the leaderboard there. Those services may show it to other players with the name and
+avatar of your profile, depending on your privacy settings there. Dipole does not receive anything
+back about other players. If you don't sign in, your scores are not sent.
 
 ## Ratings
 
 From time to time, after a win, the app may ask Google Play or the App Store to show their own
 review popup, and the menu can open Dipole's store page. Anything you write there goes to Google or
-Apple under their policies; Dipole doesn't see it.
+Apple under their policies. Reviews you post are public, so the developer can read them too.
 
 ## Information kept on your device
 
 The app keeps your settings (sound, appearance, last difficulty and side, whether you have seen the
 tutorial), the games you choose to save, a few counters (games finished, wins against the computer,
-app launches, and when it last asked for a review), your best Hard win and the achievements earned on
-this device. They stay on your device, in the app's private
-storage, and are never sent anywhere. Uninstalling the app or clearing its data deletes them.
+app launches, when you first opened it and when it last asked for a review), your best Hard win and
+the achievements earned on this device. They are kept in the app's private storage, and Dipole doesn't
+send them anywhere, except for the achievements, the progress towards them and the best Hard win, as
+described above.
+
+If you have backups turned on, your device may include this information in its own backup, in your
+Google or Apple account, and restore it when you reinstall the app or change device. The developer
+can't see those backups. Uninstalling the app deletes the copy on your device; you can delete backups
+from your Google or Apple account.
+
+## Web version
+
+The web version keeps the same kind of information in your browser's storage, and clearing the site's
+data deletes it. It has no achievements, leaderboards or review popup. The site is hosted on GitHub
+Pages, and GitHub logs visitors' IP addresses for security, under
+[GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
 ## Links
 
-The rules screen links to Mark Steere's website. Opening a link takes you to your browser, and that
-site's own privacy policy applies there.
+The rules screen links to Mark Steere's website, and the About screen to GitHub. Opening a link takes
+you to your browser, and that site's own privacy policy applies there.
 
 ## Children
 
-Dipole itself collects no data from anyone, including children. Play Games and Game Center apply
+Dipole sends its developer no data about anyone, including children. Play Games and Game Center apply
 their own rules for children's accounts.
 
 ## Changes

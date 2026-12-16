@@ -36,6 +36,7 @@ import gc.david.dipole.saves.SettingsGamePreferences
 import gc.david.dipole.saves.SettingsSavedGamesRepository
 import gc.david.dipole.stats.SettingsStatisticsStore
 import gc.david.dipole.stats.StatisticsStore
+import gc.david.dipole.ui.GameReviewViewModel
 import gc.david.dipole.ui.GameViewModel
 import gc.david.dipole.ui.SettingsViewModel
 import gc.david.dipole.ui.TutorialViewModel
@@ -49,6 +50,9 @@ import org.koin.dsl.module
 
 /** The computer player that works out hints: always the strongest, whatever the game's difficulty. */
 val HINTER = named("hinter")
+
+/** The computer player that judges the moves of a finished game. */
+val REVIEWER = named("reviewer")
 
 /** Where the computer thinks, off the main thread. */
 val COMPUTE = named("compute")
@@ -70,12 +74,14 @@ val dataModule = module {
 val gameModule = module {
     single<ComputerPlayerFactory> { ComputerPlayerFactory { ComputerPlayer.forDifficulty(it) } }
     single(HINTER) { ComputerPlayer.forHints() }
+    single(REVIEWER) { ComputerPlayer.forReview() }
     single<CoroutineDispatcher>(COMPUTE) { Dispatchers.Default }
 }
 
 val viewModelModule = module {
     viewModel { SettingsViewModel(get()) }
     viewModel { TutorialViewModel(get(), get()) }
+    viewModel { (game: String) -> GameReviewViewModel(game, get(), get(REVIEWER), get(COMPUTE)) }
     viewModel {
         GameViewModel(
             repository = get(),

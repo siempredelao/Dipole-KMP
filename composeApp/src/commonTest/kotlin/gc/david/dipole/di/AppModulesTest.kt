@@ -22,10 +22,14 @@ package gc.david.dipole.di
 
 import com.russhwolf.settings.MapSettings
 import com.russhwolf.settings.Settings
+import gc.david.dipole.game.GameMode
+import gc.david.dipole.game.GameSessions
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.saves.GamePreferences
+import gc.david.dipole.saves.SavedGameCodec
 import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.saves.SavedGamesRepository
+import gc.david.dipole.ui.GameReviewViewModel
 import gc.david.dipole.ui.GameViewModel
 import gc.david.dipole.ui.SettingsViewModel
 import gc.david.dipole.ui.TutorialViewModel
@@ -38,6 +42,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 
@@ -64,6 +69,8 @@ class AppModulesTest {
         koin.get<SettingsViewModel>()
         koin.get<TutorialViewModel>()
         koin.get<GameViewModel>()
+        val newGame = koin.get<SavedGameFactory>().create(GameSessions.new(GameMode.TwoPlayers), "new")
+        koin.get<GameReviewViewModel> { parametersOf(SavedGameCodec.encode(newGame)) }
     }
 
     @Test

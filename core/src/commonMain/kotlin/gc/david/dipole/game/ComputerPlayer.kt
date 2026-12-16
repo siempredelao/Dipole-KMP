@@ -72,11 +72,28 @@ class ComputerPlayer(
     fun hint(state: GameState, from: Square): Hint? {
         val moves = ordered(state, DipoleRules.legalMoves(state))
         if (moves.none { it.from == from }) return null
-        val scores = if (useDeepSearch) newDeepSearch().scoreMoves(state, timeBudget) else scoreMoves(state, moves)
+        val scores = allScores(state, moves)
         val best = moves.filter { it.from == from }.maxBy { scores.getValue(it) }
         val margin = scores.values.max() - scores.getValue(best)
         return Hint(best, betterMoveElsewhere = margin >= checkerValue)
     }
+
+    /**
+     * How many checkers ahead every legal move leaves the side to move, as far as this player can see:
+     * negative when behind, and plus or minus [DECIDED] once the game is won or lost.
+     */
+    fun rateMoves(state: GameState): Map<Move, Double> =
+        allScores(state, ordered(state, DipoleRules.legalMoves(state))).mapValues { (_, score) ->
+            when {
+                score >= WIN / 2 -> DECIDED
+                score <= -WIN / 2 -> -DECIDED
+                else -> score.toDouble() / checkerValue
+            }
+        }
+
+    /** The score of each of [moves], which are all the legal ones, from the search in use. */
+    private fun allScores(state: GameState, moves: List<Move>): Map<Move, Int> =
+        if (useDeepSearch) newDeepSearch().scoreMoves(state, timeBudget) else scoreMoves(state, moves)
 
     /** A new one each time: a hint can be asked for while the search for the last one is still running. */
     private fun newDeepSearch() = DeepSearch(random, timeSource)
@@ -166,12 +183,18 @@ class ComputerPlayer(
 
     companion object {
 
+        /** What [rateMoves] gives a won game: far more than the 12 checkers there are to win. */
+        const val DECIDED = 100.0
+
         private const val WIN = 100_000
         private const val MATERIAL_WEIGHT = 10
         private const val THREAT_WEIGHT = 8
 
         /** The player that works out hints: the strongest search, kept short enough to wait for. */
         fun forHints(): ComputerPlayer = ComputerPlayer(timeBudget = 1_500.milliseconds, useDeepSearch = true)
+
+        /** The player that judges the moves of a finished game. Quick, as it has a whole game to go through. */
+        fun forReview(): ComputerPlayer = ComputerPlayer(timeBudget = 300.milliseconds, useDeepSearch = true)
 
         /** The player for [difficulty]. [timeScale] changes its thinking time, to try out other devices' speeds. */
         fun forDifficulty(

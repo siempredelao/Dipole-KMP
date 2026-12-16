@@ -62,6 +62,20 @@
     <string name="statistics_won">Kazanılan oyunlar</string>
     <string name="statistics_fewest_moves">En az hamleyle galibiyet</string>
     <string name="statistics_what_counts">Yalnızca biten oyunlar sayılır. İpucu veya Geri al ile kazanılan oyunlar galibiyet sayılır, ama en az hamleyle galibiyete dahil edilmez. Yüklenen oyunlar da sayılır, ama en az hamleyle galibiyete ve galibiyet serilerine dahil edilmez.</string>
+    <string name="review_game">Oyunu incele</string>
+    <string name="review_analysing">İnceleniyor: %1$d / %2$d hamle</string>
+    <string name="review_no_mistakes">Hata yok. İyi oynadın!</string>
+    <string name="review_position">Hamle %1$d / %2$d</string>
+    <string name="review_previous">Önceki hamle</string>
+    <string name="review_next">Sonraki hamle</string>
+    <string name="review_next_mistake">Sonraki hata</string>
+    <string name="review_show_best">Daha iyi hamleyi göster</string>
+    <string name="review_show_played">Oynanan hamleyi göster</string>
+    <string name="review_forced">Tek hamle</string>
+    <string name="review_best">En iyi hamle</string>
+    <string name="review_good">İyi hamle</string>
+    <string name="review_mistake">Hata</string>
+    <string name="review_blunder">Büyük hata</string>
     <string name="rate_app">Dipole’ı değerlendir</string>
     <string name="appearance">Görünüm</string>
     <string name="appearance_mode">Mod</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">İstatistiklerini görmek için %1$d oyun daha oyna</item>
         <item quantity="other">İstatistiklerini görmek için %1$d oyun daha oyna</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d hata</item>
+        <item quantity="other">%1$d hata</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d büyük hata</item>
+        <item quantity="other">%1$d büyük hata</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d hamle</item>

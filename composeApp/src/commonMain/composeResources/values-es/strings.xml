@@ -62,6 +62,20 @@
     <string name="statistics_won">Partidas ganadas</string>
     <string name="statistics_fewest_moves">Victoria en menos movimientos</string>
     <string name="statistics_what_counts">Solo cuentan las partidas terminadas. Las victorias con Pista o Deshacer cuentan como ganadas, pero no para la victoria en menos movimientos. Las partidas cargadas también cuentan, pero no para la victoria en menos movimientos ni para las rachas.</string>
+    <string name="review_game">Analizar partida</string>
+    <string name="review_analysing">Analizando: %1$d de %2$d movimientos</string>
+    <string name="review_no_mistakes">Sin errores. ¡Bien jugado!</string>
+    <string name="review_position">Movimiento %1$d de %2$d</string>
+    <string name="review_previous">Movimiento anterior</string>
+    <string name="review_next">Movimiento siguiente</string>
+    <string name="review_next_mistake">Siguiente error</string>
+    <string name="review_show_best">Ver movimiento mejor</string>
+    <string name="review_show_played">Ver movimiento jugado</string>
+    <string name="review_forced">Único movimiento</string>
+    <string name="review_best">Mejor movimiento</string>
+    <string name="review_good">Buen movimiento</string>
+    <string name="review_mistake">Error</string>
+    <string name="review_blunder">Error grave</string>
     <string name="rate_app">Valorar Dipole</string>
     <string name="appearance">Apariencia</string>
     <string name="appearance_mode">Modo</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">Juega %1$d partida más para ver tus estadísticas</item>
         <item quantity="other">Juega %1$d partidas más para ver tus estadísticas</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d error</item>
+        <item quantity="other">%1$d errores</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d error grave</item>
+        <item quantity="other">%1$d errores graves</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d movimiento</item>

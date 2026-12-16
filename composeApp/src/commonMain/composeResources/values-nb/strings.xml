@@ -62,6 +62,20 @@
     <string name="statistics_won">Vunne spill</string>
     <string name="statistics_fewest_moves">Færrest trekk til seier</string>
     <string name="statistics_what_counts">Bare fullførte spill teller. Seiere med Hint eller Angre teller som vunnet, men ikke for færrest trekk. Innlastede spill teller også, men ikke for færrest trekk eller seiersrekker.</string>
+    <string name="review_game">Analyser spill</string>
+    <string name="review_analysing">Analyserer: %1$d av %2$d trekk</string>
+    <string name="review_no_mistakes">Ingen feil. Godt spilt!</string>
+    <string name="review_position">Trekk %1$d av %2$d</string>
+    <string name="review_previous">Forrige trekk</string>
+    <string name="review_next">Neste trekk</string>
+    <string name="review_next_mistake">Neste feil</string>
+    <string name="review_show_best">Vis bedre trekk</string>
+    <string name="review_show_played">Vis trekket som ble spilt</string>
+    <string name="review_forced">Eneste trekk</string>
+    <string name="review_best">Beste trekk</string>
+    <string name="review_good">Godt trekk</string>
+    <string name="review_mistake">Feil</string>
+    <string name="review_blunder">Stor feil</string>
     <string name="rate_app">Vurder Dipole</string>
     <string name="appearance">Utseende</string>
     <string name="appearance_mode">Modus</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">Spill %1$d spill til for å se statistikken din</item>
         <item quantity="other">Spill %1$d spill til for å se statistikken din</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d feil</item>
+        <item quantity="other">%1$d feil</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d stor feil</item>
+        <item quantity="other">%1$d store feil</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d trekk</item>

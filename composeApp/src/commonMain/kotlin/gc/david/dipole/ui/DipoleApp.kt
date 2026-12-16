@@ -31,6 +31,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.AchievementsClient
@@ -44,6 +45,7 @@ import gc.david.dipole.stats.StatisticsStore
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.koinConfiguration
 
 /**
@@ -97,6 +99,7 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onSettingsAction = settingsViewModel::onAction,
                     onRulesClick = { navController.navigate(RulesRoute) },
                     onAboutClick = { navController.navigate(AboutRoute) },
+                    onReviewClick = { navController.navigate(GameReviewRoute(viewModel.gameForReview())) },
                     onStatisticsClick = { navController.navigate(StatisticsRoute) },
                     onAchievementsClick = if (achievements.isAvailable) achievements::showAchievements else null,
                     onLeaderboardsClick = if (achievements.hasLeaderboards) achievements::showLeaderboards else null,
@@ -108,6 +111,13 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onBack = { navController.popBackStack() },
                     onShowTutorial = { navController.navigate(TutorialRoute) },
                 )
+            }
+
+            composable<GameReviewRoute> { entry ->
+                val game = entry.toRoute<GameReviewRoute>().game
+                val viewModel = koinViewModel<GameReviewViewModel> { parametersOf(game) }
+                val uiState by viewModel.uiState.collectAsState()
+                GameReviewScreen(uiState, viewModel::onAction, onBack = { navController.popBackStack() })
             }
 
             composable<StatisticsRoute> {

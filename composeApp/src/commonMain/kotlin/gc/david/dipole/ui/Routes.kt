@@ -32,6 +32,10 @@ data object RulesRoute
 @Serializable
 data object TutorialRoute
 
+/** The review of [game], a finished game as [gc.david.dipole.saves.SavedGameCodec] text. */
+@Serializable
+data class GameReviewRoute(val game: String)
+
 @Serializable
 data object StatisticsRoute
 

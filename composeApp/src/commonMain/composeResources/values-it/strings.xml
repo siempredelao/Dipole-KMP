@@ -62,6 +62,20 @@
     <string name="statistics_won">Partite vinte</string>
     <string name="statistics_fewest_moves">Vittoria con meno mosse</string>
     <string name="statistics_what_counts">Contano solo le partite finite. Le vittorie con Suggerimento o Annulla mossa contano come vinte, ma non per la vittoria con meno mosse. Anche le partite caricate contano, ma non per la vittoria con meno mosse né per le serie di vittorie.</string>
+    <string name="review_game">Analizza partita</string>
+    <string name="review_analysing">Analisi: %1$d mosse su %2$d</string>
+    <string name="review_no_mistakes">Nessun errore. Ben giocato!</string>
+    <string name="review_position">Mossa %1$d di %2$d</string>
+    <string name="review_previous">Mossa precedente</string>
+    <string name="review_next">Mossa successiva</string>
+    <string name="review_next_mistake">Errore successivo</string>
+    <string name="review_show_best">Mostra mossa migliore</string>
+    <string name="review_show_played">Mostra mossa giocata</string>
+    <string name="review_forced">Unica mossa</string>
+    <string name="review_best">Mossa migliore</string>
+    <string name="review_good">Buona mossa</string>
+    <string name="review_mistake">Errore</string>
+    <string name="review_blunder">Errore grave</string>
     <string name="rate_app">Valuta Dipole</string>
     <string name="appearance">Aspetto</string>
     <string name="appearance_mode">Modalità</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">Gioca ancora %1$d partita per vedere le tue statistiche</item>
         <item quantity="other">Gioca ancora %1$d partite per vedere le tue statistiche</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d errore</item>
+        <item quantity="other">%1$d errori</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d errore grave</item>
+        <item quantity="other">%1$d errori gravi</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d mossa</item>

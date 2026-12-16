@@ -62,6 +62,20 @@
     <string name="statistics_won">Wygrane gry</string>
     <string name="statistics_fewest_moves">Najmniej ruchów do wygranej</string>
     <string name="statistics_what_counts">Liczą się tylko ukończone gry. Wygrane z użyciem Podpowiedzi lub Cofnij liczą się jako wygrane, ale nie do najmniejszej liczby ruchów. Wczytane gry też się liczą, ale nie do najmniejszej liczby ruchów ani do serii wygranych.</string>
+    <string name="review_game">Analizuj grę</string>
+    <string name="review_analysing">Analiza: %1$d z %2$d ruchów</string>
+    <string name="review_no_mistakes">Bez błędów. Dobra gra!</string>
+    <string name="review_position">Ruch %1$d z %2$d</string>
+    <string name="review_previous">Poprzedni ruch</string>
+    <string name="review_next">Następny ruch</string>
+    <string name="review_next_mistake">Następny błąd</string>
+    <string name="review_show_best">Pokaż lepszy ruch</string>
+    <string name="review_show_played">Pokaż wykonany ruch</string>
+    <string name="review_forced">Jedyny ruch</string>
+    <string name="review_best">Najlepszy ruch</string>
+    <string name="review_good">Dobry ruch</string>
+    <string name="review_mistake">Błąd</string>
+    <string name="review_blunder">Poważny błąd</string>
     <string name="rate_app">Oceń Dipole</string>
     <string name="appearance">Wygląd</string>
     <string name="appearance_mode">Tryb</string>
@@ -142,6 +156,18 @@
         <item quantity="few">Zagraj jeszcze %1$d gry, aby zobaczyć statystyki</item>
         <item quantity="many">Zagraj jeszcze %1$d gier, aby zobaczyć statystyki</item>
         <item quantity="other">Zagraj jeszcze %1$d gry, aby zobaczyć statystyki</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d błąd</item>
+        <item quantity="few">%1$d błędy</item>
+        <item quantity="many">%1$d błędów</item>
+        <item quantity="other">%1$d błędu</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d poważny błąd</item>
+        <item quantity="few">%1$d poważne błędy</item>
+        <item quantity="many">%1$d poważnych błędów</item>
+        <item quantity="other">%1$d poważnego błędu</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d ruch</item>

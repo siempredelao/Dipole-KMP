@@ -77,8 +77,12 @@ object GameSessions {
     fun undo(session: GameSession): GameSession {
         val count = undoneMoveCount(session) ?: return session
 
-        return session.copy(moves = session.moves.take(count), positions = session.positions.take(count + 1))
+        return upTo(session, count)
     }
+
+    /** [session] as it was after its first [moveCount] moves. */
+    fun upTo(session: GameSession, moveCount: Int): GameSession =
+        session.copy(moves = session.moves.take(moveCount), positions = session.positions.take(moveCount + 1))
 
     /** How many moves are left after an undo, or null when there is nothing to undo. */
     private fun undoneMoveCount(session: GameSession): Int? {

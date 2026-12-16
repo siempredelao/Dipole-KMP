@@ -22,12 +22,13 @@ package gc.david.dipole.saves
 
 import gc.david.dipole.game.DipoleRules
 import gc.david.dipole.game.GameSession
+import gc.david.dipole.game.GameSessions
 import gc.david.dipole.game.Player
 import gc.david.dipole.game.Square
 import kotlin.random.Random
 import kotlin.time.Clock
 
-/** Creates a [SavedGame] from the game being played, with a new id and the time it was saved. */
+/** Creates a [SavedGame] from the game being played, with a new id and the time it was saved, and back. */
 class SavedGameFactory(
     private val random: Random,
     private val clock: Clock,
@@ -50,6 +51,10 @@ class SavedGameFactory(
             whiteStart = whiteStartOf(session),
         )
     }
+
+    /** The game saved as [game], or null if its moves can't be replayed. */
+    fun restore(game: SavedGame): GameSession? =
+        GameSessions.replay(game.mode, game.moves, game.difficulty, game.humanSide, DipoleRules.initial(game.whiteStart))
 
     /** A game loaded from an old save keeps its old start, so it still loads once saved again. */
     private fun whiteStartOf(session: GameSession): Square =

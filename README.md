@@ -27,7 +27,8 @@ colour-blind and low-vision players.
 - `core/src/commonMain/.../game` - the pieces as plain data (`Dipole.kt`), the rules
   (`DipoleRules.kt`) and the computer opponent (`ComputerPlayer.kt`, which also works out the move
   hints; Expert and the hints use the stronger `DeepSearch.kt`). `GameSession` is a game in progress
-  (mode, moves, positions) and `GameSessions` plays, undoes and replays it.
+  (mode, moves, positions) and `GameSessions` plays, undoes and replays it. `GameReview` judges the
+  moves of a finished game for the review screen (it has nothing to do with the `review` module below).
 - `core/src/commonMain/.../saves` - saved games (`SavedGame`), created by `SavedGameFactory`,
   turned into text by `SavedGameCodec` and stored with multiplatform-settings.
 - `core/src/commonMain/.../sound` - move and capture sounds, synthesized in code (`ToneSynth`) and
@@ -47,10 +48,11 @@ colour-blind and low-vision players.
   Games (`androidMain`) or Game Center (`iosMain`). It reads games from `core`; `core` doesn't know it.
 - `composeApp/src/commonMain/composeResources` - UI strings: English in `values`, translations in
   `values-<language>`.
-- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between six
-  screens: the game (`GameViewModel` + `GameScreen`), the rules, the tutorial
-  (`TutorialViewModel` + `TutorialScreen`), the statistics, About and the licenses. `SettingsViewModel` holds the
-  appearance and sound settings for the whole app. `GameUiStateMapper` works out what the game
+- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between seven
+  screens: the game (`GameViewModel` + `GameScreen`), the review of a finished game
+  (`GameReviewViewModel` + `GameReviewScreen`), the rules, the tutorial (`TutorialViewModel` +
+  `TutorialScreen`), the statistics, About and the licenses. `SettingsViewModel` holds the appearance
+  and sound settings for the whole app. `GameUiStateMapper` works out what the game
   screen shows (movable stacks, targets, status), so the composables only read fields.
 - `composeApp/src/commonMain/.../di` - dependency injection with Koin: `AppModules.kt` declares
   storage, the computer players and the ViewModels, and `DipoleApp` starts Koin on every platform.

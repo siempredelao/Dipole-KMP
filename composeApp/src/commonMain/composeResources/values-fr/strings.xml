@@ -62,6 +62,20 @@
     <string name="statistics_won">Parties gagnées</string>
     <string name="statistics_fewest_moves">Victoire en moins de coups</string>
     <string name="statistics_what_counts">Seules les parties terminées comptent. Les victoires avec Indice ou Défaire comptent comme gagnées, mais pas pour la victoire en moins de coups. Les parties chargées comptent aussi, mais ni pour la victoire en moins de coups ni pour les séries de victoires.</string>
+    <string name="review_game">Analyser la partie</string>
+    <string name="review_analysing">Analyse : %1$d coups sur %2$d</string>
+    <string name="review_no_mistakes">Aucune erreur. Bien joué !</string>
+    <string name="review_position">Coup %1$d sur %2$d</string>
+    <string name="review_previous">Coup précédent</string>
+    <string name="review_next">Coup suivant</string>
+    <string name="review_next_mistake">Erreur suivante</string>
+    <string name="review_show_best">Voir un meilleur coup</string>
+    <string name="review_show_played">Voir le coup joué</string>
+    <string name="review_forced">Seul coup possible</string>
+    <string name="review_best">Meilleur coup</string>
+    <string name="review_good">Bon coup</string>
+    <string name="review_mistake">Erreur</string>
+    <string name="review_blunder">Grosse erreur</string>
     <string name="rate_app">Noter Dipole</string>
     <string name="appearance">Apparence</string>
     <string name="appearance_mode">Mode</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">Jouez encore %1$d partie pour voir vos statistiques</item>
         <item quantity="other">Jouez encore %1$d parties pour voir vos statistiques</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d erreur</item>
+        <item quantity="other">%1$d erreurs</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d grosse erreur</item>
+        <item quantity="other">%1$d grosses erreurs</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d coup</item>

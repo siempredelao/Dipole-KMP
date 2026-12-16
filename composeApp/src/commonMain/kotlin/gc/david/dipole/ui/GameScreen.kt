@@ -108,6 +108,7 @@ import gc.david.dipole.resources.load_game_title
 import gc.david.dipole.resources.new_game
 import gc.david.dipole.resources.play_again
 import gc.david.dipole.resources.rate_app
+import gc.david.dipole.resources.review_game
 import gc.david.dipole.resources.rules_title
 import gc.david.dipole.resources.save_game_title
 import gc.david.dipole.resources.settings
@@ -152,6 +153,8 @@ fun GameScreen(
     onRulesClick: () -> Unit,
     onAboutClick: () -> Unit,
     onStatisticsClick: () -> Unit,
+    /** Opens the review of the game that just ended. */
+    onReviewClick: () -> Unit,
     /** Opens the platform's achievements screen; null where there is none, which hides the menu entry. */
     onAchievementsClick: (() -> Unit)? = null,
     onLeaderboardsClick: (() -> Unit)? = null,
@@ -242,9 +245,10 @@ fun GameScreen(
 
             PlayerTray(uiState, bottomPlayer, trayModifier)
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 if (uiState.status.winner != null) {
-                    // Once someone has won there is nothing to take back or hint, so offer a new game instead.
+                    // Once someone has won there is nothing to take back or hint, so offer what comes next instead.
+                    OutlinedButton(onClick = onReviewClick) { Text(stringResource(Res.string.review_game)) }
                     Button(onClick = { onAction(GameAction.NewGameClicked) }) {
                         Text(stringResource(Res.string.play_again))
                     }

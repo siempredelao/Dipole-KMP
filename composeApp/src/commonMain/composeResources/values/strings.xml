@@ -62,6 +62,20 @@
     <string name="statistics_won">Games won</string>
     <string name="statistics_fewest_moves">Fewest moves to win</string>
     <string name="statistics_what_counts">Only finished games count. Wins with Hint or Undo count as won, but not towards your fewest moves. Loaded games count too, but not towards your fewest moves or your winning streaks.</string>
+    <string name="review_game">Review game</string>
+    <string name="review_analysing">Analysing: %1$d of %2$d moves</string>
+    <string name="review_no_mistakes">No mistakes. Well played!</string>
+    <string name="review_position">Move %1$d of %2$d</string>
+    <string name="review_previous">Previous move</string>
+    <string name="review_next">Next move</string>
+    <string name="review_next_mistake">Next mistake</string>
+    <string name="review_show_best">Show better move</string>
+    <string name="review_show_played">Show move played</string>
+    <string name="review_forced">Only move</string>
+    <string name="review_best">Best move</string>
+    <string name="review_good">Good move</string>
+    <string name="review_mistake">Mistake</string>
+    <string name="review_blunder">Blunder</string>
     <string name="rate_app">Rate Dipole</string>
     <string name="appearance">Appearance</string>
     <string name="appearance_mode">Mode</string>
@@ -140,6 +154,14 @@
     <plurals name="message_statistics_locked">
         <item quantity="one">Play %1$d more game to see your statistics</item>
         <item quantity="other">Play %1$d more games to see your statistics</item>
+    </plurals>
+    <plurals name="review_mistakes">
+        <item quantity="one">%1$d mistake</item>
+        <item quantity="other">%1$d mistakes</item>
+    </plurals>
+    <plurals name="review_blunders">
+        <item quantity="one">%1$d blunder</item>
+        <item quantity="other">%1$d blunders</item>
     </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d move</item>

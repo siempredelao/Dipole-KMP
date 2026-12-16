@@ -34,6 +34,7 @@ import gc.david.dipole.game.Move
 import gc.david.dipole.game.Square
 import gc.david.dipole.saves.GamePreferences
 import gc.david.dipole.saves.SavedGame
+import gc.david.dipole.saves.SavedGameCodec
 import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.saves.SavedGamesRepository
 import gc.david.dipole.review.ReviewTracker
@@ -243,19 +244,16 @@ class GameViewModel(
     private fun humanBeatTheComputer(session: GameSession) =
         session.mode == GameMode.VsComputer && DipoleRules.winner(session.state) == session.humanSide
 
+    /** The current game as text, to open it in the review screen. */
+    fun gameForReview(): String = SavedGameCodec.encode(savedGames.create(_uiState.value.session, name = "review"))
+
     private fun save(name: String) {
         repository.save(savedGames.create(_uiState.value.session, name))
         updateUi { it.copy(dialog = null, message = GameMessage.GameSaved, hasSavedGames = true) }
     }
 
     private fun load(game: SavedGame) {
-        val session = GameSessions.replay(
-            game.mode,
-            game.moves,
-            game.difficulty,
-            game.humanSide,
-            DipoleRules.initial(game.whiteStart),
-        )
+        val session = savedGames.restore(game)
         if (session == null) {
             updateUi { it.copy(dialog = null, message = GameMessage.SaveUnreadable) }
             return

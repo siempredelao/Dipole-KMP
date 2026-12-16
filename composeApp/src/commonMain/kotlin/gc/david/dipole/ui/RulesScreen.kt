@@ -38,9 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,10 +56,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The rules of the game, opened from the info icon next to the title, with a way into the tutorial. */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun RulesScreen(onBack: () -> Unit, onShowTutorial: () -> Unit) {
-    BackHandler(onBack = onBack)
+    OnBack(onBack)
     Column(
         modifier = Modifier
             .fillMaxSize()

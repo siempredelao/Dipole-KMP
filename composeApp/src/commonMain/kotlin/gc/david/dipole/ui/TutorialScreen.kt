@@ -54,9 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -94,7 +92,6 @@ import org.jetbrains.compose.resources.stringResource
  * The tutorial wizard, showing the page in [uiState]. Swiping or Back and Next move between pages;
  * Skip and Start playing close it.
  */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun TutorialScreen(uiState: TutorialUiState, onAction: (TutorialAction) -> Unit) {
     val page = uiState.page
@@ -102,7 +99,7 @@ fun TutorialScreen(uiState: TutorialUiState, onAction: (TutorialAction) -> Unit)
     val isFirst = page.ordinal == 0
     val isLast = page.ordinal == pages.lastIndex
 
-    BackHandler {
+    OnBack {
         onAction(if (isFirst) TutorialAction.Closed else TutorialAction.BackClicked)
     }
 

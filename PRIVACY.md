@@ -63,4 +63,4 @@ If this policy changes, the new version will be published at this address with a
 
 ## Contact
 
-Questions: davidaguiargonzalez@gmail.com
+Questions: davidaguiargonzalez+dipole@gmail.com

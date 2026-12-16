@@ -78,6 +78,20 @@
     <string name="credits_designed_by">Dipole was designed by Mark Steere.</string>
     <string name="credits_more_games">More games by Mark Steere: %1$s</string>
     <string name="credits_official_rules">Official rules (PDF)</string>
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_hello_title">Hi!</string>
+    <string name="about_hello">Thanks for downloading Dipole, it means a lot to me. I’m David and this game was developed by me for learning purposes. I hope you enjoy playing it as much as I enjoyed making it.</string>
+    <string name="about_whats_new">What’s new</string>
+    <string-array name="about_whats_new_items">
+        <item>Leaderboards on Android and iOS: how few moves do you need to win on Hard?</item>
+        <item>This screen. Tap the checker up there!</item>
+    </string-array>
+    <string name="about_github">GitHub profile</string>
+    <string name="about_store">Store page</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_translations_title">Found a bad translation?</string>
+    <string name="about_translations">Dipole speaks 11 languages. Tap to email me a better wording.</string>
     <string name="cancel">Cancel</string>
     <string name="back">Back</string>
     <string name="save_game_title">Save game</string>

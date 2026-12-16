@@ -44,9 +44,9 @@ colour-blind and low-vision players.
   Games (`androidMain`) or Game Center (`iosMain`). It reads games from `core`; `core` doesn't know it.
 - `composeApp/src/commonMain/composeResources` - UI strings: English in `values`, translations in
   `values-<language>`.
-- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between three
-  screens: the game (`GameViewModel` + `GameScreen`), the rules and the tutorial
-  (`TutorialViewModel` + `TutorialScreen`). `SettingsViewModel` holds the appearance and sound
+- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between four
+  screens: the game (`GameViewModel` + `GameScreen`), the rules, the tutorial
+  (`TutorialViewModel` + `TutorialScreen`) and About. `SettingsViewModel` holds the appearance and sound
   settings for the whole app. `GameUiStateMapper` works out what the game screen shows (movable
   stacks, targets, status), so the composables only read fields.
 - `composeApp/src/commonMain/.../di` - dependency injection with Koin: `AppModules.kt` declares
@@ -87,7 +87,7 @@ popup (Google Play's in-app review on Android, `SKStoreReviewController` on iOS)
 The stores add their own limits (Google about once a month, Apple 3 times a year) and never say
 whether the popup appeared. The counters stay on the device, under `review_*` settings keys.
 "Rate Dipole" in the settings menu opens the store page instead, since the stores don't allow the
-popup behind a button; it shows on Android, and on iOS once `DIPOLE_IN_STORES` in `GameScreen.kt`
+popup behind a button; it shows on Android, and on iOS once `DIPOLE_IN_STORES` in `AppLinks.kt`
 has the App Store ID.
 
 To see the popup: on Android, install from a Play internal testing track or internal app sharing
@@ -149,7 +149,8 @@ covers this implementation only.
 ### App version
 
 `android-versionName` and `android-versionCode` in `gradle/libs.versions.toml` set the version on every
-platform; nothing else needs changing for a release. `appVersion()` reads it back from the running app.
+platform. For a release, change them and the "What's new" items on the About screen
+(`about_whats_new_items` in every `strings.xml`). `appVersion()` reads it back from the running app.
 On iOS the "Set Version" build phase (`iosApp/Configuration/set-version.sh`) copies both into the app.
 
 ### Signed release for Google Play

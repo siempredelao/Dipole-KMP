@@ -78,6 +78,20 @@
     <string name="credits_designed_by">Dipole, Mark Steere tarafından tasarlandı.</string>
     <string name="credits_more_games">Mark Steere’in diğer oyunları: %1$s</string>
     <string name="credits_official_rules">Resmî kurallar (PDF)</string>
+    <string name="about">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_hello_title">Merhaba!</string>
+    <string name="about_hello">Dipole’ı indirdiğin için teşekkürler, bu benim için çok değerli. Ben David, bu oyunu öğrenmek amacıyla geliştirdim. Umarım oynarken, benim yaparken aldığım kadar keyif alırsın.</string>
+    <string name="about_whats_new">Yenilikler</string>
+    <string-array name="about_whats_new_items">
+        <item>Android ve iOS’ta liderlik tabloları: Zor seviyede en az kaç hamlede kazanabilirsin?</item>
+        <item>Bu ekran. Yukarıdaki taşa dokun!</item>
+    </string-array>
+    <string name="about_github">GitHub profili</string>
+    <string name="about_store">Mağaza sayfası</string>
+    <string name="about_privacy">Gizlilik politikası</string>
+    <string name="about_translations_title">Kötü bir çeviri mi gördün?</string>
+    <string name="about_translations">Dipole 11 dil konuşuyor. Daha iyi bir ifadeyi bana e-postayla göndermek için dokun.</string>
     <string name="cancel">İptal</string>
     <string name="back">Geri</string>
     <string name="save_game_title">Oyunu kaydet</string>

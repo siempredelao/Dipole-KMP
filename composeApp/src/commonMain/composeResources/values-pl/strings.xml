@@ -78,6 +78,20 @@
     <string name="credits_designed_by">Grę Dipole zaprojektował Mark Steere.</string>
     <string name="credits_more_games">Więcej gier Marka Steere’a: %1$s</string>
     <string name="credits_official_rules">Oficjalne zasady (PDF)</string>
+    <string name="about">O aplikacji</string>
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_hello_title">Cześć!</string>
+    <string name="about_hello">Dzięki za pobranie Dipole, to wiele dla mnie znaczy. Nazywam się David, a ta gra to mój własny projekt, stworzony w celach edukacyjnych. Mam nadzieję, że granie sprawi Ci tyle radości, ile mnie sprawiło jej tworzenie.</string>
+    <string name="about_whats_new">Co nowego</string>
+    <string-array name="about_whats_new_items">
+        <item>Rankingi na Androidzie i iOS: ilu ruchów potrzebujesz, żeby wygrać na poziomie Trudny?</item>
+        <item>Ten ekran. Dotknij pionka u góry!</item>
+    </string-array>
+    <string name="about_github">Profil na GitHubie</string>
+    <string name="about_store">Strona w sklepie</string>
+    <string name="about_privacy">Polityka prywatności</string>
+    <string name="about_translations_title">Widzisz złe tłumaczenie?</string>
+    <string name="about_translations">Dipole mówi w 11 językach. Dotknij, żeby wysłać mi lepszą wersję e-mailem.</string>
     <string name="cancel">Anuluj</string>
     <string name="back">Wstecz</string>
     <string name="save_game_title">Zapisz grę</string>

@@ -33,6 +33,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.AchievementsClient
+import gc.david.dipole.appVersion
 import gc.david.dipole.di.appModules
 import gc.david.dipole.review.ReviewPrompter
 import gc.david.dipole.review.ReviewTracker
@@ -92,6 +93,7 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onAction = viewModel::onAction,
                     onSettingsAction = settingsViewModel::onAction,
                     onRulesClick = { navController.navigate(RulesRoute) },
+                    onAboutClick = { navController.navigate(AboutRoute) },
                     onAchievementsClick = if (achievements.isAvailable) achievements::showAchievements else null,
                     onLeaderboardsClick = if (achievements.hasLeaderboards) achievements::showLeaderboards else null,
                 )
@@ -101,6 +103,14 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                 RulesScreen(
                     onBack = { navController.popBackStack() },
                     onShowTutorial = { navController.navigate(TutorialRoute) },
+                )
+            }
+
+            composable<AboutRoute> {
+                AboutScreen(
+                    version = appVersion(),
+                    soundOn = settings.soundOn,
+                    onBack = { navController.popBackStack() },
                 )
             }
 

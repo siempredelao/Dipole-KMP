@@ -31,3 +31,6 @@ data object RulesRoute
 
 @Serializable
 data object TutorialRoute
+
+@Serializable
+data object AboutRoute

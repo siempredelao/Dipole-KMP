@@ -87,6 +87,7 @@ import gc.david.dipole.game.Player
 import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
 import gc.david.dipole.resources.Res
+import gc.david.dipole.resources.about
 import gc.david.dipole.resources.achievements
 import gc.david.dipole.resources.appearance
 import gc.david.dipole.resources.bear_off_button
@@ -122,7 +123,6 @@ import gc.david.dipole.resources.tap_target_help
 import gc.david.dipole.resources.tray_off_board
 import gc.david.dipole.resources.tray_on_board
 import gc.david.dipole.resources.undo
-import gc.david.dipole.review.StoreApp
 import gc.david.dipole.review.StoreLinks
 import gc.david.dipole.sound.GameSound
 import gc.david.dipole.sound.playSound
@@ -131,8 +131,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private val WhiteChecker = Color(0xFFF5F0E6)
-private val BlackChecker = Color(0xFF26211E)
+internal val WhiteChecker = Color(0xFFF5F0E6)
+internal val BlackChecker = Color(0xFF26211E)
 
 private val appColors: AppColors @Composable get() = LocalAppColors.current
 private val boardColors: BoardColors @Composable get() = LocalBoardColors.current
@@ -145,6 +145,7 @@ fun GameScreen(
     onAction: (GameAction) -> Unit,
     onSettingsAction: (SettingsAction) -> Unit,
     onRulesClick: () -> Unit,
+    onAboutClick: () -> Unit,
     /** Opens the platform's achievements screen; null where there is none, which hides the menu entry. */
     onAchievementsClick: (() -> Unit)? = null,
     onLeaderboardsClick: (() -> Unit)? = null,
@@ -187,7 +188,16 @@ fun GameScreen(
                         )
                     }
                 }
-                SettingsMenu(uiState, settings, onAction, onSettingsAction, onAchievementsClick, onLeaderboardsClick, Modifier.align(Alignment.CenterEnd))
+                SettingsMenu(
+                    uiState = uiState,
+                    settings = settings,
+                    onAction = onAction,
+                    onSettingsAction = onSettingsAction,
+                    onAboutClick = onAboutClick,
+                    onAchievementsClick = onAchievementsClick,
+                    onLeaderboardsClick = onLeaderboardsClick,
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                )
             }
             Text(
                 modeLabel(session.mode, session.difficulty),
@@ -339,6 +349,7 @@ private fun SettingsMenu(
     settings: SettingsUiState,
     onAction: (GameAction) -> Unit,
     onSettingsAction: (SettingsAction) -> Unit,
+    onAboutClick: () -> Unit,
     onAchievementsClick: (() -> Unit)?,
     onLeaderboardsClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -382,8 +393,7 @@ private fun SettingsMenu(
                 trailingIcon = { Switch(checked = settings.soundOn, onCheckedChange = null) },
             )
 
-            val storePage = remember { StoreLinks.storePageUrl(DIPOLE_IN_STORES) }
-            if (onAchievementsClick != null || onLeaderboardsClick != null || storePage != null) HorizontalDivider()
+            HorizontalDivider()
 
             if (onAchievementsClick != null) {
                 DropdownMenuItem(
@@ -405,6 +415,7 @@ private fun SettingsMenu(
                 )
             }
 
+            val storePage = remember { StoreLinks.storePageUrl(DIPOLE_IN_STORES) }
             if (storePage != null) {
                 val uriHandler = LocalUriHandler.current
                 DropdownMenuItem(
@@ -416,12 +427,17 @@ private fun SettingsMenu(
                     },
                 )
             }
+
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.about)) },
+                onClick = {
+                    onAction(GameAction.MenuDismissed)
+                    onAboutClick()
+                },
+            )
         }
     }
 }
-
-/** Dipole's IDs in the stores; add the App Store ID once the app is published there. */
-private val DIPOLE_IN_STORES = StoreApp(androidPackage = "gc.david.dipole")
 
 private const val BLINKS = 3
 private const val BLINK_HALF_MILLIS = 200

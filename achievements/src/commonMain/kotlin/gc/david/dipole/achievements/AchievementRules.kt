@@ -24,7 +24,7 @@ package gc.david.dipole.achievements
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.DipoleRules
 import gc.david.dipole.game.GameMode
-import gc.david.dipole.game.MoveKind
+import gc.david.dipole.game.GameSessions
 import gc.david.dipole.game.Player
 
 /** Which achievements a finished game earns. Pure: the stores ignore an achievement unlocked twice. */
@@ -70,20 +70,13 @@ object AchievementRules {
 
     /** Indexes in the session's moves of the moves [player] made. */
     internal fun humanMoves(game: FinishedGame, player: Player): List<Int> =
-        game.session.moves.indices.filter { game.session.positions[it].toMove == player }
+        GameSessions.moveIndexes(game.session, player)
 
     /** The biggest enemy stack [player] took in one move. */
     private fun biggestCapture(game: FinishedGame, player: Player): Int =
-        captures(game).filter { (mover, _) -> mover == player }.maxOfOrNull { it.second } ?: 0
+        GameSessions.captures(game.session).filter { (mover, _) -> mover == player }.maxOfOrNull { it.second } ?: 0
 
     /** How many of [player]'s checkers the opponent captured. */
     private fun capturedCheckers(game: FinishedGame, player: Player): Int =
-        captures(game).filter { (mover, _) -> mover == player.opponent }.sumOf { it.second }
-
-    /** Every capture in the game, as the player who made it and the checkers taken. */
-    private fun captures(game: FinishedGame): List<Pair<Player, Int>> =
-        game.session.moves.mapIndexedNotNull { i, move ->
-            val before = game.session.positions[i]
-            (DipoleRules.kindOf(before, move) as? MoveKind.Capture)?.let { before.toMove to it.captured }
-        }
+        GameSessions.captures(game.session).filter { (mover, _) -> mover == player.opponent }.sumOf { it.second }
 }

@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Lyd og vibration</string>
     <string name="achievements">Præstationer</string>
     <string name="leaderboards">Ranglister</string>
+    <string name="statistics">Statistik</string>
+    <string name="statistics_finished">Færdige spil</string>
+    <string name="statistics_current_streak">Nuværende sejrsstime</string>
+    <string name="statistics_best_streak">Bedste sejrsstime</string>
+    <string name="statistics_captured">Slåede brikker</string>
+    <string name="statistics_played">Spillede spil</string>
+    <string name="statistics_won">Vundne spil</string>
+    <string name="statistics_fewest_moves">Færrest træk til sejr</string>
+    <string name="statistics_what_counts">Kun færdige spil tæller. Sejre med Tip eller Fortryd tæller som vundne, men ikke til færrest træk. Indlæste spil tæller også, men ikke til færrest træk eller sejrsstimer.</string>
     <string name="rate_app">Bedøm Dipole</string>
     <string name="appearance">Udseende</string>
     <string name="appearance_mode">Tilstand</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Det er tvunget at trække. En spiller uden lovlige træk står over, mens den anden spiller videre. Her kan den sorte brik hverken rykke frem eller slå, så Sort står over.</string>
     <string name="tutorial_tips_title">Sejr og tips</string>
     <string name="tutorial_tips">Spillet slutter, når en spiller ikke har flere brikker. Sidder du fast? Tryk på Tip og derefter på en af dine stakke, så blinker dens bedste træk på brættet. Fortryd tager dit sidste træk tilbage.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Spil %1$d spil mere for at se din statistik</item>
+        <item quantity="other">Spil %1$d spil mere for at se din statistik</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d træk</item>
         <item quantity="other">%1$d træk</item>

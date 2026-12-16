@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Son et vibration</string>
     <string name="achievements">Succès</string>
     <string name="leaderboards">Classements</string>
+    <string name="statistics">Statistiques</string>
+    <string name="statistics_finished">Parties terminées</string>
+    <string name="statistics_current_streak">Série de victoires en cours</string>
+    <string name="statistics_best_streak">Meilleure série de victoires</string>
+    <string name="statistics_captured">Pions capturés</string>
+    <string name="statistics_played">Parties jouées</string>
+    <string name="statistics_won">Parties gagnées</string>
+    <string name="statistics_fewest_moves">Victoire en moins de coups</string>
+    <string name="statistics_what_counts">Seules les parties terminées comptent. Les victoires avec Indice ou Défaire comptent comme gagnées, mais pas pour la victoire en moins de coups. Les parties chargées comptent aussi, mais ni pour la victoire en moins de coups ni pour les séries de victoires.</string>
     <string name="rate_app">Noter Dipole</string>
     <string name="appearance">Apparence</string>
     <string name="appearance_mode">Mode</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Jouer est obligatoire. Un joueur sans coup légal passe son tour pendant que l’autre continue. Ici, le pion noir ne peut ni avancer ni capturer : les noirs passent leur tour.</string>
     <string name="tutorial_tips_title">Gagner et astuces</string>
     <string name="tutorial_tips">La partie se termine quand un joueur n’a plus de pions. Bloqué ? Touchez Indice puis une de vos piles : son meilleur coup clignote sur le plateau. Défaire annule votre dernier coup.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Jouez encore %1$d partie pour voir vos statistiques</item>
+        <item quantity="other">Jouez encore %1$d parties pour voir vos statistiques</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d coup</item>
         <item quantity="other">%1$d coups</item>

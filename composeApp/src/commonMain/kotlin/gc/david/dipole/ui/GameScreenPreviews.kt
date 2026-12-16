@@ -141,6 +141,7 @@ internal fun PreviewScreen(uiState: GameUiState) {
         onAction = {},
         onSettingsAction = {},
         onRulesClick = {},
-        onAboutClick = {}
+        onAboutClick = {},
+        onStatisticsClick = {},
     )
 }

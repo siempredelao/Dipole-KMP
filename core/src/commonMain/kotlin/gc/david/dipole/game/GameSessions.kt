@@ -56,6 +56,17 @@ object GameSessions {
         return positions.size > 1 && positions[positions.size - 2].toMove == session.state.toMove
     }
 
+    /** Indexes in the session's moves of the moves [player] made. */
+    fun moveIndexes(session: GameSession, player: Player): List<Int> =
+        session.moves.indices.filter { session.positions[it].toMove == player }
+
+    /** Every capture in the game, as the player who made it and the checkers taken. */
+    fun captures(session: GameSession): List<Pair<Player, Int>> =
+        session.moves.mapIndexedNotNull { i, move ->
+            val before = session.positions[i]
+            (DipoleRules.kindOf(before, move) as? MoveKind.Capture)?.let { before.toMove to it.captured }
+        }
+
     fun canUndo(session: GameSession): Boolean = !isComputerTurn(session) && undoneMoveCount(session) != null
 
     /**

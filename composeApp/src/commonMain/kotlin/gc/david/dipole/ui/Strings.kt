@@ -37,6 +37,7 @@ import gc.david.dipole.resources.difficulty_medium_description
 import gc.david.dipole.resources.message_game_loaded
 import gc.david.dipole.resources.message_game_saved
 import gc.david.dipole.resources.message_save_unreadable
+import gc.david.dipole.resources.message_statistics_locked
 import gc.david.dipole.resources.mode_two_players
 import gc.david.dipole.resources.mode_vs_computer
 import gc.david.dipole.resources.months_short
@@ -46,6 +47,7 @@ import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -83,12 +85,14 @@ fun levelName(difficulty: Difficulty): String = "${stringResource(difficulty.lab
 val Player.label: StringResource
     get() = if (this == Player.White) Res.string.player_white else Res.string.player_black
 
-val GameMessage.text: StringResource
-    get() = when (this) {
-        GameMessage.GameSaved -> Res.string.message_game_saved
-        GameMessage.GameLoaded -> Res.string.message_game_loaded
-        GameMessage.SaveUnreadable -> Res.string.message_save_unreadable
-    }
+@Composable
+fun messageText(message: GameMessage): String = when (message) {
+    GameMessage.GameSaved -> stringResource(Res.string.message_game_saved)
+    GameMessage.GameLoaded -> stringResource(Res.string.message_game_loaded)
+    GameMessage.SaveUnreadable -> stringResource(Res.string.message_save_unreadable)
+    is GameMessage.StatisticsLocked ->
+        pluralStringResource(Res.plurals.message_statistics_locked, message.gamesLeft, message.gamesLeft)
+}
 
 /** "vs Computer · Easy · Spark" or "2 Players". */
 @Composable

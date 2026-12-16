@@ -40,6 +40,7 @@ import gc.david.dipole.resources.Res
 import gc.david.dipole.review.ReviewPrompter
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.saves.GamePreferences
+import gc.david.dipole.stats.StatisticsStore
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -96,6 +97,7 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onSettingsAction = settingsViewModel::onAction,
                     onRulesClick = { navController.navigate(RulesRoute) },
                     onAboutClick = { navController.navigate(AboutRoute) },
+                    onStatisticsClick = { navController.navigate(StatisticsRoute) },
                     onAchievementsClick = if (achievements.isAvailable) achievements::showAchievements else null,
                     onLeaderboardsClick = if (achievements.hasLeaderboards) achievements::showLeaderboards else null,
                 )
@@ -106,6 +108,11 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
                     onBack = { navController.popBackStack() },
                     onShowTutorial = { navController.navigate(TutorialRoute) },
                 )
+            }
+
+            composable<StatisticsRoute> {
+                val store = koinInject<StatisticsStore>()
+                StatisticsScreen(remember { store.statistics }, onBack = { navController.popBackStack() })
             }
 
             composable<AboutRoute> {

@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Dźwięk i wibracje</string>
     <string name="achievements">Osiągnięcia</string>
     <string name="leaderboards">Rankingi</string>
+    <string name="statistics">Statystyki</string>
+    <string name="statistics_finished">Ukończone gry</string>
+    <string name="statistics_current_streak">Obecna seria wygranych</string>
+    <string name="statistics_best_streak">Najlepsza seria wygranych</string>
+    <string name="statistics_captured">Zbite pionki</string>
+    <string name="statistics_played">Rozegrane gry</string>
+    <string name="statistics_won">Wygrane gry</string>
+    <string name="statistics_fewest_moves">Najmniej ruchów do wygranej</string>
+    <string name="statistics_what_counts">Liczą się tylko ukończone gry. Wygrane z użyciem Podpowiedzi lub Cofnij liczą się jako wygrane, ale nie do najmniejszej liczby ruchów. Wczytane gry też się liczą, ale nie do najmniejszej liczby ruchów ani do serii wygranych.</string>
     <string name="rate_app">Oceń Dipole</string>
     <string name="appearance">Wygląd</string>
     <string name="appearance_mode">Tryb</string>
@@ -128,6 +137,12 @@
     <string name="tutorial_sitting_out">Ruch jest obowiązkowy. Gracz bez dozwolonego ruchu traci kolejkę, a drugi gra dalej. Tutaj czarny pionek nie może ani iść do przodu, ani bić, więc czarne tracą kolejkę.</string>
     <string name="tutorial_tips_title">Wygrana i wskazówki</string>
     <string name="tutorial_tips">Gra kończy się, gdy jednemu z graczy nie zostanie żaden pionek. Utknąłeś? Dotknij Podpowiedź, a potem jednego ze swoich stosów, a jego najlepszy ruch zamiga na planszy. Cofnij wycofuje twój ostatni ruch.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Zagraj jeszcze %1$d grę, aby zobaczyć statystyki</item>
+        <item quantity="few">Zagraj jeszcze %1$d gry, aby zobaczyć statystyki</item>
+        <item quantity="many">Zagraj jeszcze %1$d gier, aby zobaczyć statystyki</item>
+        <item quantity="other">Zagraj jeszcze %1$d gry, aby zobaczyć statystyki</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d ruch</item>
         <item quantity="few">%1$d ruchy</item>

@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Ljud och vibration</string>
     <string name="achievements">Prestationer</string>
     <string name="leaderboards">Topplistor</string>
+    <string name="statistics">Statistik</string>
+    <string name="statistics_finished">Avslutade spel</string>
+    <string name="statistics_current_streak">Nuvarande vinstsvit</string>
+    <string name="statistics_best_streak">Bästa vinstsvit</string>
+    <string name="statistics_captured">Slagna pjäser</string>
+    <string name="statistics_played">Spelade spel</string>
+    <string name="statistics_won">Vunna spel</string>
+    <string name="statistics_fewest_moves">Minst antal drag till vinst</string>
+    <string name="statistics_what_counts">Bara avslutade spel räknas. Vinster med Tips eller Ångra räknas som vunna, men inte för minst antal drag. Laddade spel räknas också, men inte för minst antal drag eller vinstsviter.</string>
     <string name="rate_app">Betygsätt Dipole</string>
     <string name="appearance">Utseende</string>
     <string name="appearance_mode">Läge</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Det är dragtvång. En spelare utan tillåtna drag står över medan den andra spelar vidare. Här kan den svarta pjäsen varken gå framåt eller slå, så Svart står över.</string>
     <string name="tutorial_tips_title">Vinst och tips</string>
     <string name="tutorial_tips">Spelet slutar när en spelare inte har några pjäser kvar. Fastnat? Tryck på Tips och sedan på en av dina högar, så blinkar dess bästa drag på brädet. Ångra tar tillbaka ditt senaste drag.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Spela %1$d spel till för att se din statistik</item>
+        <item quantity="other">Spela %1$d spel till för att se din statistik</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d drag</item>
         <item quantity="other">%1$d drag</item>

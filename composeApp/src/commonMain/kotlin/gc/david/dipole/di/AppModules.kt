@@ -34,6 +34,8 @@ import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.saves.SavedGamesRepository
 import gc.david.dipole.saves.SettingsGamePreferences
 import gc.david.dipole.saves.SettingsSavedGamesRepository
+import gc.david.dipole.stats.SettingsStatisticsStore
+import gc.david.dipole.stats.StatisticsStore
 import gc.david.dipole.ui.GameViewModel
 import gc.david.dipole.ui.SettingsViewModel
 import gc.david.dipole.ui.TutorialViewModel
@@ -51,7 +53,7 @@ val HINTER = named("hinter")
 /** Where the computer thinks, off the main thread. */
 val COMPUTE = named("compute")
 
-/** Storage: one [Settings] store shared by the preferences, the saved games, the review counters and the achievements. */
+/** Storage: one [Settings] store shared by the preferences, the saved games, the counters, the achievements and the statistics. */
 val dataModule = module {
     single<Settings> { Settings() }
     single<GamePreferences> { SettingsGamePreferences(get()) }
@@ -62,6 +64,7 @@ val dataModule = module {
     single { ReviewTracker(get(), get()) }
     single<AchievementStore> { SettingsAchievementStore(get()) }
     single { AchievementTracker(get()) }
+    single<StatisticsStore> { SettingsStatisticsStore(get()) }
 }
 
 val gameModule = module {
@@ -83,6 +86,7 @@ val viewModelModule = module {
             clock = get(),
             reviews = get(),
             achievements = get(),
+            statistics = get(),
             computeDispatcher = get(COMPUTE),
         )
     }

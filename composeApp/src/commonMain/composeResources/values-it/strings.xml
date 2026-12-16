@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Suoni e vibrazione</string>
     <string name="achievements">Obiettivi</string>
     <string name="leaderboards">Classifiche</string>
+    <string name="statistics">Statistiche</string>
+    <string name="statistics_finished">Partite finite</string>
+    <string name="statistics_current_streak">Serie di vittorie attuale</string>
+    <string name="statistics_best_streak">Migliore serie di vittorie</string>
+    <string name="statistics_captured">Pedine catturate</string>
+    <string name="statistics_played">Partite giocate</string>
+    <string name="statistics_won">Partite vinte</string>
+    <string name="statistics_fewest_moves">Vittoria con meno mosse</string>
+    <string name="statistics_what_counts">Contano solo le partite finite. Le vittorie con Suggerimento o Annulla mossa contano come vinte, ma non per la vittoria con meno mosse. Anche le partite caricate contano, ma non per la vittoria con meno mosse né per le serie di vittorie.</string>
     <string name="rate_app">Valuta Dipole</string>
     <string name="appearance">Aspetto</string>
     <string name="appearance_mode">Modalità</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Muovere è obbligatorio. Chi non ha mosse legali salta il turno mentre l’altro continua a giocare. Qui la pedina nera non può né avanzare né catturare, quindi il nero salta il turno.</string>
     <string name="tutorial_tips_title">Vincere e consigli</string>
     <string name="tutorial_tips">La partita finisce quando un giocatore resta senza pedine. Bloccato? Tocca Suggerimento e poi una delle tue pile: la sua mossa migliore lampeggia sulla scacchiera. Annulla mossa ritira la tua ultima mossa.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Gioca ancora %1$d partita per vedere le tue statistiche</item>
+        <item quantity="other">Gioca ancora %1$d partite per vedere le tue statistiche</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d mossa</item>
         <item quantity="other">%1$d mosse</item>

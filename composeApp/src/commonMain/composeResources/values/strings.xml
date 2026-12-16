@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Sound and vibration</string>
     <string name="achievements">Achievements</string>
     <string name="leaderboards">Leaderboards</string>
+    <string name="statistics">Statistics</string>
+    <string name="statistics_finished">Games finished</string>
+    <string name="statistics_current_streak">Current winning streak</string>
+    <string name="statistics_best_streak">Best winning streak</string>
+    <string name="statistics_captured">Checkers captured</string>
+    <string name="statistics_played">Games played</string>
+    <string name="statistics_won">Games won</string>
+    <string name="statistics_fewest_moves">Fewest moves to win</string>
+    <string name="statistics_what_counts">Only finished games count. Wins with Hint or Undo count as won, but not towards your fewest moves. Loaded games count too, but not towards your fewest moves or your winning streaks.</string>
     <string name="rate_app">Rate Dipole</string>
     <string name="appearance">Appearance</string>
     <string name="appearance_mode">Mode</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Moving is mandatory. A player with no legal move sits out while the other keeps playing. Here Black’s checker can neither move forward nor capture, so Black sits out.</string>
     <string name="tutorial_tips_title">Winning and tips</string>
     <string name="tutorial_tips">The game ends when one player has no checkers left. Stuck? Tap Hint, then one of your stacks, and its best move blinks on the board. Undo takes back your last move.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Play %1$d more game to see your statistics</item>
+        <item quantity="other">Play %1$d more games to see your statistics</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d move</item>
         <item quantity="other">%1$d moves</item>

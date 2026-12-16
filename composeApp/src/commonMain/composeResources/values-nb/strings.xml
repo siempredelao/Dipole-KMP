@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Lyd og vibrasjon</string>
     <string name="achievements">Prestasjoner</string>
     <string name="leaderboards">Topplister</string>
+    <string name="statistics">Statistikk</string>
+    <string name="statistics_finished">Fullførte spill</string>
+    <string name="statistics_current_streak">Nåværende seiersrekke</string>
+    <string name="statistics_best_streak">Beste seiersrekke</string>
+    <string name="statistics_captured">Slåtte brikker</string>
+    <string name="statistics_played">Spilte spill</string>
+    <string name="statistics_won">Vunne spill</string>
+    <string name="statistics_fewest_moves">Færrest trekk til seier</string>
+    <string name="statistics_what_counts">Bare fullførte spill teller. Seiere med Hint eller Angre teller som vunnet, men ikke for færrest trekk. Innlastede spill teller også, men ikke for færrest trekk eller seiersrekker.</string>
     <string name="rate_app">Vurder Dipole</string>
     <string name="appearance">Utseende</string>
     <string name="appearance_mode">Modus</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Det er trekkplikt. En spiller uten lovlige trekk står over mens den andre spiller videre. Her kan den svarte brikken verken gå frem eller slå, så Svart står over.</string>
     <string name="tutorial_tips_title">Seier og tips</string>
     <string name="tutorial_tips">Spillet slutter når en spiller ikke har flere brikker. Står du fast? Trykk på Hint og så på en av stablene dine, så blinker det beste trekket på brettet. Angre tar tilbake ditt siste trekk.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Spill %1$d spill til for å se statistikken din</item>
+        <item quantity="other">Spill %1$d spill til for å se statistikken din</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d trekk</item>
         <item quantity="other">%1$d trekk</item>

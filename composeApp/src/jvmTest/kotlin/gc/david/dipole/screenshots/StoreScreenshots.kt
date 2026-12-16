@@ -155,6 +155,7 @@ private fun Game(
                 onSettingsAction = {},
                 onRulesClick = {},
                 onAboutClick = {},
+                onStatisticsClick = {},
             )
             overlay()
         }

@@ -54,11 +54,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -108,6 +112,7 @@ import gc.david.dipole.resources.rules_title
 import gc.david.dipole.resources.save_game_title
 import gc.david.dipole.resources.settings
 import gc.david.dipole.resources.sound_and_vibration
+import gc.david.dipole.resources.statistics
 import gc.david.dipole.resources.status_black_sits_out
 import gc.david.dipole.resources.status_black_to_move
 import gc.david.dipole.resources.status_black_wins
@@ -126,7 +131,7 @@ import gc.david.dipole.resources.undo
 import gc.david.dipole.review.StoreLinks
 import gc.david.dipole.sound.GameSound
 import gc.david.dipole.sound.playSound
-import kotlinx.coroutines.delay
+import gc.david.dipole.stats.StatisticsRules
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -146,6 +151,7 @@ fun GameScreen(
     onSettingsAction: (SettingsAction) -> Unit,
     onRulesClick: () -> Unit,
     onAboutClick: () -> Unit,
+    onStatisticsClick: () -> Unit,
     /** Opens the platform's achievements screen; null where there is none, which hides the menu entry. */
     onAchievementsClick: (() -> Unit)? = null,
     onLeaderboardsClick: (() -> Unit)? = null,
@@ -194,6 +200,7 @@ fun GameScreen(
                     onAction = onAction,
                     onSettingsAction = onSettingsAction,
                     onAboutClick = onAboutClick,
+                    onStatisticsClick = onStatisticsClick,
                     onAchievementsClick = onAchievementsClick,
                     onLeaderboardsClick = onLeaderboardsClick,
                     modifier = Modifier.align(Alignment.CenterEnd),
@@ -277,14 +284,6 @@ fun GameScreen(
             } else if (uiState.selected != null) {
                 Text(stringResource(Res.string.tap_target_help), color = appColors.secondaryText)
             }
-
-            uiState.message?.let { message ->
-                Text(stringResource(message.text), color = appColors.secondaryText)
-                LaunchedEffect(message) {
-                    delay(MESSAGE_MILLIS)
-                    onAction(GameAction.MessageShown)
-                }
-            }
         }
 
         ConfettiOverlay(
@@ -298,6 +297,12 @@ fun GameScreen(
                 }
             },
             onFinished = { onAction(GameAction.CelebrationFinished) },
+        )
+
+        MessageSnackbar(
+            message = uiState.message,
+            onShown = { onAction(GameAction.MessageShown) },
+            modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
         )
     }
 
@@ -337,11 +342,24 @@ fun GameScreen(
     }
 }
 
-private const val MESSAGE_MILLIS = 2_000L
+/** Shows [message] over the bottom of the screen for a few seconds, then calls [onShown]. */
+@Composable
+private fun MessageSnackbar(message: GameMessage?, onShown: () -> Unit, modifier: Modifier = Modifier) {
+    val hostState = remember { SnackbarHostState() }
+    val text = message?.let { messageText(it) }
+    val currentOnShown by rememberUpdatedState(onShown)
+    LaunchedEffect(message, text) {
+        // The text can still be loading when the message arrives.
+        if (text.isNullOrEmpty()) return@LaunchedEffect
+        hostState.showSnackbar(text)
+        currentOnShown()
+    }
+    SnackbarHost(hostState, modifier)
+}
 
 /**
- * The settings icon and its menu: New game, Save game, Load game, Appearance, the sound switch and,
- * where the platform has them, Achievements and Rate Dipole.
+ * The settings icon and its menu: New game, Save game, Load game, Appearance, the sound switch,
+ * Statistics and, where the platform has them, Achievements, Leaderboards and Rate Dipole.
  */
 @Composable
 private fun SettingsMenu(
@@ -350,6 +368,7 @@ private fun SettingsMenu(
     onAction: (GameAction) -> Unit,
     onSettingsAction: (SettingsAction) -> Unit,
     onAboutClick: () -> Unit,
+    onStatisticsClick: () -> Unit,
     onAchievementsClick: (() -> Unit)?,
     onLeaderboardsClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -394,6 +413,23 @@ private fun SettingsMenu(
             )
 
             HorizontalDivider()
+
+            val gamesLeft = uiState.gamesToStatistics
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.statistics)) },
+                onClick = {
+                    if (gamesLeft > 0) {
+                        onAction(GameAction.LockedStatisticsClicked)
+                    } else {
+                        onAction(GameAction.MenuDismissed)
+                        onStatisticsClick()
+                    }
+                },
+                // "3/5": how many of the games that open the statistics are finished.
+                trailingIcon = if (gamesLeft == 0) null else {
+                    { Text("${StatisticsRules.GAMES_TO_UNLOCK - gamesLeft}/${StatisticsRules.GAMES_TO_UNLOCK}") }
+                },
+            )
 
             if (onAchievementsClick != null) {
                 DropdownMenuItem(

@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Ses ve titreşim</string>
     <string name="achievements">Başarılar</string>
     <string name="leaderboards">Liderlik tabloları</string>
+    <string name="statistics">İstatistikler</string>
+    <string name="statistics_finished">Biten oyunlar</string>
+    <string name="statistics_current_streak">Şu anki galibiyet serisi</string>
+    <string name="statistics_best_streak">En iyi galibiyet serisi</string>
+    <string name="statistics_captured">Alınan taşlar</string>
+    <string name="statistics_played">Oynanan oyunlar</string>
+    <string name="statistics_won">Kazanılan oyunlar</string>
+    <string name="statistics_fewest_moves">En az hamleyle galibiyet</string>
+    <string name="statistics_what_counts">Yalnızca biten oyunlar sayılır. İpucu veya Geri al ile kazanılan oyunlar galibiyet sayılır, ama en az hamleyle galibiyete dahil edilmez. Yüklenen oyunlar da sayılır, ama en az hamleyle galibiyete ve galibiyet serilerine dahil edilmez.</string>
     <string name="rate_app">Dipole’ı değerlendir</string>
     <string name="appearance">Görünüm</string>
     <string name="appearance_mode">Mod</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Hamle yapmak zorunludur. Geçerli hamlesi olmayan oyuncu sırasını geçer, diğeri oynamaya devam eder. Burada siyah taş ne ilerleyebilir ne de alabilir, bu yüzden Siyah sırasını geçer.</string>
     <string name="tutorial_tips_title">Kazanmak ve ipuçları</string>
     <string name="tutorial_tips">Bir oyuncunun hiç taşı kalmadığında oyun biter. Takıldın mı? İpucu’na, sonra yığınlarından birine dokun; en iyi hamlesi tahtada yanıp söner. Geri al son hamleni geri alır.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">İstatistiklerini görmek için %1$d oyun daha oyna</item>
+        <item quantity="other">İstatistiklerini görmek için %1$d oyun daha oyna</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d hamle</item>
         <item quantity="other">%1$d hamle</item>

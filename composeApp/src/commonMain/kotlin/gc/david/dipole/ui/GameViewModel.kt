@@ -37,6 +37,8 @@ import gc.david.dipole.saves.SavedGame
 import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.saves.SavedGamesRepository
 import gc.david.dipole.review.ReviewTracker
+import gc.david.dipole.stats.StatisticsRules
+import gc.david.dipole.stats.StatisticsStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -60,6 +62,8 @@ class GameViewModel(
     private val reviews: ReviewTracker,
     /** Works out and reports the achievements a finished game earns. */
     private val achievements: AchievementTracker,
+    /** Counts finished games, wins and streaks for the statistics screen. */
+    private val statistics: StatisticsStore,
     private val computeDispatcher: CoroutineDispatcher,
     /** The game to open with; by default a new one against the computer with the last choices. */
     initialSession: GameSession = GameSessions.new(
@@ -74,6 +78,7 @@ class GameViewModel(
             GameUiState(
                 session = initialSession,
                 hasSavedGames = repository.list().isNotEmpty(),
+                gamesToStatistics = StatisticsRules.gamesLeft(statistics.statistics),
             ),
         ),
     )
@@ -127,6 +132,9 @@ class GameViewModel(
             GameAction.MenuDismissed -> updateUi { it.copy(menuOpen = false) }
             GameAction.AppearanceClicked -> updateUi {
                 it.copy(menuOpen = false, dialog = GameDialog.Appearance)
+            }
+            GameAction.LockedStatisticsClicked -> updateUi {
+                it.copy(menuOpen = false, message = GameMessage.StatisticsLocked(it.gamesToStatistics))
             }
             GameAction.SaveClicked -> updateUi {
                 it.copy(menuOpen = false, dialog = GameDialog.Save(clock.now()))
@@ -213,6 +221,13 @@ class GameViewModel(
                 hintedMoves = if (tracking.loaded) emptySet() else tracking.hintedMoves,
             ),
         )
+        statistics.statistics = StatisticsRules.add(
+            statistics.statistics,
+            session,
+            helped = tracking.usedHint || tracking.usedUndo,
+            loaded = tracking.loaded,
+        )
+        updateUi { it.copy(gamesToStatistics = StatisticsRules.gamesLeft(statistics.statistics)) }
         celebrateIfHumanWon(session)
     }
 

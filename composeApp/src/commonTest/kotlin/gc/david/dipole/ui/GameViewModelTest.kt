@@ -39,6 +39,9 @@ import gc.david.dipole.game.Stack
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.review.SettingsReviewStore
 import gc.david.dipole.saves.SavedGameFactory
+import gc.david.dipole.stats.GameStatistics
+import gc.david.dipole.stats.LevelStatistics
+import gc.david.dipole.stats.SettingsStatisticsStore
 import kotlin.random.Random
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -78,6 +81,7 @@ class GameViewModelTest {
     private val preferences = FakeGamePreferences()
     private val reviewStore = SettingsReviewStore(MapSettings())
     private val achievementStore = SettingsAchievementStore(MapSettings())
+    private val statisticsStore = SettingsStatisticsStore(MapSettings())
 
     private fun viewModel(initialSession: GameSession? = null) = GameViewModel(
         repository,
@@ -88,6 +92,7 @@ class GameViewModelTest {
         clock = clock,
         reviews = ReviewTracker(reviewStore, clock),
         achievements = AchievementTracker(achievementStore),
+        statistics = statisticsStore,
         computeDispatcher = dispatcher,
         initialSession = initialSession
             ?: GameSessions.new(GameMode.VsComputer, preferences.lastDifficulty, humanSide = preferences.lastSide),
@@ -431,6 +436,45 @@ class GameViewModelTest {
         assertTrue(Achievement.FirstVictory in achievementStore.earned)
         assertFalse(Achievement.AiImpostor in achievementStore.earned)
         assertEquals(1, achievementStore.totals.winsVsComputer)
+    }
+
+    @Test
+    fun aFinishedGameIsAddedToTheStatistics() = runTest(dispatcher) {
+        val vm = viewModel(oneMoveWinForWhite())
+        play(vm, Move(Square(2, 2), Direction.NorthEast, 1))
+
+        val level = LevelStatistics(played = 1, won = 1, fewestMoves = 1)
+        assertEquals(level, statisticsStore.statistics.levels[Difficulty.Medium])
+        assertEquals(1, statisticsStore.statistics.currentStreak)
+        assertEquals(4, vm.uiState.value.gamesToStatistics)
+    }
+
+    @Test
+    fun aWinWithAHintIsCountedWithoutItsMoves() = runTest(dispatcher) {
+        val vm = viewModel(oneMoveWinForWhite())
+        vm.onAction(GameAction.HintClicked)
+        play(vm, Move(Square(2, 2), Direction.NorthEast, 1))
+
+        assertEquals(LevelStatistics(played = 1, won = 1), statisticsStore.statistics.levels[Difficulty.Medium])
+    }
+
+    @Test
+    fun tappingTheStatisticsTooEarlyTellsHowManyGamesAreLeft() = runTest(dispatcher) {
+        statisticsStore.statistics = GameStatistics(twoPlayerGames = 3)
+        val vm = viewModel()
+        vm.onAction(GameAction.MenuClicked)
+        vm.onAction(GameAction.LockedStatisticsClicked)
+        assertEquals(GameMessage.StatisticsLocked(gamesLeft = 2), vm.uiState.value.message)
+        assertFalse(vm.uiState.value.menuOpen)
+    }
+
+    @Test
+    fun theFifthFinishedGameOpensTheStatistics() = runTest(dispatcher) {
+        statisticsStore.statistics = GameStatistics(twoPlayerGames = 4)
+        val vm = viewModel(oneMoveWinForWhite())
+        assertEquals(1, vm.uiState.value.gamesToStatistics)
+        play(vm, Move(Square(2, 2), Direction.NorthEast, 1))
+        assertEquals(0, vm.uiState.value.gamesToStatistics)
     }
 
     @Test

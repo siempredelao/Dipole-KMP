@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Ton und Vibration</string>
     <string name="achievements">Erfolge</string>
     <string name="leaderboards">Bestenlisten</string>
+    <string name="statistics">Statistik</string>
+    <string name="statistics_finished">Beendete Spiele</string>
+    <string name="statistics_current_streak">Aktuelle Siegesserie</string>
+    <string name="statistics_best_streak">Längste Siegesserie</string>
+    <string name="statistics_captured">Geschlagene Steine</string>
+    <string name="statistics_played">Gespielte Spiele</string>
+    <string name="statistics_won">Gewonnene Spiele</string>
+    <string name="statistics_fewest_moves">Wenigste Züge bis zum Sieg</string>
+    <string name="statistics_what_counts">Nur beendete Spiele zählen. Siege mit Tipp oder Rückgängig zählen als gewonnen, aber nicht für die wenigsten Züge. Geladene Spiele zählen auch, aber weder für die wenigsten Züge noch für die Siegesserien.</string>
     <string name="rate_app">Dipole bewerten</string>
     <string name="appearance">Darstellung</string>
     <string name="appearance_mode">Modus</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Ziehen ist Pflicht. Wer keinen erlaubten Zug hat, setzt aus, während der andere weiterspielt. Hier kann der schwarze Stein weder vorziehen noch schlagen, also setzt Schwarz aus.</string>
     <string name="tutorial_tips_title">Gewinnen und Tipps</string>
     <string name="tutorial_tips">Das Spiel endet, wenn ein Spieler keine Steine mehr hat. Nicht weiter? Tippe auf Tipp und dann auf einen deiner Stapel, und sein bester Zug blinkt auf dem Brett. Rückgängig nimmt deinen letzten Zug zurück.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Spiele noch %1$d Spiel, um deine Statistik zu sehen</item>
+        <item quantity="other">Spiele noch %1$d Spiele, um deine Statistik zu sehen</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d Zug</item>
         <item quantity="other">%1$d Züge</item>

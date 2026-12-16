@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Sonido y vibración</string>
     <string name="achievements">Logros</string>
     <string name="leaderboards">Clasificaciones</string>
+    <string name="statistics">Estadísticas</string>
+    <string name="statistics_finished">Partidas terminadas</string>
+    <string name="statistics_current_streak">Racha de victorias actual</string>
+    <string name="statistics_best_streak">Mejor racha de victorias</string>
+    <string name="statistics_captured">Fichas capturadas</string>
+    <string name="statistics_played">Partidas jugadas</string>
+    <string name="statistics_won">Partidas ganadas</string>
+    <string name="statistics_fewest_moves">Victoria en menos movimientos</string>
+    <string name="statistics_what_counts">Solo cuentan las partidas terminadas. Las victorias con Pista o Deshacer cuentan como ganadas, pero no para la victoria en menos movimientos. Las partidas cargadas también cuentan, pero no para la victoria en menos movimientos ni para las rachas.</string>
     <string name="rate_app">Valorar Dipole</string>
     <string name="appearance">Apariencia</string>
     <string name="appearance_mode">Modo</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Mover es obligatorio. Quien no tiene ningún movimiento legal pasa turno mientras el otro sigue jugando. Aquí la ficha negra no puede avanzar ni capturar, así que las negras pasan turno.</string>
     <string name="tutorial_tips_title">Ganar y consejos</string>
     <string name="tutorial_tips">La partida termina cuando a un jugador no le quedan fichas. ¿Atascado? Toca Pista y luego una de tus pilas, y su mejor movimiento parpadeará en el tablero. Deshacer anula tu último movimiento.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Juega %1$d partida más para ver tus estadísticas</item>
+        <item quantity="other">Juega %1$d partidas más para ver tus estadísticas</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d movimiento</item>
         <item quantity="other">%1$d movimientos</item>

@@ -36,6 +36,9 @@ colour-blind and low-vision players.
   throws it, `ConfettiPhysics` moves it and `ui/ConfettiOverlay.kt` draws it.
 - `core/src/commonMain/.../tutorial` - the tutorial's pages and their example positions,
   shown on first launch and from the rules screen.
+- `core/src/commonMain/.../stats` - the player's statistics (`GameStatistics`): `StatisticsRules` adds each
+  finished game and opens the statistics screen after 5 of them, and `StatisticsStore` keeps them on the
+  device.
 - `review` - asks players to rate the app in the store (see [Ratings](#ratings)). It knows nothing
   about Dipole: the app reports launches, finished games and wins, and `ReviewTracker` decides when
   to ask. `composeApp` and `androidApp` depend on it; `core` doesn't.
@@ -44,9 +47,9 @@ colour-blind and low-vision players.
   Games (`androidMain`) or Game Center (`iosMain`). It reads games from `core`; `core` doesn't know it.
 - `composeApp/src/commonMain/composeResources` - UI strings: English in `values`, translations in
   `values-<language>`.
-- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between five
+- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between six
   screens: the game (`GameViewModel` + `GameScreen`), the rules, the tutorial
-  (`TutorialViewModel` + `TutorialScreen`), About and the licenses. `SettingsViewModel` holds the
+  (`TutorialViewModel` + `TutorialScreen`), the statistics, About and the licenses. `SettingsViewModel` holds the
   appearance and sound settings for the whole app. `GameUiStateMapper` works out what the game
   screen shows (movable stacks, targets, status), so the composables only read fields.
 - `composeApp/src/commonMain/.../di` - dependency injection with Koin: `AppModules.kt` declares

@@ -42,6 +42,8 @@ data class GameUiState(
     /** A short confirmation such as "Game saved", cleared once shown. */
     val message: GameMessage? = null,
     val hasSavedGames: Boolean = false,
+    /** Finished games still missing to open the statistics; 0 once they are open. */
+    val gamesToStatistics: Int = 0,
     /** True once the player tapped Hint this turn; switched off when the turn passes. */
     val hintsOn: Boolean = false,
     /** The recommended move from the selected stack, once worked out. */
@@ -101,7 +103,17 @@ sealed interface GameDialog {
     data object Appearance : GameDialog
 }
 
-enum class GameMessage { GameSaved, GameLoaded, SaveUnreadable }
+sealed interface GameMessage {
+
+    data object GameSaved : GameMessage
+
+    data object GameLoaded : GameMessage
+
+    data object SaveUnreadable : GameMessage
+
+    /** The player tapped Statistics too early: [gamesLeft] more finished games open them. */
+    data class StatisticsLocked(val gamesLeft: Int) : GameMessage
+}
 
 sealed interface GameAction {
 
@@ -128,6 +140,9 @@ sealed interface GameAction {
     data object MenuDismissed : GameAction
 
     data object AppearanceClicked : GameAction
+
+    /** Statistics was tapped in the menu while [GameUiState.gamesToStatistics] isn't 0 yet. */
+    data object LockedStatisticsClicked : GameAction
 
     data object SaveClicked : GameAction
 

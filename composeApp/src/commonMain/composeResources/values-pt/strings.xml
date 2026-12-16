@@ -53,6 +53,15 @@
     <string name="sound_and_vibration">Som e vibração</string>
     <string name="achievements">Conquistas</string>
     <string name="leaderboards">Classificações</string>
+    <string name="statistics">Estatísticas</string>
+    <string name="statistics_finished">Jogos concluídos</string>
+    <string name="statistics_current_streak">Sequência de vitórias atual</string>
+    <string name="statistics_best_streak">Melhor sequência de vitórias</string>
+    <string name="statistics_captured">Peças capturadas</string>
+    <string name="statistics_played">Jogos disputados</string>
+    <string name="statistics_won">Jogos vencidos</string>
+    <string name="statistics_fewest_moves">Vitória com menos movimentos</string>
+    <string name="statistics_what_counts">Só contam os jogos concluídos. Vitórias com Dica ou Desfazer contam como jogos vencidos, mas não para a vitória com menos movimentos. Jogos carregados também contam, mas não para a vitória com menos movimentos nem para as sequências de vitórias.</string>
     <string name="rate_app">Avaliar Dipole</string>
     <string name="appearance">Aparência</string>
     <string name="appearance_mode">Modo</string>
@@ -128,6 +137,10 @@
     <string name="tutorial_sitting_out">Mover é obrigatório. Quem não tem nenhum movimento válido passa a vez enquanto o outro continua jogando. Aqui a peça preta não pode avançar nem capturar, então as pretas passam a vez.</string>
     <string name="tutorial_tips_title">Vitória e dicas</string>
     <string name="tutorial_tips">A partida termina quando um jogador fica sem peças. Travou? Toque em Dica e depois em uma das suas pilhas, e o melhor movimento dela pisca no tabuleiro. Desfazer volta o seu último movimento.</string>
+    <plurals name="message_statistics_locked">
+        <item quantity="one">Jogue mais %1$d jogo para ver suas estatísticas</item>
+        <item quantity="other">Jogue mais %1$d jogos para ver suas estatísticas</item>
+    </plurals>
     <plurals name="moves">
         <item quantity="one">%1$d jogada</item>
         <item quantity="other">%1$d jogadas</item>

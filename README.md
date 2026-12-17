@@ -209,11 +209,14 @@ each upload; Google Play rejects a code it has already seen.
 
 ### Google Play listing
 
-The store texts and graphics live in `androidApp/src/main/play`. Only the release notes are uploaded
-by a script; the listing goes in by hand in Play Console:
+The store texts and graphics live in `androidApp/src/main/play`. `scripts/upload_release.sh` uploads the
+release notes, and `scripts/upload_listing.sh` the texts and the video link, once the version is in
+production (see [RELEASING.md](RELEASING.md)). The graphics go in by hand in Play Console:
 
 - `listings/<language>/title.txt`, `short-description.txt` and `full-description.txt` for each
   of the 11 languages (Play's limits: 30, 80 and 4000 characters).
+- `listings/<language>/video-url.txt`, the gameplay video on YouTube: the Spanish one for Spanish, French,
+  Italian and Portuguese, and the English one for the rest. Play wants the full link, not `youtu.be`.
 - `listings/en-US/graphics/icon/icon.png` (512 × 512) and
   `listings/en-US/graphics/feature-graphic/feature-graphic.png` (1024 × 500). Play shows the
   English graphics for every language. The icon is `art/app-icon.svg` cropped like the iOS icon;
@@ -231,4 +234,5 @@ because Play won't take two files with the same name. The games they show are in
 in English and Spanish, wide for Google Play and tall for social media, each with a thumbnail. It needs
 `ffmpeg` and takes about 5 minutes per language; `-Planguage=es-ES` records only one.
 `composeApp/src/jvmTest/.../video/VideoScript.kt` has the captions and the moves, which are played on the
-real game screen, with the moves slowed down. Play Console takes the video as a YouTube link.
+real game screen, with the moves slowed down. A new video needs a new YouTube link in the listings'
+`video-url.txt`.

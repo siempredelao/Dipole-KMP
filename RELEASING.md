@@ -38,6 +38,9 @@ On `main`, with a clean working tree:
 
 ## Phase 3: once it is in production
 
+Do the store listing as soon as the version is in production. It is public, so before that it would describe features
+that most players don't have yet.
+
 1. **Tag** the release commit and push the tag:
    ```bash
    git tag -a v<name> -m "Dipole <name>" <commit>
@@ -49,6 +52,16 @@ On `main`, with a clean working tree:
    ```bash
    gh release edit v<name> --notes-file <file>
    ```
+3. **Store listing:** `scripts/upload_listing.sh` uploads the title, the descriptions and the video link in all 11
+   languages. Check them with Play first, which changes nothing there:
+   ```bash
+   scripts/upload_listing.sh --validate-only
+   ```
+   Then upload them. Only the user does this, from a terminal, and the script asks for the version name first:
+   ```bash
+   scripts/upload_listing.sh
+   ```
+   New screenshots and graphics go in by hand in Play Console.
 
 ## Building without uploading
 
@@ -60,7 +73,8 @@ the absolute path of a new folder.
 1. **Upload key:** `androidApp/keystore.properties`, described in the [README](README.md#signed-release-for-google-play).
 2. **fastlane:** `gem install fastlane`. There is no Fastfile.
 3. **Play access:** a Google Cloud service account with the "Google Play Android Developer API" enabled. In Play Console,
-   under Users and permissions, it needs **Release apps to testing tracks** for Dipole.
+   under Users and permissions, it needs **Release apps to testing tracks** for Dipole, and **Manage store presence**
+   for the store listing.
 4. **Its JSON key:** keep it outside the repository, readable only by you, and export its path from your shell profile:
    ```bash
    export PLAY_JSON_KEY="<path to the key>"

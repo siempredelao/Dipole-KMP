@@ -226,3 +226,9 @@ desktop JVM, in every language, for phones and for 7- and 10-inch tablets, into
 because Play won't take two files with the same name. The games they show are in
 `composeApp/src/jvmTest/.../screenshots/StoreScreenshotStates.kt`, checked by
 `StoreScreenshotStatesTest`. Text is drawn with the computer's default font, not Android's.
+
+`./gradlew :composeApp:gameplayVideo` records the gameplay video into `composeApp/build/gameplay-video/`,
+in English and Spanish, wide for Google Play and tall for social media, each with a thumbnail. It needs
+`ffmpeg` and takes about 5 minutes per language; `-Planguage=es-ES` records only one.
+`composeApp/src/jvmTest/.../video/VideoScript.kt` has the captions and the moves, which are played on the
+real game screen, with the moves slowed down. Play Console takes the video as a YouTube link.

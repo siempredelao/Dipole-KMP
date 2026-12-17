@@ -163,6 +163,22 @@ tasks.register<JavaExec>("storeScreenshots") {
     args(layout.buildDirectory.dir("store-screenshots").get().asFile.path)
 }
 
+// Records the gameplay video from the real game, in jvmTest (video/GameplayVideo.kt), with ffmpeg:
+// ./gradlew :composeApp:gameplayVideo writes it to composeApp/build/gameplay-video, in every language it
+// has. Add -Planguage=es-ES to record only one.
+tasks.register<JavaExec>("gameplayVideo") {
+    description = "Records the gameplay video for the stores."
+    val jvmTest = kotlin.jvm().compilations.getByName("test")
+    dependsOn(jvmTest.compileAllTaskName)
+    classpath(jvmTest.output.allOutputs, jvmTest.runtimeDependencyFiles ?: files())
+    mainClass = "gc.david.dipole.video.GameplayVideoKt"
+    args(
+        layout.buildDirectory.dir("gameplay-video").get().asFile.path,
+        rootProject.file("androidApp/src/main/play/listings/en-US/graphics/icon/icon.png").path,
+    )
+    providers.gradleProperty("language").orNull?.let { args(it) }
+}
+
 // Puts the version in the web page, where AppVersion.wasmJs.kt reads it.
 tasks.named<ProcessResources>("wasmJsProcessResources") {
     val version = libs.versions.android.versionName.get()

@@ -143,6 +143,9 @@ private val appColors: AppColors @Composable get() = LocalAppColors.current
 private val boardColors: BoardColors @Composable get() = LocalBoardColors.current
 private val checkerStyle: CheckerStyle @Composable get() = LocalCheckerStyle.current
 
+/** What the title, the texts, the trays and the buttons around the board take. */
+private val OtherContentHeight = 330.dp
+
 @Composable
 fun GameScreen(
     uiState: GameUiState,
@@ -173,7 +176,8 @@ fun GameScreen(
     }
     val hintedMove = uiState.hint?.move
 
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val boardWidth = maxBoardWidth(maxHeight, otherContent = OtherContentHeight)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -229,7 +233,7 @@ fun GameScreen(
                 textAlign = TextAlign.Center,
             )
 
-            val trayModifier = Modifier.widthIn(max = 560.dp).fillMaxWidth()
+            val trayModifier = Modifier.widthIn(max = boardWidth).fillMaxWidth()
             // The human's side sits at the bottom: White, unless playing Black against the computer.
             val bottomPlayer =
                 if (session.mode == GameMode.VsComputer) session.humanSide else Player.White
@@ -248,7 +252,7 @@ fun GameScreen(
                 hintedSquare = hintedMove?.to?.takeIf { it.isOnBoard },
                 hintAlpha = hintAlpha,
                 onSquareClick = { onAction(GameAction.SquareTapped(it)) },
-                modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = boardWidth).fillMaxWidth(),
             )
 
             PlayerTray(uiState, bottomPlayer, trayModifier)

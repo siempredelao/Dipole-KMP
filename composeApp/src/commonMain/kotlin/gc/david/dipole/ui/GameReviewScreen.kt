@@ -24,6 +24,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -50,6 +51,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gc.david.dipole.game.DipoleRules
@@ -87,6 +89,21 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun GameReviewScreen(uiState: GameReviewUiState, onAction: (GameReviewAction) -> Unit, onBack: () -> Unit) {
     OnBack(onBack)
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        ReviewContent(uiState, onAction, onBack, boardWidth = maxBoardWidth(maxHeight, otherContent = OtherContentHeight))
+    }
+}
+
+/** What the title, the texts and the buttons around the board take. */
+private val OtherContentHeight = 250.dp
+
+@Composable
+private fun ReviewContent(
+    uiState: GameReviewUiState,
+    onAction: (GameReviewAction) -> Unit,
+    onBack: () -> Unit,
+    boardWidth: Dp,
+) {
     val colors = LocalAppColors.current
 
     Column(
@@ -113,7 +130,7 @@ fun GameReviewScreen(uiState: GameReviewUiState, onAction: (GameReviewAction) ->
 
         Text(summaryText(uiState), color = colors.secondaryText, textAlign = TextAlign.Center)
 
-        ReviewBoard(uiState, Modifier.widthIn(max = 560.dp).fillMaxWidth())
+        ReviewBoard(uiState, Modifier.widthIn(max = boardWidth).fillMaxWidth())
 
         Row(
             Modifier.widthIn(max = 560.dp).fillMaxWidth(),

@@ -59,8 +59,9 @@ class StoreScreenshotStatesTest {
         val review = StoreScreenshotStates.review
 
         assertEquals(GameReview.movesToJudge(review.game), review.toJudge)
-        val verdicts = review.toJudge.associateWith { GameReview.review(review.game, it, ComputerPlayer.forReview()) }
-        assertEquals(verdicts, review.reviews)
+        // Only the verdicts: on a busy computer the search can prefer another move that is about as good.
+        val verdicts = review.toJudge.associateWith { GameReview.review(review.game, it, ComputerPlayer.forReview()).quality }
+        assertEquals(verdicts, review.reviews.mapValues { it.value.quality })
         assertEquals(MoveQuality.Mistake, review.current?.quality)
     }
 

@@ -1,0 +1,7 @@
+• Ekspert, nowy poziom, gdy Trudny już nie wystarcza
+• Analizuj zakończone gry: zobacz swoje błędy i najlepsze ruchy
+• Statystyki, gdy ukończysz 5 gier
+• Trzy plansze i trzy style pionków do odblokowania
+• Rankingi twoich najszybszych zwycięstw na poziomach Średni i Trudny
+• Zamknij aplikację, kiedy chcesz: twoja gra będzie czekać
+• Nowy ekran „O aplikacji” z pionkiem, którego możesz dotknąć

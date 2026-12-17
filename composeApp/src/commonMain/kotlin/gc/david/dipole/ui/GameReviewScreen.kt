@@ -25,7 +25,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,7 +84,6 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Steps through a finished game, saying how good each move was and showing the better one. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GameReviewScreen(uiState: GameReviewUiState, onAction: (GameReviewAction) -> Unit, onBack: () -> Unit) {
     OnBack(onBack)

@@ -30,7 +30,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -173,7 +172,6 @@ fun TutorialScreen(uiState: TutorialUiState, onAction: (TutorialAction) -> Unit)
 }
 
 /** One page: a still board diagram with the page's example moves, then its title and text. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TutorialPageContent(page: TutorialPage, captureTargets: Set<Square>) {
     val colors = LocalAppColors.current

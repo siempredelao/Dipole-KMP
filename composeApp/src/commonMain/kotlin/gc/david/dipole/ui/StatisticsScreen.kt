@@ -116,7 +116,7 @@ fun StatisticsScreen(statistics: GameStatistics, onBack: () -> Unit) {
 
         Difficulty.entries.forEach { difficulty ->
             val level = statistics.levels[difficulty] ?: LevelStatistics()
-            Section(levelName(difficulty)) {
+            Section(stringResource(difficulty.label)) {
                 Line(stringResource(Res.string.statistics_played), "${level.played}")
                 Line(stringResource(Res.string.statistics_won), wonText(level))
                 Line(stringResource(Res.string.statistics_fewest_moves), level.fewestMoves?.toString() ?: NOTHING_YET)

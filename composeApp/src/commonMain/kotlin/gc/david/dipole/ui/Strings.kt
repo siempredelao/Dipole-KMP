@@ -72,19 +72,6 @@ val Difficulty.description: StringResource
         Difficulty.Expert -> Res.string.difficulty_expert_description
     }
 
-/** The computer opponent's name on this level, from the world of magnets. The same in every language. */
-val Difficulty.opponentName: String
-    get() = when (this) {
-        Difficulty.Easy -> "Spark"
-        Difficulty.Medium -> "Compass"
-        Difficulty.Hard -> "Magnet"
-        Difficulty.Expert -> "Polaris"
-    }
-
-/** "Easy · Spark". */
-@Composable
-fun levelName(difficulty: Difficulty): String = "${stringResource(difficulty.label)} · ${difficulty.opponentName}"
-
 val Player.label: StringResource
     get() = if (this == Player.White) Res.string.player_white else Res.string.player_black
 
@@ -109,11 +96,11 @@ private fun unlockedText(looks: List<Look>): String {
     ).joinToString("\n")
 }
 
-/** "vs Computer · Easy · Spark" or "2 Players". */
+/** "vs Computer · Easy" or "2 Players". */
 @Composable
 fun modeLabel(mode: GameMode, difficulty: Difficulty): String =
     if (mode == GameMode.VsComputer) {
-        "${stringResource(Res.string.mode_vs_computer)} · ${levelName(difficulty)}"
+        "${stringResource(Res.string.mode_vs_computer)} · ${stringResource(difficulty.label)}"
     } else {
         stringResource(Res.string.mode_two_players)
     }

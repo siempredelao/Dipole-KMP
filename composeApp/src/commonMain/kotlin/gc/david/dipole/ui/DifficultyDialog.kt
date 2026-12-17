@@ -101,11 +101,11 @@ fun DifficultyDialog(
     )
 }
 
-/** The level and its opponent's name, with how it plays underneath. */
+/** The level, with how it plays underneath. */
 @Composable
 private fun LevelLabel(difficulty: Difficulty) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(levelName(difficulty))
+        Text(stringResource(difficulty.label))
         Text(stringResource(difficulty.description), style = MaterialTheme.typography.bodySmall)
     }
 }

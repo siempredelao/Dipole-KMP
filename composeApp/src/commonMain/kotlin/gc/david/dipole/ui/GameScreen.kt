@@ -349,7 +349,11 @@ fun GameScreen(
             message = uiState.message,
             onShown = { onAction(GameAction.MessageShown) },
             onAppearanceClick = { onAction(GameAction.AppearanceClicked) },
-            modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .safeDrawingPadding()
+                // The snackbar leaves 12 dp free on each side.
+                .widthIn(max = PopUpMaxWidth + 24.dp),
         )
     }
 

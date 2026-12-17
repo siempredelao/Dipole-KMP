@@ -23,6 +23,7 @@ package gc.david.dipole.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -46,6 +47,7 @@ fun NewGameDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.widthIn(max = PopUpMaxWidth),
         title = { Text(stringResource(Res.string.new_game)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

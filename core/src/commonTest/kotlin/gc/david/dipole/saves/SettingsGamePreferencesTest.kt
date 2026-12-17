@@ -23,6 +23,7 @@ package gc.david.dipole.saves
 import com.russhwolf.settings.MapSettings
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.Player
 import kotlin.test.Test
@@ -58,13 +59,16 @@ class SettingsGamePreferencesTest {
     }
 
     @Test
-    fun appearanceDefaultsToSystemAndWoodAndIsRemembered() {
+    fun appearanceHasDefaultsAndIsRemembered() {
         assertEquals(AppearanceMode.System, SettingsGamePreferences(settings).appearanceMode)
         assertEquals(BoardTheme.Wood, SettingsGamePreferences(settings).boardTheme)
+        assertEquals(CheckerStyle.Classic, SettingsGamePreferences(settings).checkerStyle)
         SettingsGamePreferences(settings).appearanceMode = AppearanceMode.Dark
         SettingsGamePreferences(settings).boardTheme = BoardTheme.Slate
+        SettingsGamePreferences(settings).checkerStyle = CheckerStyle.Magnet
         assertEquals(AppearanceMode.Dark, SettingsGamePreferences(settings).appearanceMode)
         assertEquals(BoardTheme.Slate, SettingsGamePreferences(settings).boardTheme)
+        assertEquals(CheckerStyle.Magnet, SettingsGamePreferences(settings).checkerStyle)
     }
 
     @Test

@@ -21,6 +21,7 @@
 package gc.david.dipole.ui
 
 import androidx.compose.runtime.Composable
+import gc.david.dipole.achievements.Look
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.Player
@@ -34,6 +35,8 @@ import gc.david.dipole.resources.difficulty_hard
 import gc.david.dipole.resources.difficulty_hard_description
 import gc.david.dipole.resources.difficulty_medium
 import gc.david.dipole.resources.difficulty_medium_description
+import gc.david.dipole.resources.message_boards_unlocked
+import gc.david.dipole.resources.message_checkers_unlocked
 import gc.david.dipole.resources.message_game_loaded
 import gc.david.dipole.resources.message_game_saved
 import gc.david.dipole.resources.message_save_unreadable
@@ -92,6 +95,18 @@ fun messageText(message: GameMessage): String = when (message) {
     GameMessage.SaveUnreadable -> stringResource(Res.string.message_save_unreadable)
     is GameMessage.StatisticsLocked ->
         pluralStringResource(Res.plurals.message_statistics_locked, message.gamesLeft, message.gamesLeft)
+    is GameMessage.LooksUnlocked -> unlockedText(message.looks)
+}
+
+/** "Unlocked boards: Midnight, Forest", with the checkers on a line of their own. */
+@Composable
+private fun unlockedText(looks: List<Look>): String {
+    val boards = looks.filterIsInstance<Look.Board>().map { stringResource(it.label) }
+    val checkers = looks.filterIsInstance<Look.Checkers>().map { stringResource(it.label) }
+    return listOfNotNull(
+        if (boards.isEmpty()) null else pluralStringResource(Res.plurals.message_boards_unlocked, boards.size, boards.joinToString()),
+        if (checkers.isEmpty()) null else pluralStringResource(Res.plurals.message_checkers_unlocked, checkers.size, checkers.joinToString()),
+    ).joinToString("\n")
 }
 
 /** "vs Computer · Easy · Spark" or "2 Players". */

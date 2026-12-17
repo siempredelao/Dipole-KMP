@@ -88,6 +88,20 @@
     <string name="board_slate">Pizarra</string>
     <string name="board_marble">Mármol</string>
     <string name="board_high_contrast">Alto contraste</string>
+    <string name="board_midnight">Medianoche</string>
+    <string name="board_forest">Bosque</string>
+    <string name="board_gold">Oro</string>
+    <string name="appearance_checkers">Fichas</string>
+    <string name="checkers_classic">Clásicas</string>
+    <string name="checkers_ringed">Con anillos</string>
+    <string name="checkers_wooden">Madera</string>
+    <string name="checkers_magnet">Imán</string>
+    <string name="unlock_first_steps">Para desbloquear: termina el tutorial.</string>
+    <string name="unlock_first_victory">Para desbloquear: gana al ordenador.</string>
+    <string name="unlock_rising_player">Para desbloquear: gana al ordenador en Medio o superior.</string>
+    <string name="unlock_grandmaster">Para desbloquear: gana al ordenador en Difícil o superior.</string>
+    <string name="unlock_both_sides">Para desbloquear: gana al ordenador jugando con negras.</string>
+    <string name="unlock_regular">Para desbloquear: gana al ordenador 10 veces.</string>
     <string name="done">Hecho</string>
     <string name="new_game">Nueva partida</string>
     <string name="play_again">¿Nueva partida?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Mover es obligatorio. Quien no tiene ningún movimiento legal pasa turno mientras el otro sigue jugando. Aquí la ficha negra no puede avanzar ni capturar, así que las negras pasan turno.</string>
     <string name="tutorial_tips_title">Ganar y consejos</string>
     <string name="tutorial_tips">La partida termina cuando a un jugador no le quedan fichas. ¿Atascado? Toca Pista y luego una de tus pilas, y su mejor movimiento parpadeará en el tablero. Deshacer anula tu último movimiento.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Tablero desbloqueado: %1$s</item>
+        <item quantity="other">Tableros desbloqueados: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Estilo de fichas desbloqueado: %1$s</item>
+        <item quantity="other">Estilos de fichas desbloqueados: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Juega %1$d partida más para ver tus estadísticas</item>
         <item quantity="other">Juega %1$d partidas más para ver tus estadísticas</item>

@@ -88,6 +88,20 @@
     <string name="board_slate">Ardoise</string>
     <string name="board_marble">Marbre</string>
     <string name="board_high_contrast">Contraste élevé</string>
+    <string name="board_midnight">Minuit</string>
+    <string name="board_forest">Forêt</string>
+    <string name="board_gold">Or</string>
+    <string name="appearance_checkers">Pions</string>
+    <string name="checkers_classic">Classiques</string>
+    <string name="checkers_ringed">Cerclés</string>
+    <string name="checkers_wooden">Bois</string>
+    <string name="checkers_magnet">Aimant</string>
+    <string name="unlock_first_steps">Pour débloquer : terminez le tutoriel.</string>
+    <string name="unlock_first_victory">Pour débloquer : battez l’ordinateur.</string>
+    <string name="unlock_rising_player">Pour débloquer : battez l’ordinateur en Moyen ou plus.</string>
+    <string name="unlock_grandmaster">Pour débloquer : battez l’ordinateur en Difficile ou plus.</string>
+    <string name="unlock_both_sides">Pour débloquer : battez l’ordinateur avec les noirs.</string>
+    <string name="unlock_regular">Pour débloquer : battez l’ordinateur 10 fois.</string>
     <string name="done">OK</string>
     <string name="new_game">Nouvelle partie</string>
     <string name="play_again">Nouvelle partie ?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Jouer est obligatoire. Un joueur sans coup légal passe son tour pendant que l’autre continue. Ici, le pion noir ne peut ni avancer ni capturer : les noirs passent leur tour.</string>
     <string name="tutorial_tips_title">Gagner et astuces</string>
     <string name="tutorial_tips">La partie se termine quand un joueur n’a plus de pions. Bloqué ? Touchez Indice puis une de vos piles : son meilleur coup clignote sur le plateau. Défaire annule votre dernier coup.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Plateau débloqué : %1$s</item>
+        <item quantity="other">Plateaux débloqués : %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Style de pions débloqué : %1$s</item>
+        <item quantity="other">Styles de pions débloqués : %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Jouez encore %1$d partie pour voir vos statistiques</item>
         <item quantity="other">Jouez encore %1$d parties pour voir vos statistiques</item>

@@ -22,6 +22,7 @@ package gc.david.dipole.ui
 
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.Player
 import gc.david.dipole.saves.GamePreferences
@@ -35,6 +36,7 @@ class FakeGamePreferences : GamePreferences {
     override var soundOn = true
     override var appearanceMode = AppearanceMode.System
     override var boardTheme = BoardTheme.Wood
+    override var checkerStyle = CheckerStyle.Classic
     override var tutorialSeen = false
 }
 

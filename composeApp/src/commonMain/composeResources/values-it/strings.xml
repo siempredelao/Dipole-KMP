@@ -88,6 +88,20 @@
     <string name="board_slate">Ardesia</string>
     <string name="board_marble">Marmo</string>
     <string name="board_high_contrast">Contrasto elevato</string>
+    <string name="board_midnight">Mezzanotte</string>
+    <string name="board_forest">Foresta</string>
+    <string name="board_gold">Oro</string>
+    <string name="appearance_checkers">Pedine</string>
+    <string name="checkers_classic">Classiche</string>
+    <string name="checkers_ringed">Ad anelli</string>
+    <string name="checkers_wooden">Legno</string>
+    <string name="checkers_magnet">Magnete</string>
+    <string name="unlock_first_steps">Per sbloccare: completa il tutorial.</string>
+    <string name="unlock_first_victory">Per sbloccare: batti il computer.</string>
+    <string name="unlock_rising_player">Per sbloccare: batti il computer a livello Medio o superiore.</string>
+    <string name="unlock_grandmaster">Per sbloccare: batti il computer a livello Difficile o superiore.</string>
+    <string name="unlock_both_sides">Per sbloccare: batti il computer giocando con il nero.</string>
+    <string name="unlock_regular">Per sbloccare: batti il computer 10 volte.</string>
     <string name="done">Fine</string>
     <string name="new_game">Nuova partita</string>
     <string name="play_again">Nuova partita?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Muovere è obbligatorio. Chi non ha mosse legali salta il turno mentre l’altro continua a giocare. Qui la pedina nera non può né avanzare né catturare, quindi il nero salta il turno.</string>
     <string name="tutorial_tips_title">Vincere e consigli</string>
     <string name="tutorial_tips">La partita finisce quando un giocatore resta senza pedine. Bloccato? Tocca Suggerimento e poi una delle tue pile: la sua mossa migliore lampeggia sulla scacchiera. Annulla mossa ritira la tua ultima mossa.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Scacchiera sbloccata: %1$s</item>
+        <item quantity="other">Scacchiere sbloccate: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Stile di pedine sbloccato: %1$s</item>
+        <item quantity="other">Stili di pedine sbloccati: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Gioca ancora %1$d partita per vedere le tue statistiche</item>
         <item quantity="other">Gioca ancora %1$d partite per vedere le tue statistiche</item>

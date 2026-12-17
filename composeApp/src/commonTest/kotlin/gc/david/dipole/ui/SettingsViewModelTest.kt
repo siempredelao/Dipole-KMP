@@ -22,6 +22,7 @@ package gc.david.dipole.ui
 
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -36,11 +37,14 @@ class SettingsViewModelTest {
         val vm = SettingsViewModel(preferences)
         vm.onAction(SettingsAction.AppearanceModeChosen(AppearanceMode.Light))
         vm.onAction(SettingsAction.BoardThemeChosen(BoardTheme.HighContrast))
+        vm.onAction(SettingsAction.CheckerStyleChosen(CheckerStyle.Wooden))
         assertEquals(AppearanceMode.Light, vm.uiState.value.appearanceMode)
         assertEquals(BoardTheme.HighContrast, vm.uiState.value.boardTheme)
+        assertEquals(CheckerStyle.Wooden, vm.uiState.value.checkerStyle)
         val reopened = SettingsViewModel(preferences).uiState.value
         assertEquals(AppearanceMode.Light, reopened.appearanceMode)
         assertEquals(BoardTheme.HighContrast, reopened.boardTheme)
+        assertEquals(CheckerStyle.Wooden, reopened.checkerStyle)
     }
 
     @Test

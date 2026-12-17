@@ -5,8 +5,8 @@ the stacking game by Mark Steere. It runs on Android, iOS, desktop (JVM) and the
 sharing the same rules engine and UI.
 
 Play against the computer (as White or Black) or with two players on one device. The app follows
-the device's light or dark mode and offers five boards, including a high-contrast one for
-colour-blind and low-vision players.
+the device's light or dark mode and offers eight boards, three of them to unlock, and four checker
+styles. One of the free boards is a high-contrast one for colour-blind and low-vision players.
 
 ## Rules in short
 
@@ -112,7 +112,10 @@ once the player is signed in, so nothing is lost while signed out.
   Play Games off and hides the menu entry.
 - **iOS:** Game Center, with the capability in `iosApp/iosApp/iosApp.entitlements`. The App Store
   Connect IDs are `gc.david.dipole.<key>`.
-- Desktop and web have no achievements.
+- Desktop and web have no achievements screen, but they are still earned there, for the looks below.
+
+Some achievements also unlock a board or a checker style: `Rewards` says which. The player picks them in
+Appearance, where a locked one shows a padlock and, when tapped, how to unlock it.
 
 ## Leaderboards
 

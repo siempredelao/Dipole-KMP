@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 
 /** Colours around the board: background and text, which change between light and dark mode. */
 data class AppColors(
@@ -169,6 +170,45 @@ val BoardTheme.colors: BoardColors
             checkerOutlineWidth = 3.dp,
             strongMarks = true,
         )
+        BoardTheme.Midnight -> BoardColors(
+            lightSquare = Color(0xFFB4BEE0),
+            darkSquare = Color(0xFF2E3566),
+            border = Color(0xFF161A38),
+            lastMove = Color(0x55F2D95C),
+            target = Color(0xFF7FC97F),
+            capture = Color(0xFFFF7A70),
+            targetText = Color.White,
+            hint = Color(0xFF5CC8F2),
+            selectedRing = Color(0xFFF2D95C),
+            movableRing = Color(0xFFD5DCFA),
+            checkerOutline = Color(0xFF8089AD),
+        )
+        BoardTheme.Forest -> BoardColors(
+            lightSquare = Color(0xFFE3E0C0),
+            darkSquare = Color(0xFF2F5D45),
+            border = Color(0xFF1A3628),
+            lastMove = Color(0x55F2D95C),
+            target = Color(0xFF7CC6F2),
+            capture = Color(0xFFFF8A7A),
+            targetText = Color.White,
+            hint = Color(0xFFFFB74D),
+            selectedRing = Color(0xFFF2D95C),
+            movableRing = Color(0xFFBFD8C2),
+            checkerOutline = Color(0xFF8A948C),
+        )
+        BoardTheme.Gold -> BoardColors(
+            lightSquare = Color(0xFFFFF0C2),
+            darkSquare = Color(0xFF9C7020),
+            border = Color(0xFF5E4210),
+            lastMove = Color(0x66FFFFFF),
+            target = Color(0xFFBFF0C8),
+            capture = Color(0xFF8E1B16),
+            targetText = Color.White,
+            hint = Color(0xFF14307A),
+            selectedRing = Color(0xFFFFF06A),
+            movableRing = Color(0xFFFFE0A0),
+            checkerOutline = Color(0xFF4F390C),
+        )
     }
 
 val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
@@ -178,6 +218,7 @@ val LocalBoardColors = staticCompositionLocalOf { BoardTheme.Wood.colors }
 fun DipoleTheme(
     mode: AppearanceMode = AppearanceMode.System,
     board: BoardTheme = BoardTheme.Wood,
+    checkers: CheckerStyle = CheckerStyle.Classic,
     content: @Composable () -> Unit,
 ) {
     val dark = when (mode) {
@@ -187,7 +228,11 @@ fun DipoleTheme(
     }
     val appColors = if (dark) DarkAppColors else LightAppColors
     MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-        CompositionLocalProvider(LocalAppColors provides appColors, LocalBoardColors provides board.colors) {
+        CompositionLocalProvider(
+            LocalAppColors provides appColors,
+            LocalBoardColors provides board.colors,
+            LocalCheckerStyle provides checkers,
+        ) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
                 color = appColors.background,

@@ -23,6 +23,7 @@ package gc.david.dipole.saves
 import com.russhwolf.settings.Settings
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.Player
 
@@ -41,6 +42,8 @@ interface GamePreferences {
     var appearanceMode: AppearanceMode
 
     var boardTheme: BoardTheme
+
+    var checkerStyle: CheckerStyle
 
     /** Whether the tutorial has been finished or skipped, so it no longer opens on launch. */
     var tutorialSeen: Boolean
@@ -78,6 +81,12 @@ class SettingsGamePreferences(
             ?: BoardTheme.Wood
         set(value) = settings.putString(BOARD_THEME_KEY, value.name)
 
+    override var checkerStyle: CheckerStyle
+        get() = settings.getStringOrNull(CHECKER_STYLE_KEY)
+            ?.let { name -> CheckerStyle.entries.firstOrNull { it.name == name } }
+            ?: CheckerStyle.Classic
+        set(value) = settings.putString(CHECKER_STYLE_KEY, value.name)
+
     override var tutorialSeen: Boolean
         get() = settings.getBoolean(TUTORIAL_SEEN_KEY, false)
         set(value) = settings.putBoolean(TUTORIAL_SEEN_KEY, value)
@@ -89,6 +98,7 @@ class SettingsGamePreferences(
         const val SOUND_ON_KEY = "sound_on"
         const val APPEARANCE_MODE_KEY = "appearance_mode"
         const val BOARD_THEME_KEY = "board_theme"
+        const val CHECKER_STYLE_KEY = "checker_style"
         const val TUTORIAL_SEEN_KEY = "tutorial_seen"
     }
 }

@@ -88,6 +88,20 @@
     <string name="board_slate">Schiefer</string>
     <string name="board_marble">Marmor</string>
     <string name="board_high_contrast">Hoher Kontrast</string>
+    <string name="board_midnight">Mitternacht</string>
+    <string name="board_forest">Wald</string>
+    <string name="board_gold">Gold</string>
+    <string name="appearance_checkers">Steine</string>
+    <string name="checkers_classic">Klassisch</string>
+    <string name="checkers_ringed">Mit Ringen</string>
+    <string name="checkers_wooden">Aus Holz</string>
+    <string name="checkers_magnet">Magnet</string>
+    <string name="unlock_first_steps">Zum Freischalten: Beende die Anleitung.</string>
+    <string name="unlock_first_victory">Zum Freischalten: Besiege den Computer.</string>
+    <string name="unlock_rising_player">Zum Freischalten: Besiege den Computer auf Mittel oder höher.</string>
+    <string name="unlock_grandmaster">Zum Freischalten: Besiege den Computer auf Schwer oder höher.</string>
+    <string name="unlock_both_sides">Zum Freischalten: Besiege den Computer mit Schwarz.</string>
+    <string name="unlock_regular">Zum Freischalten: Besiege den Computer 10-mal.</string>
     <string name="done">Fertig</string>
     <string name="new_game">Neues Spiel</string>
     <string name="play_again">Neues Spiel?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Ziehen ist Pflicht. Wer keinen erlaubten Zug hat, setzt aus, während der andere weiterspielt. Hier kann der schwarze Stein weder vorziehen noch schlagen, also setzt Schwarz aus.</string>
     <string name="tutorial_tips_title">Gewinnen und Tipps</string>
     <string name="tutorial_tips">Das Spiel endet, wenn ein Spieler keine Steine mehr hat. Nicht weiter? Tippe auf Tipp und dann auf einen deiner Stapel, und sein bester Zug blinkt auf dem Brett. Rückgängig nimmt deinen letzten Zug zurück.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Freigeschaltetes Brett: %1$s</item>
+        <item quantity="other">Freigeschaltete Bretter: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Freigeschaltetes Steindesign: %1$s</item>
+        <item quantity="other">Freigeschaltete Steindesigns: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Spiele noch %1$d Spiel, um deine Statistik zu sehen</item>
         <item quantity="other">Spiele noch %1$d Spiele, um deine Statistik zu sehen</item>

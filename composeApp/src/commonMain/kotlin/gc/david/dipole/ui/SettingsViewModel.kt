@@ -23,6 +23,7 @@ package gc.david.dipole.ui
 import androidx.lifecycle.ViewModel
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.saves.GamePreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +36,7 @@ data class SettingsUiState(
     val soundOn: Boolean = true,
     val appearanceMode: AppearanceMode = AppearanceMode.System,
     val boardTheme: BoardTheme = BoardTheme.Wood,
+    val checkerStyle: CheckerStyle = CheckerStyle.Classic,
 )
 
 sealed interface SettingsAction {
@@ -44,6 +46,8 @@ sealed interface SettingsAction {
     data class AppearanceModeChosen(val mode: AppearanceMode) : SettingsAction
 
     data class BoardThemeChosen(val theme: BoardTheme) : SettingsAction
+
+    data class CheckerStyleChosen(val style: CheckerStyle) : SettingsAction
 }
 
 class SettingsViewModel(private val preferences: GamePreferences) : ViewModel() {
@@ -53,6 +57,7 @@ class SettingsViewModel(private val preferences: GamePreferences) : ViewModel() 
             soundOn = preferences.soundOn,
             appearanceMode = preferences.appearanceMode,
             boardTheme = preferences.boardTheme,
+            checkerStyle = preferences.checkerStyle,
         ),
     )
 
@@ -71,6 +76,10 @@ class SettingsViewModel(private val preferences: GamePreferences) : ViewModel() 
             is SettingsAction.BoardThemeChosen -> {
                 preferences.boardTheme = action.theme
                 _uiState.update { it.copy(boardTheme = action.theme) }
+            }
+            is SettingsAction.CheckerStyleChosen -> {
+                preferences.checkerStyle = action.style
+                _uiState.update { it.copy(checkerStyle = action.style) }
             }
         }
     }

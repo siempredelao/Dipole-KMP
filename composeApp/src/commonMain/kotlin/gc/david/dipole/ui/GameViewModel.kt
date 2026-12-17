@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.FinishedGame
+import gc.david.dipole.achievements.Rewards
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.ComputerPlayerFactory
 import gc.david.dipole.game.DipoleRules
@@ -132,7 +133,7 @@ class GameViewModel(
             GameAction.MenuClicked -> updateUi { it.copy(menuOpen = true) }
             GameAction.MenuDismissed -> updateUi { it.copy(menuOpen = false) }
             GameAction.AppearanceClicked -> updateUi {
-                it.copy(menuOpen = false, dialog = GameDialog.Appearance)
+                it.copy(menuOpen = false, dialog = GameDialog.Appearance(achievements.earned))
             }
             GameAction.LockedStatisticsClicked -> updateUi {
                 it.copy(menuOpen = false, message = GameMessage.StatisticsLocked(it.gamesToStatistics))
@@ -213,7 +214,7 @@ class GameViewModel(
         if (DipoleRules.winner(session.state) == null) return
 
         reviews.onGameFinished()
-        achievements.onGameFinished(
+        val earned = achievements.onGameFinished(
             FinishedGame(
                 session = session,
                 // A loaded game may have been helped before it was saved.
@@ -228,7 +229,13 @@ class GameViewModel(
             helped = tracking.usedHint || tracking.usedUndo,
             loaded = tracking.loaded,
         )
-        updateUi { it.copy(gamesToStatistics = StatisticsRules.gamesLeft(statistics.statistics)) }
+        val unlocked = Rewards.unlockedBy(earned)
+        updateUi {
+            it.copy(
+                gamesToStatistics = StatisticsRules.gamesLeft(statistics.statistics),
+                message = if (unlocked.isEmpty()) it.message else GameMessage.LooksUnlocked(unlocked),
+            )
+        }
         celebrateIfHumanWon(session)
     }
 

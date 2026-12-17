@@ -88,6 +88,20 @@
     <string name="board_slate">Ardósia</string>
     <string name="board_marble">Mármore</string>
     <string name="board_high_contrast">Alto contraste</string>
+    <string name="board_midnight">Meia-noite</string>
+    <string name="board_forest">Floresta</string>
+    <string name="board_gold">Ouro</string>
+    <string name="appearance_checkers">Peças</string>
+    <string name="checkers_classic">Clássicas</string>
+    <string name="checkers_ringed">Com anéis</string>
+    <string name="checkers_wooden">Madeira</string>
+    <string name="checkers_magnet">Ímã</string>
+    <string name="unlock_first_steps">Para desbloquear: termine o tutorial.</string>
+    <string name="unlock_first_victory">Para desbloquear: vença o computador.</string>
+    <string name="unlock_rising_player">Para desbloquear: vença o computador no Médio ou superior.</string>
+    <string name="unlock_grandmaster">Para desbloquear: vença o computador no Difícil ou superior.</string>
+    <string name="unlock_both_sides">Para desbloquear: vença o computador jogando com as pretas.</string>
+    <string name="unlock_regular">Para desbloquear: vença o computador 10 vezes.</string>
     <string name="done">Concluído</string>
     <string name="new_game">Novo jogo</string>
     <string name="play_again">Novo jogo?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Mover é obrigatório. Quem não tem nenhum movimento válido passa a vez enquanto o outro continua jogando. Aqui a peça preta não pode avançar nem capturar, então as pretas passam a vez.</string>
     <string name="tutorial_tips_title">Vitória e dicas</string>
     <string name="tutorial_tips">A partida termina quando um jogador fica sem peças. Travou? Toque em Dica e depois em uma das suas pilhas, e o melhor movimento dela pisca no tabuleiro. Desfazer volta o seu último movimento.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Tabuleiro desbloqueado: %1$s</item>
+        <item quantity="other">Tabuleiros desbloqueados: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Estilo de peças desbloqueado: %1$s</item>
+        <item quantity="other">Estilos de peças desbloqueados: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Jogue mais %1$d jogo para ver suas estatísticas</item>
         <item quantity="other">Jogue mais %1$d jogos para ver suas estatísticas</item>

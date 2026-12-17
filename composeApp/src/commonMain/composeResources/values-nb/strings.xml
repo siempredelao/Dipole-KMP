@@ -88,6 +88,20 @@
     <string name="board_slate">Skifer</string>
     <string name="board_marble">Marmor</string>
     <string name="board_high_contrast">Høy kontrast</string>
+    <string name="board_midnight">Midnatt</string>
+    <string name="board_forest">Skog</string>
+    <string name="board_gold">Gull</string>
+    <string name="appearance_checkers">Brikker</string>
+    <string name="checkers_classic">Klassiske</string>
+    <string name="checkers_ringed">Med ringer</string>
+    <string name="checkers_wooden">Av tre</string>
+    <string name="checkers_magnet">Magnet</string>
+    <string name="unlock_first_steps">Lås opp: fullfør innføringen.</string>
+    <string name="unlock_first_victory">Lås opp: slå datamaskinen.</string>
+    <string name="unlock_rising_player">Lås opp: slå datamaskinen på Middels eller høyere.</string>
+    <string name="unlock_grandmaster">Lås opp: slå datamaskinen på Vanskelig eller høyere.</string>
+    <string name="unlock_both_sides">Lås opp: slå datamaskinen som svart.</string>
+    <string name="unlock_regular">Lås opp: slå datamaskinen 10 ganger.</string>
     <string name="done">Ferdig</string>
     <string name="new_game">Nytt spill</string>
     <string name="play_again">Nytt spill?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Det er trekkplikt. En spiller uten lovlige trekk står over mens den andre spiller videre. Her kan den svarte brikken verken gå frem eller slå, så Svart står over.</string>
     <string name="tutorial_tips_title">Seier og tips</string>
     <string name="tutorial_tips">Spillet slutter når en spiller ikke har flere brikker. Står du fast? Trykk på Hint og så på en av stablene dine, så blinker det beste trekket på brettet. Angre tar tilbake ditt siste trekk.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Opplåst brett: %1$s</item>
+        <item quantity="other">Opplåste brett: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Opplåst brikkestil: %1$s</item>
+        <item quantity="other">Opplåste brikkestiler: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Spill %1$d spill til for å se statistikken din</item>
         <item quantity="other">Spill %1$d spill til for å se statistikken din</item>

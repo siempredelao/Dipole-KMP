@@ -53,8 +53,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,6 +80,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.game.BOARD_SIZE
 import gc.david.dipole.game.DipoleRules
 import gc.david.dipole.game.Direction
@@ -136,11 +139,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-internal val WhiteChecker = Color(0xFFF5F0E6)
-internal val BlackChecker = Color(0xFF26211E)
-
 private val appColors: AppColors @Composable get() = LocalAppColors.current
 private val boardColors: BoardColors @Composable get() = LocalBoardColors.current
+private val checkerStyle: CheckerStyle @Composable get() = LocalCheckerStyle.current
 
 @Composable
 fun GameScreen(
@@ -183,10 +184,18 @@ fun GameScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.fillMaxWidth()) {
-                Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.align(Alignment.Center),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     // An invisible spacer the size of the icon keeps the title centred.
                     Spacer(Modifier.size(48.dp))
-                    Text("Dipole", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = appColors.text)
+                    Text(
+                        "Dipole",
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = appColors.text
+                    )
                     IconButton(onClick = onRulesClick) {
                         Icon(
                             painterResource(Res.drawable.ic_info),
@@ -222,7 +231,8 @@ fun GameScreen(
 
             val trayModifier = Modifier.widthIn(max = 560.dp).fillMaxWidth()
             // The human's side sits at the bottom: White, unless playing Black against the computer.
-            val bottomPlayer = if (session.mode == GameMode.VsComputer) session.humanSide else Player.White
+            val bottomPlayer =
+                if (session.mode == GameMode.VsComputer) session.humanSide else Player.White
             val flipped = bottomPlayer == Player.Black
             PlayerTray(uiState, bottomPlayer.opponent, trayModifier)
 
@@ -243,7 +253,12 @@ fun GameScreen(
 
             PlayerTray(uiState, bottomPlayer, trayModifier)
 
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(
+                    8.dp,
+                    Alignment.CenterHorizontally
+                )
+            ) {
                 if (uiState.status.winner != null) {
                     // Once someone has won there is nothing to take back or hint, so offer what comes next instead.
                     OutlinedButton(onClick = onReviewClick) { Text(stringResource(Res.string.review_game)) }
@@ -251,20 +266,36 @@ fun GameScreen(
                         Text(stringResource(Res.string.play_again))
                     }
                 } else {
-                    OutlinedButton(onClick = { onAction(GameAction.UndoClicked) }, enabled = uiState.canUndo) {
+                    OutlinedButton(
+                        onClick = { onAction(GameAction.UndoClicked) },
+                        enabled = uiState.canUndo
+                    ) {
                         Text(stringResource(Res.string.undo))
                     }
                     val onHint = { onAction(GameAction.HintClicked) }
                     if (uiState.hintsOn) {
-                        Button(onClick = onHint, colors = ButtonDefaults.buttonColors(containerColor = appColors.hint)) {
+                        Button(
+                            onClick = onHint,
+                            colors = ButtonDefaults.buttonColors(containerColor = appColors.hint)
+                        ) {
                             Text(stringResource(Res.string.hint))
                         }
                     } else {
-                        OutlinedButton(onClick = onHint, enabled = uiState.canHint) { Text(stringResource(Res.string.hint)) }
+                        OutlinedButton(onClick = onHint, enabled = uiState.canHint) {
+                            Text(
+                                stringResource(Res.string.hint)
+                            )
+                        }
                     }
                 }
             }
-            hintText(uiState)?.let { Text(stringResource(it), color = appColors.hint, textAlign = TextAlign.Center) }
+            hintText(uiState)?.let {
+                Text(
+                    stringResource(it),
+                    color = appColors.hint,
+                    textAlign = TextAlign.Center
+                )
+            }
 
             if (bearOffs.isNotEmpty()) {
                 Text(
@@ -274,12 +305,21 @@ fun GameScreen(
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     bearOffs.forEach { move ->
-                        val border = if (move == hintedMove) BorderStroke(3.dp, appColors.hint.copy(alpha = hintAlpha)) else null
+                        val border = if (move == hintedMove) BorderStroke(
+                            3.dp,
+                            appColors.hint.copy(alpha = hintAlpha)
+                        ) else null
                         OutlinedButton(
                             onClick = { onAction(GameAction.BearOffChosen(move)) },
                             border = border ?: ButtonDefaults.outlinedButtonBorder(),
                         ) {
-                            Text(stringResource(Res.string.bear_off_button, move.count, arrow(move.direction, flipped)))
+                            Text(
+                                stringResource(
+                                    Res.string.bear_off_button,
+                                    move.count,
+                                    arrow(move.direction, flipped)
+                                )
+                            )
                         }
                     }
                 }
@@ -304,6 +344,7 @@ fun GameScreen(
         MessageSnackbar(
             message = uiState.message,
             onShown = { onAction(GameAction.MessageShown) },
+            onAppearanceClick = { onAction(GameAction.AppearanceClicked) },
             modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding(),
         )
     }
@@ -314,6 +355,7 @@ fun GameScreen(
             onModeChosen = { onAction(GameAction.ModeChosen(it)) },
             onDismiss = dismiss,
         )
+
         is GameDialog.ChooseDifficulty -> DifficultyDialog(
             suggested = dialog.suggested,
             side = dialog.side,
@@ -322,39 +364,59 @@ fun GameScreen(
             onBack = { onAction(GameAction.BackToModeClicked) },
             onDismiss = dismiss,
         )
+
         is GameDialog.Save -> SaveGameDialog(
             savedAt = dialog.savedAt,
             onSave = { onAction(GameAction.SaveConfirmed(it)) },
             onDismiss = dismiss,
         )
+
         is GameDialog.Load -> LoadGameDialog(
             savedGames = dialog.savedGames,
             onLoad = { onAction(GameAction.SavedGameChosen(it)) },
             onDelete = { onAction(GameAction.SavedGameDeleted(it)) },
             onDismiss = dismiss,
         )
-        GameDialog.Appearance -> AppearanceDialog(
+
+        is GameDialog.Appearance -> AppearanceDialog(
             mode = settings.appearanceMode,
             board = settings.boardTheme,
+            checkers = settings.checkerStyle,
+            earned = dialog.earned,
             onModeChosen = { onSettingsAction(SettingsAction.AppearanceModeChosen(it)) },
             onBoardChosen = { onSettingsAction(SettingsAction.BoardThemeChosen(it)) },
+            onCheckersChosen = { onSettingsAction(SettingsAction.CheckerStyleChosen(it)) },
             onDismiss = dismiss,
         )
+
         null -> Unit
     }
 }
 
-/** Shows [message] over the bottom of the screen for a few seconds, then calls [onShown]. */
+/**
+ * Shows [message] over the bottom of the screen for a few seconds, then calls [onShown]. When it is
+ * about unlocked looks it stays longer and has a button for [onAppearanceClick].
+ */
 @Composable
-private fun MessageSnackbar(message: GameMessage?, onShown: () -> Unit, modifier: Modifier = Modifier) {
+private fun MessageSnackbar(
+    message: GameMessage?,
+    onShown: () -> Unit,
+    onAppearanceClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val hostState = remember { SnackbarHostState() }
     val text = message?.let { messageText(it) }
+    val button =
+        if (message is GameMessage.LooksUnlocked) stringResource(Res.string.appearance) else null
     val currentOnShown by rememberUpdatedState(onShown)
-    LaunchedEffect(message, text) {
+    val currentOnAppearanceClick by rememberUpdatedState(onAppearanceClick)
+    LaunchedEffect(message, text, button) {
         // The text can still be loading when the message arrives.
-        if (text.isNullOrEmpty()) return@LaunchedEffect
-        hostState.showSnackbar(text)
+        if (text.isNullOrBlank() || button?.isEmpty() == true) return@LaunchedEffect
+        val duration = if (button == null) SnackbarDuration.Short else SnackbarDuration.Long
+        val result = hostState.showSnackbar(text, button, duration = duration)
         currentOnShown()
+        if (result == SnackbarResult.ActionPerformed) currentOnAppearanceClick()
     }
     SnackbarHost(hostState, modifier)
 }
@@ -384,7 +446,9 @@ private fun SettingsMenu(
             )
         }
 
-        DropdownMenu(expanded = uiState.menuOpen, onDismissRequest = { onAction(GameAction.MenuDismissed) }) {
+        DropdownMenu(
+            expanded = uiState.menuOpen,
+            onDismissRequest = { onAction(GameAction.MenuDismissed) }) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.new_game)) },
                 onClick = { onAction(GameAction.NewGameClicked) },
@@ -546,10 +610,19 @@ private fun statusText(session: GameSession, status: GameStatus): String {
 @Composable
 private fun PlayerTray(uiState: GameUiState, player: Player, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(16.dp).background(player.color, CircleShape).border(1.dp, appColors.outline, CircleShape))
+        Box(
+            Modifier
+                .size(16.dp)
+                .background(checkerStyle.color(player), CircleShape)
+                .border(1.dp, appColors.outline, CircleShape)
+        )
 
         Text(
-            stringResource(Res.string.tray_on_board, stringResource(player.label), uiState.checkersOnBoard.getValue(player)),
+            stringResource(
+                Res.string.tray_on_board,
+                stringResource(player.label),
+                uiState.checkersOnBoard.getValue(player)
+            ),
             color = appColors.text,
             modifier = Modifier.padding(start = 8.dp).weight(1f),
         )
@@ -570,13 +643,21 @@ private fun PlayerTray(uiState: GameUiState, player: Player, modifier: Modifier 
 private fun RemovedPile(player: Player, count: Int) {
     val discHeight = 8.dp
     val step = 3.dp
+    val color = checkerStyle.color(player)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(width = 36.dp, height = discHeight + step * (DipoleRules.STARTING_STACK - 1)),
+            Modifier.size(
+                width = 36.dp,
+                height = discHeight + step * (DipoleRules.STARTING_STACK - 1)
+            ),
             contentAlignment = Alignment.BottomCenter,
         ) {
             if (count == 0) {
-                Box(Modifier.size(width = 36.dp, height = discHeight).border(1.dp, appColors.outline, DiscShape))
+                Box(
+                    Modifier
+                        .size(width = 36.dp, height = discHeight)
+                        .border(1.dp, appColors.outline, DiscShape)
+                )
             }
 
             repeat(count) { i ->
@@ -584,7 +665,7 @@ private fun RemovedPile(player: Player, count: Int) {
                     Modifier
                         .offset(y = -step * i)
                         .size(width = 36.dp, height = discHeight)
-                        .background(player.color, DiscShape)
+                        .background(color, DiscShape)
                         .border(1.dp, appColors.outline, DiscShape),
                 )
             }
@@ -594,7 +675,9 @@ private fun RemovedPile(player: Player, count: Int) {
             "$count",
             color = appColors.text,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 6.dp).widthIn(min = 20.dp),
+            modifier = Modifier
+                .padding(start = 6.dp)
+                .widthIn(min = 20.dp),
         )
     }
 }
@@ -643,10 +726,12 @@ internal fun Board(
                         ) {
                             // While checkers are flying in, their landing square still shows what was there.
                             val landing = flight?.takeIf { square == it.animation.move.to }
-                            val shown = if (landing != null) landing.animation.before.board[square] else state.board[square]
+                            val shown =
+                                if (landing != null) landing.animation.before.board[square] else state.board[square]
                             shown?.let { stack ->
                                 // A captured stack fades out as the capturing checkers arrive.
-                                val fade = if (landing?.animation?.isCapture == true) 1f - landing.progress else 1f
+                                val fade =
+                                    if (landing?.animation?.isCapture == true) 1f - landing.progress else 1f
                                 Checker(
                                     stack = stack,
                                     isSelected = square == selected,
@@ -661,11 +746,20 @@ internal fun Board(
                                 Box(
                                     Modifier
                                         .fillMaxSize(if (state.board[square] == null) 0.45f else 0.9f)
-                                        .then(targetRing(color, dashed = capture && colors.strongMarks))
+                                        .then(
+                                            targetRing(
+                                                color,
+                                                dashed = capture && colors.strongMarks
+                                            )
+                                        )
                                         .background(color.copy(alpha = 0.35f), CircleShape),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text("${target.count}", color = colors.targetText, fontWeight = FontWeight.Bold)
+                                    Text(
+                                        "${target.count}",
+                                        color = colors.targetText,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
                             }
 
@@ -688,7 +782,11 @@ internal fun Board(
 
 /** The last move's squares: tinted, or outlined on boards that don't rely on colour alone. */
 private fun lastMoveMark(colors: BoardColors): Modifier =
-    if (colors.strongMarks) Modifier.border(3.dp, colors.lastMove) else Modifier.background(colors.lastMove)
+    if (colors.strongMarks) {
+        Modifier.border(3.dp, colors.lastMove)
+    } else {
+        Modifier.background(colors.lastMove)
+    }
 
 /** The ring around a target square; captures get a thick dashed ring on high-contrast boards. */
 private fun targetRing(color: Color, dashed: Boolean): Modifier =
@@ -700,7 +798,10 @@ private fun targetRing(color: Color, dashed: Boolean): Modifier =
             drawCircle(
                 color = color,
                 radius = size.minDimension / 2 - width / 2,
-                style = Stroke(width = width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))),
+                style = Stroke(
+                    width = width,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))
+                ),
             )
         }
     }
@@ -717,7 +818,12 @@ private fun FlyingChecker(flight: Flight, flipped: Boolean, cell: Dp) {
     // Checkers leaving the board fade out on their way off it.
     val fade = if (move.to.isOnBoard) 1f else 1f - p
     Box(Modifier.offset(x, y).size(cell).alpha(fade), contentAlignment = Alignment.Center) {
-        Checker(flight.animation.mover, isSelected = false, isMovable = false, modifier = Modifier.fillMaxSize(0.8f))
+        Checker(
+            flight.animation.mover,
+            isSelected = false,
+            isMovable = false,
+            modifier = Modifier.fillMaxSize(0.8f)
+        )
     }
 }
 
@@ -730,7 +836,12 @@ private fun screenPosition(square: Square, flipped: Boolean): Pair<Int, Int> =
     }
 
 @Composable
-private fun Checker(stack: Stack, isSelected: Boolean, isMovable: Boolean, modifier: Modifier = Modifier) {
+private fun Checker(
+    stack: Stack,
+    isSelected: Boolean,
+    isMovable: Boolean,
+    modifier: Modifier = Modifier
+) {
     val colors = boardColors
     val ring = when {
         isSelected -> colors.selectedRing
@@ -740,8 +851,12 @@ private fun Checker(stack: Stack, isSelected: Boolean, isMovable: Boolean, modif
 
     Box(
         modifier
-            .background(stack.owner.color, CircleShape)
-            .border(if (isSelected) colors.checkerOutlineWidth + 2.dp else colors.checkerOutlineWidth, ring, CircleShape),
+            .checkerFace(checkerStyle, stack.owner)
+            .border(
+                if (isSelected) colors.checkerOutlineWidth + 2.dp else colors.checkerOutlineWidth,
+                ring,
+                CircleShape
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -752,8 +867,6 @@ private fun Checker(stack: Stack, isSelected: Boolean, isMovable: Boolean, modif
         )
     }
 }
-
-private val Player.color: Color get() = if (this == Player.White) WhiteChecker else BlackChecker
 
 /**
  * The square drawn at [screenRow], [screenCol] (counted from the top left). Normally row 8 (Black's

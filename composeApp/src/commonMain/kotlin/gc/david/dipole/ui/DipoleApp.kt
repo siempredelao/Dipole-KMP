@@ -81,7 +81,7 @@ private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: Achie
     val navController = rememberNavController()
     val start: Any = remember { if (TutorialViewModel.opensOnLaunch(preferences)) TutorialRoute else GameRoute }
 
-    DipoleTheme(settings.appearanceMode, settings.boardTheme) {
+    DipoleTheme(settings.appearanceMode, settings.boardTheme, settings.checkerStyle) {
         NavHost(navController, startDestination = start) {
             composable<GameRoute> {
                 val viewModel = koinViewModel<GameViewModel>()

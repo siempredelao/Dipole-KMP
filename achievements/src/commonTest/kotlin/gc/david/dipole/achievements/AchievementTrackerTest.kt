@@ -84,8 +84,8 @@ class AchievementTrackerTest {
     @Test
     fun anAchievementIsReportedOnceAsItIsEarned() {
         tracker.attach(client)
-        tracker.onGameFinished(finishedGame())
-        tracker.onGameFinished(finishedGame())
+        assertTrue(Achievement.FirstVictory in tracker.onGameFinished(finishedGame()))
+        assertEquals(emptySet(), tracker.onGameFinished(finishedGame()))
 
         assertEquals(1, client.unlocked.count { it == Achievement.FirstVictory })
         assertEquals(2, store.totals.winsVsComputer)

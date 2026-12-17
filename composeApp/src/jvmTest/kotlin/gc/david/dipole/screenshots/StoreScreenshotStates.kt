@@ -20,6 +20,7 @@
 
 package gc.david.dipole.screenshots
 
+import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.DipoleRules
@@ -89,7 +90,7 @@ internal object StoreScreenshotStates {
     )
 
     /** The appearance dialog over the game. */
-    val appearance = GameUiState(midGame, dialog = GameDialog.Appearance)
+    val appearance = GameUiState(midGame, dialog = GameDialog.Appearance(setOf(Achievement.FirstSteps, Achievement.FirstVictory)))
 
     /** A game against the computer from [start], with [moves] played and each one checked. */
     private fun play(start: GameState, vararg moves: Move): GameSession =

@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
+import gc.david.dipole.appearance.CheckerStyle
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.DipoleRules
 import gc.david.dipole.game.Direction
@@ -115,14 +116,26 @@ private fun GameScreenMarblePreview() = MidGameWith(AppearanceMode.Light, BoardT
 @Composable
 private fun GameScreenHighContrastPreview() = MidGameWith(AppearanceMode.Dark, BoardTheme.HighContrast)
 
+@Preview(widthDp = 420, heightDp = 900)
+@Composable
+private fun GameScreenMidnightPreview() = MidGameWith(AppearanceMode.Dark, BoardTheme.Midnight, CheckerStyle.Ringed)
+
+@Preview(widthDp = 420, heightDp = 900)
+@Composable
+private fun GameScreenForestPreview() = MidGameWith(AppearanceMode.Light, BoardTheme.Forest, CheckerStyle.Wooden)
+
+@Preview(widthDp = 420, heightDp = 900)
+@Composable
+private fun GameScreenGoldPreview() = MidGameWith(AppearanceMode.Dark, BoardTheme.Gold, CheckerStyle.Magnet)
+
 /**
  * The mid-game position plus a White stack on c3 that is selected, so plain targets and a capture
  * (of e5) show in [board]'s colours.
  */
 @Composable
-private fun MidGameWith(mode: AppearanceMode, board: BoardTheme) {
+private fun MidGameWith(mode: AppearanceMode, board: BoardTheme, checkers: CheckerStyle = CheckerStyle.Classic) {
     val position = midGame.copy(board = midGame.board + (Square(2, 2) to Stack(Player.White, 4)))
-    DipoleTheme(mode, board) {
+    DipoleTheme(mode, board, checkers) {
         PreviewScreen(
             GameUiState(
                 session = GameSessions.new(GameMode.TwoPlayers, initial = position),

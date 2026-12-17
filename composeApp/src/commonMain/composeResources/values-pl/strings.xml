@@ -88,6 +88,20 @@
     <string name="board_slate">Łupek</string>
     <string name="board_marble">Marmur</string>
     <string name="board_high_contrast">Wysoki kontrast</string>
+    <string name="board_midnight">Północ</string>
+    <string name="board_forest">Las</string>
+    <string name="board_gold">Złoto</string>
+    <string name="appearance_checkers">Pionki</string>
+    <string name="checkers_classic">Klasyczne</string>
+    <string name="checkers_ringed">Z pierścieniami</string>
+    <string name="checkers_wooden">Drewniane</string>
+    <string name="checkers_magnet">Magnes</string>
+    <string name="unlock_first_steps">Aby odblokować: ukończ samouczek.</string>
+    <string name="unlock_first_victory">Aby odblokować: pokonaj komputer.</string>
+    <string name="unlock_rising_player">Aby odblokować: pokonaj komputer na poziomie Średni lub wyższym.</string>
+    <string name="unlock_grandmaster">Aby odblokować: pokonaj komputer na poziomie Trudny lub wyższym.</string>
+    <string name="unlock_both_sides">Aby odblokować: pokonaj komputer, grając czarnymi.</string>
+    <string name="unlock_regular">Aby odblokować: pokonaj komputer 10 razy.</string>
     <string name="done">Gotowe</string>
     <string name="new_game">Nowa gra</string>
     <string name="play_again">Nowa gra?</string>
@@ -151,6 +165,18 @@
     <string name="tutorial_sitting_out">Ruch jest obowiązkowy. Gracz bez dozwolonego ruchu traci kolejkę, a drugi gra dalej. Tutaj czarny pionek nie może ani iść do przodu, ani bić, więc czarne tracą kolejkę.</string>
     <string name="tutorial_tips_title">Wygrana i wskazówki</string>
     <string name="tutorial_tips">Gra kończy się, gdy jednemu z graczy nie zostanie żaden pionek. Utknąłeś? Dotknij Podpowiedź, a potem jednego ze swoich stosów, a jego najlepszy ruch zamiga na planszy. Cofnij wycofuje twój ostatni ruch.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Odblokowana plansza: %1$s</item>
+        <item quantity="few">Odblokowane plansze: %1$s</item>
+        <item quantity="many">Odblokowane plansze: %1$s</item>
+        <item quantity="other">Odblokowane plansze: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Odblokowany styl pionków: %1$s</item>
+        <item quantity="few">Odblokowane style pionków: %1$s</item>
+        <item quantity="many">Odblokowane style pionków: %1$s</item>
+        <item quantity="other">Odblokowane style pionków: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Zagraj jeszcze %1$d grę, aby zobaczyć statystyki</item>
         <item quantity="few">Zagraj jeszcze %1$d gry, aby zobaczyć statystyki</item>

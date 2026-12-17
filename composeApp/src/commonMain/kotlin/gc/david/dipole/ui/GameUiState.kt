@@ -20,6 +20,8 @@
 
 package gc.david.dipole.ui
 
+import gc.david.dipole.achievements.Achievement
+import gc.david.dipole.achievements.Look
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.GameSession
@@ -100,7 +102,8 @@ sealed interface GameDialog {
 
     data class Load(val savedGames: List<SavedGame>) : GameDialog
 
-    data object Appearance : GameDialog
+    /** [earned] decides which looks are still locked. */
+    data class Appearance(val earned: Set<Achievement>) : GameDialog
 }
 
 sealed interface GameMessage {
@@ -113,6 +116,9 @@ sealed interface GameMessage {
 
     /** The player tapped Statistics too early: [gamesLeft] more finished games open them. */
     data class StatisticsLocked(val gamesLeft: Int) : GameMessage
+
+    /** The game that just ended unlocked these [looks]. */
+    data class LooksUnlocked(val looks: List<Look>) : GameMessage
 }
 
 sealed interface GameAction {

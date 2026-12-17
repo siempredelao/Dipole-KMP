@@ -88,6 +88,20 @@
     <string name="board_slate">Skiffer</string>
     <string name="board_marble">Marmor</string>
     <string name="board_high_contrast">Hög kontrast</string>
+    <string name="board_midnight">Midnatt</string>
+    <string name="board_forest">Skog</string>
+    <string name="board_gold">Guld</string>
+    <string name="appearance_checkers">Pjäser</string>
+    <string name="checkers_classic">Klassiska</string>
+    <string name="checkers_ringed">Med ringar</string>
+    <string name="checkers_wooden">Av trä</string>
+    <string name="checkers_magnet">Magnet</string>
+    <string name="unlock_first_steps">Lås upp: slutför introduktionen.</string>
+    <string name="unlock_first_victory">Lås upp: slå datorn.</string>
+    <string name="unlock_rising_player">Lås upp: slå datorn på Medel eller högre.</string>
+    <string name="unlock_grandmaster">Lås upp: slå datorn på Svår eller högre.</string>
+    <string name="unlock_both_sides">Lås upp: slå datorn som svart.</string>
+    <string name="unlock_regular">Lås upp: slå datorn 10 gånger.</string>
     <string name="done">Klar</string>
     <string name="new_game">Nytt spel</string>
     <string name="play_again">Nytt spel?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Det är dragtvång. En spelare utan tillåtna drag står över medan den andra spelar vidare. Här kan den svarta pjäsen varken gå framåt eller slå, så Svart står över.</string>
     <string name="tutorial_tips_title">Vinst och tips</string>
     <string name="tutorial_tips">Spelet slutar när en spelare inte har några pjäser kvar. Fastnat? Tryck på Tips och sedan på en av dina högar, så blinkar dess bästa drag på brädet. Ångra tar tillbaka ditt senaste drag.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Upplåst bräde: %1$s</item>
+        <item quantity="other">Upplåsta bräden: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Upplåst pjässtil: %1$s</item>
+        <item quantity="other">Upplåsta pjässtilar: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Spela %1$d spel till för att se din statistik</item>
         <item quantity="other">Spela %1$d spel till för att se din statistik</item>

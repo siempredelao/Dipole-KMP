@@ -88,6 +88,20 @@
     <string name="board_slate">Slate</string>
     <string name="board_marble">Marble</string>
     <string name="board_high_contrast">High contrast</string>
+    <string name="board_midnight">Midnight</string>
+    <string name="board_forest">Forest</string>
+    <string name="board_gold">Gold</string>
+    <string name="appearance_checkers">Checkers</string>
+    <string name="checkers_classic">Classic</string>
+    <string name="checkers_ringed">Ringed</string>
+    <string name="checkers_wooden">Wooden</string>
+    <string name="checkers_magnet">Magnet</string>
+    <string name="unlock_first_steps">To unlock: finish the tutorial.</string>
+    <string name="unlock_first_victory">To unlock: beat the computer.</string>
+    <string name="unlock_rising_player">To unlock: beat the computer on Medium or higher.</string>
+    <string name="unlock_grandmaster">To unlock: beat the computer on Hard or higher.</string>
+    <string name="unlock_both_sides">To unlock: beat the computer playing Black.</string>
+    <string name="unlock_regular">To unlock: beat the computer 10 times.</string>
     <string name="done">Done</string>
     <string name="new_game">New game</string>
     <string name="play_again">New game?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Moving is mandatory. A player with no legal move sits out while the other keeps playing. Here Black’s checker can neither move forward nor capture, so Black sits out.</string>
     <string name="tutorial_tips_title">Winning and tips</string>
     <string name="tutorial_tips">The game ends when one player has no checkers left. Stuck? Tap Hint, then one of your stacks, and its best move blinks on the board. Undo takes back your last move.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Unlocked board: %1$s</item>
+        <item quantity="other">Unlocked boards: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Unlocked checker style: %1$s</item>
+        <item quantity="other">Unlocked checker styles: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">Play %1$d more game to see your statistics</item>
         <item quantity="other">Play %1$d more games to see your statistics</item>

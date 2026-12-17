@@ -24,4 +24,7 @@ package gc.david.dipole.appearance
 enum class AppearanceMode { System, Light, Dark }
 
 /** The board's look. [HighContrast] is designed for colour-blind and low-vision players. */
-enum class BoardTheme { Wood, Tournament, Slate, Marble, HighContrast }
+enum class BoardTheme { Wood, Tournament, Slate, Marble, HighContrast, Midnight, Forest, Gold }
+
+/** The checkers' look. */
+enum class CheckerStyle { Classic, Ringed, Wooden, Magnet }

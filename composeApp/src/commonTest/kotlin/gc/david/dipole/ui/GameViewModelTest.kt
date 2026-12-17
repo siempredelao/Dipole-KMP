@@ -23,7 +23,9 @@ package gc.david.dipole.ui
 import com.russhwolf.settings.MapSettings
 import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.achievements.AchievementTracker
+import gc.david.dipole.achievements.Look
 import gc.david.dipole.achievements.SettingsAchievementStore
+import gc.david.dipole.appearance.BoardTheme
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.DipoleRules
@@ -235,7 +237,7 @@ class GameViewModelTest {
         vm.onAction(GameAction.MenuClicked)
         vm.onAction(GameAction.AppearanceClicked)
         assertFalse(vm.uiState.value.menuOpen)
-        assertEquals(GameDialog.Appearance, vm.uiState.value.dialog)
+        assertEquals(GameDialog.Appearance(earned = emptySet()), vm.uiState.value.dialog)
     }
 
     @Test
@@ -436,6 +438,21 @@ class GameViewModelTest {
         assertTrue(Achievement.FirstVictory in achievementStore.earned)
         assertFalse(Achievement.AiImpostor in achievementStore.earned)
         assertEquals(1, achievementStore.totals.winsVsComputer)
+    }
+
+    @Test
+    fun aWinTellsWhichLooksItUnlockedUntilTheNextGame() = runTest(dispatcher) {
+        val vm = viewModel(oneMoveWinForWhite())
+        play(vm, Move(Square(2, 2), Direction.NorthEast, 1))
+        val message = assertIs<GameMessage.LooksUnlocked>(vm.uiState.value.message)
+        assertTrue(Look.Board(BoardTheme.Midnight) in message.looks)
+
+        vm.onAction(GameAction.AppearanceClicked)
+        val dialog = assertIs<GameDialog.Appearance>(vm.uiState.value.dialog)
+        assertTrue(Achievement.FirstVictory in dialog.earned)
+
+        vm.onAction(GameAction.ModeChosen(GameMode.TwoPlayers))
+        assertNull(vm.uiState.value.message)
     }
 
     @Test

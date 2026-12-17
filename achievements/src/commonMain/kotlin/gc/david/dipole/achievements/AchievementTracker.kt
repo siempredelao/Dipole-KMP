@@ -39,6 +39,9 @@ class AchievementTracker(
 
     private var client: AchievementsClient = AchievementsClient.None
 
+    /** Everything earned so far on this device. */
+    val earned: Set<Achievement> get() = store.earned
+
     fun attach(client: AchievementsClient) {
         this.client = client
         client.start { if (this.client === client) sendAll(client) }
@@ -52,17 +55,19 @@ class AchievementTracker(
         earn(setOf(Achievement.FirstSteps))
     }
 
-    fun onGameFinished(game: FinishedGame) {
+    /** Returns the achievements [game] earned for the first time. */
+    fun onGameFinished(game: FinishedGame): Set<Achievement> {
         val session = game.session
-        val winner = DipoleRules.winner(session.state) ?: return
+        val winner = DipoleRules.winner(session.state) ?: return emptySet()
         if (session.mode == GameMode.VsComputer && winner == session.humanSide) {
             store.totals = store.totals.copy(winsVsComputer = store.totals.winsVsComputer + 1)
             AchievementRules.progress(store.totals).forEach { (achievement, steps) -> client.setProgress(achievement, steps) }
         }
-        earn(AchievementRules.earned(game, store.totals))
+        val new = earn(AchievementRules.earned(game, store.totals))
         Leaderboard.entries.forEach { leaderboard ->
             LeaderboardRules.score(leaderboard.difficulty, game)?.let { enterScore(leaderboard, it) }
         }
+        return new
     }
 
     /** Only a new best is worth sending: the services keep the player's best score themselves. */
@@ -74,12 +79,14 @@ class AchievementTracker(
         client.submitScore(leaderboard, score)
     }
 
-    private fun earn(achievements: Set<Achievement>) {
+    /** Keeps and reports the [achievements] not earned before, and returns them. */
+    private fun earn(achievements: Set<Achievement>): Set<Achievement> {
         val new = achievements - store.earned
-        if (new.isEmpty()) return
+        if (new.isEmpty()) return new
 
         store.earned += new
         new.filter { it.steps == null }.forEach(client::unlock)
+        return new
     }
 
     private fun sendAll(client: AchievementsClient) {

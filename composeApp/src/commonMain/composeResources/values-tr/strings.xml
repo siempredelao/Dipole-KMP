@@ -88,6 +88,20 @@
     <string name="board_slate">Arduvaz</string>
     <string name="board_marble">Mermer</string>
     <string name="board_high_contrast">Yüksek kontrast</string>
+    <string name="board_midnight">Gece yarısı</string>
+    <string name="board_forest">Orman</string>
+    <string name="board_gold">Altın</string>
+    <string name="appearance_checkers">Taşlar</string>
+    <string name="checkers_classic">Klasik</string>
+    <string name="checkers_ringed">Halkalı</string>
+    <string name="checkers_wooden">Ahşap</string>
+    <string name="checkers_magnet">Mıknatıs</string>
+    <string name="unlock_first_steps">Açmak için eğitimi bitir.</string>
+    <string name="unlock_first_victory">Açmak için bilgisayarı yen.</string>
+    <string name="unlock_rising_player">Açmak için bilgisayarı Orta veya daha yüksek seviyede yen.</string>
+    <string name="unlock_grandmaster">Açmak için bilgisayarı Zor veya daha yüksek seviyede yen.</string>
+    <string name="unlock_both_sides">Açmak için siyahla oynayarak bilgisayarı yen.</string>
+    <string name="unlock_regular">Açmak için bilgisayarı 10 kez yen.</string>
     <string name="done">Tamam</string>
     <string name="new_game">Yeni oyun</string>
     <string name="play_again">Yeni oyun?</string>
@@ -151,6 +165,14 @@
     <string name="tutorial_sitting_out">Hamle yapmak zorunludur. Geçerli hamlesi olmayan oyuncu sırasını geçer, diğeri oynamaya devam eder. Burada siyah taş ne ilerleyebilir ne de alabilir, bu yüzden Siyah sırasını geçer.</string>
     <string name="tutorial_tips_title">Kazanmak ve ipuçları</string>
     <string name="tutorial_tips">Bir oyuncunun hiç taşı kalmadığında oyun biter. Takıldın mı? İpucu’na, sonra yığınlarından birine dokun; en iyi hamlesi tahtada yanıp söner. Geri al son hamleni geri alır.</string>
+    <plurals name="message_boards_unlocked">
+        <item quantity="one">Açılan tahta: %1$s</item>
+        <item quantity="other">Açılan tahtalar: %1$s</item>
+    </plurals>
+    <plurals name="message_checkers_unlocked">
+        <item quantity="one">Açılan taş stili: %1$s</item>
+        <item quantity="other">Açılan taş stilleri: %1$s</item>
+    </plurals>
     <plurals name="message_statistics_locked">
         <item quantity="one">İstatistiklerini görmek için %1$d oyun daha oyna</item>
         <item quantity="other">İstatistiklerini görmek için %1$d oyun daha oyna</item>

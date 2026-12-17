@@ -30,10 +30,15 @@ import gc.david.dipole.game.GameSession
 import gc.david.dipole.game.GameSessions
 import gc.david.dipole.game.GameState
 import gc.david.dipole.game.Move
+import gc.david.dipole.game.MoveQuality
 import gc.david.dipole.game.Player
+import gc.david.dipole.game.ReviewedMove
 import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
+import gc.david.dipole.stats.GameStatistics
+import gc.david.dipole.stats.LevelStatistics
 import gc.david.dipole.ui.GameDialog
+import gc.david.dipole.ui.GameReviewUiState
 import gc.david.dipole.ui.GameUiState
 
 /** The games shown in the Play Store screenshots, kept apart from the drawing so a test can check them. */
@@ -89,12 +94,40 @@ internal object StoreScreenshotStates {
         ),
     )
 
+    /** The review of a game where White passed up e5 twice, the last time by stepping from c3 to b4. */
+    val review: GameReviewUiState = GameReviewUiState(
+        game = play(midGame, Move(Square(2, 2), Direction.NorthWest, 1)),
+        moveCount = 3,
+        toJudge = listOf(0, 2),
+        reviews = mapOf(
+            0 to ReviewedMove(0, MoveQuality.Mistake, best = Move(Square(2, 2), Direction.NorthEast, 2)),
+            2 to ReviewedMove(2, MoveQuality.Mistake, best = Move(Square(2, 2), Direction.NorthEast, 2)),
+        ),
+    )
+
+    /** Someone who has played a while and has just tried Expert. */
+    val statistics = GameStatistics(
+        levels = mapOf(
+            Difficulty.Easy to LevelStatistics(played = 6, won = 5, fewestMoves = 14),
+            Difficulty.Medium to LevelStatistics(played = 12, won = 7, fewestMoves = 17),
+            Difficulty.Hard to LevelStatistics(played = 8, won = 3, fewestMoves = 21),
+            Difficulty.Expert to LevelStatistics(played = 2, won = 0),
+        ),
+        twoPlayerGames = 3,
+        currentStreak = 2,
+        bestStreak = 4,
+        checkersCaptured = 164,
+    )
+
     /** The appearance dialog over the game. */
     val appearance = GameUiState(midGame, dialog = GameDialog.Appearance(setOf(Achievement.FirstSteps, Achievement.FirstVictory)))
 
     /** A game against the computer from [start], with [moves] played and each one checked. */
     private fun play(start: GameState, vararg moves: Move): GameSession =
-        moves.fold(GameSessions.new(GameMode.VsComputer, initial = start)) { session, move ->
+        play(GameSessions.new(GameMode.VsComputer, initial = start), *moves)
+
+    private fun play(game: GameSession, vararg moves: Move): GameSession =
+        moves.fold(game) { session, move ->
             require(DipoleRules.isLegal(session.state, move)) { "$move is not legal in ${session.state}" }
             GameSessions.play(session, move)
         }

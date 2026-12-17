@@ -123,6 +123,11 @@
     <string name="about_hello">Grazie per aver scaricato Dipole, per me significa molto. Sono David e ho sviluppato questo gioco per imparare. Spero che giocarci ti piaccia quanto a me è piaciuto crearlo.</string>
     <string name="about_whats_new">Novità</string>
     <string-array name="about_whats_new_items">
+        <item>Un nuovo livello, Esperto, per quando Difficile non basta più.</item>
+        <item>Analizza le partite finite: scopri i tuoi errori e le mosse migliori.</item>
+        <item>Statistiche, dopo 5 partite finite.</item>
+        <item>Tre scacchiere e tre stili di pedine da sbloccare. Guarda in Aspetto!</item>
+        <item>Chiudi l’app quando vuoi: la tua partita ti aspetterà.</item>
         <item>Classifiche su Android e iOS: in quante mosse riesci a vincere a livello Medio o Difficile?</item>
         <item>Questa schermata. Tocca la pedina lassù!</item>
     </string-array>

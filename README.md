@@ -4,7 +4,8 @@ A Kotlin/Compose Multiplatform version of [Dipole](https://www.marksteeregames.c
 the stacking game by Mark Steere. It runs on Android, iOS, desktop (JVM) and the web (Wasm), all
 sharing the same rules engine and UI.
 
-Play against the computer (as White or Black) or with two players on one device. The app follows
+Play against the computer (as White or Black, on four levels) or with two players on one device. You
+can review a finished game to find your mistakes, and see your statistics after 5 games. The app follows
 the device's light or dark mode and offers eight boards, three of them to unlock, and four checker
 styles. One of the free boards is a high-contrast one for colour-blind and low-vision players.
 
@@ -103,8 +104,8 @@ does. Lowering the constants in `ReviewPolicy` makes it come sooner while testin
 
 ## Achievements
 
-Dipole has 13 achievements, from finishing the tutorial to beating Hard 50 times, plus "AI
-impostor" for beating the computer with only the moves Hint suggested. `AchievementRules` defines
+Dipole has 13 achievements, from finishing the tutorial to beating the computer 50 times, plus
+"AI impostor" for beating it with only the moves Hint suggested. `AchievementRules` defines
 them; their names and descriptions for the stores, in every language, are in
 `achievements/store-texts.md`. The app keeps what was earned on the device and sends it all again
 once the player is signed in, so nothing is lost while signed out.

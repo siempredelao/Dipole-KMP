@@ -123,6 +123,11 @@
     <string name="about_hello">Takk for at du lastet ned Dipole, det betyr mye for meg. Jeg heter David, og jeg har utviklet dette spillet for å lære. Jeg håper du får like mye glede av å spille det som jeg hadde av å lage det.</string>
     <string name="about_whats_new">Nyheter</string>
     <string-array name="about_whats_new_items">
+        <item>Et nytt nivå, Ekspert, når Vanskelig ikke lenger er vanskelig nok.</item>
+        <item>Analyser de ferdige spillene dine: Se feilene dine og de beste trekkene.</item>
+        <item>Statistikk, når du har fullført 5 spill.</item>
+        <item>Tre brett og tre brikkestiler å låse opp. Se under Utseende!</item>
+        <item>Lukk appen når du vil: Spillet ditt venter på deg.</item>
         <item>Topplister på Android og iOS: Hvor få trekk trenger du for å vinne på Middels eller Vanskelig?</item>
         <item>Denne skjermen. Trykk på brikken der oppe!</item>
     </string-array>

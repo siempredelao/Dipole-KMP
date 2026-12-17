@@ -3,7 +3,7 @@ Dipole es un juego de estrategia para dos jugadores creado por Mark Steere. Las 
 Cada bando empieza con una sola pila de 12 fichas. En tu turno, mueve toda una pila o parte de ella exactamente tantas casillas como fichas muevas. Puedes unirlas a otra pila tuya, capturar una pila enemiga que no sea mayor que el grupo que mueves o sacarlas por el borde del tablero. Saca del juego todas las fichas de tu rival para ganar.
 
 Juega a tu manera
-• Contra el ordenador en Fácil, Medio o Difícil
+• Contra el ordenador en Fácil, Medio, Difícil o Experto
 • Juega con blancas o con negras
 • Dos jugadores en el mismo dispositivo
 
@@ -12,17 +12,21 @@ Aprende jugando
 • Toca una pila para ver adónde puede ir, con las capturas en rojo
 • ¿Te has atascado? Pista te muestra el mejor movimiento de la pila que elijas
 • Deshacer anula tu último movimiento
+• Analiza una partida terminada para ver tus errores y los mejores movimientos
 • Las reglas completas, siempre a un toque
 
 Hazlo tuyo
 • Modo claro u oscuro, o el del dispositivo
-• Cinco tableros: Madera, Torneo, Pizarra, Mármol y Alto contraste, pensado para personas con daltonismo o baja visión
+• Ocho tableros y cuatro estilos de fichas, algunos por desbloquear al ganar
+• Un tablero de alto contraste, pensado para personas con daltonismo o baja visión
 • Sonido y vibración, que puedes desactivar
 
 Además
 • Guarda partidas y continúalas más tarde
 • Confeti cuando ganas
+• Estadísticas: victorias, rachas y fichas capturadas
 • 13 logros que desbloquear con Google Play Juegos
+• Clasificaciones con Google Play Juegos: gana en Medio o Difícil con los menos movimientos posibles
 • Funciona sin conexión
 • Sin anuncios
 • En español, inglés, francés, italiano, portugués, alemán, polaco, turco, danés, noruego y sueco

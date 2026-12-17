@@ -1,6 +1,6 @@
 # Dipole privacy policy
 
-Last updated: 16 December 2026
+Last updated: 17 December 2026
 
 Dipole is a board game made by David Aguiar González. This policy explains what the app does with
 your information.
@@ -50,11 +50,12 @@ Apple under their policies. Reviews you post are public, so the developer can re
 ## Information kept on your device
 
 The app keeps your settings (sound, appearance, last difficulty and side, whether you have seen the
-tutorial), the games you choose to save, a few counters (games finished, wins against the computer,
-app launches, when you first opened it and when it last asked for a review), your best Medium and
-Hard wins and the achievements earned on this device. They are kept in the app's private storage, and
-Dipole doesn't send them anywhere, except for the achievements, the progress towards them and the
-best Medium and Hard wins, as described above.
+tutorial), your unfinished game, the games you choose to save, your statistics (games played, wins and
+fewest moves on each level, two-player games, winning streaks and checkers captured), a few counters
+(games finished, wins against the computer, app launches, when you first opened it and when it last
+asked for a review), your best Medium and Hard wins and the achievements earned on this device. They
+are kept in the app's private storage, and Dipole doesn't send them anywhere, except for the
+achievements, the progress towards them and the best Medium and Hard wins, as described above.
 
 If you have backups turned on, your device may include this information in its own backup, in your
 Google or Apple account, and restore it when you reinstall the app or change device. The developer

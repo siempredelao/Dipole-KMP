@@ -35,11 +35,12 @@ import gc.david.dipole.celebration.ConfettiLauncher
 import gc.david.dipole.tutorial.TutorialPage
 import gc.david.dipole.ui.ConfettiOverlay
 import gc.david.dipole.ui.DipoleTheme
+import gc.david.dipole.ui.GameReviewScreen
 import gc.david.dipole.ui.GameScreen
 import gc.david.dipole.ui.GameUiState
 import gc.david.dipole.ui.GameUiStateMapper
-import gc.david.dipole.ui.RulesScreen
 import gc.david.dipole.ui.SettingsUiState
+import gc.david.dipole.ui.StatisticsScreen
 import gc.david.dipole.ui.TutorialScreen
 import gc.david.dipole.ui.TutorialUiState
 import gc.david.dipole.ui.TutorialViewModel
@@ -123,7 +124,8 @@ private fun shots(hint: GameUiState): List<Shot> = listOf(
             )
         }
     },
-    Shot("05-tutorial") {
+    Shot("05-review") { DipoleTheme(AppearanceMode.Light) { GameReviewScreen(StoreScreenshotStates.review, onAction = {}, onBack = {}) } },
+    Shot("06-tutorial") {
         DipoleTheme(AppearanceMode.Light) {
             TutorialScreen(
                 TutorialUiState(TutorialPage.Captures, captureTargets = TutorialViewModel.captureTargets()),
@@ -131,8 +133,8 @@ private fun shots(hint: GameUiState): List<Shot> = listOf(
             )
         }
     },
-    Shot("06-rules") { DipoleTheme(AppearanceMode.Dark) { RulesScreen(onBack = {}, onShowTutorial = {}) } },
-    Shot("07-themes") { Game(StoreScreenshotStates.appearance, AppearanceMode.Dark, BoardTheme.Slate) },
+    Shot("07-themes") { Game(StoreScreenshotStates.appearance, AppearanceMode.Dark, BoardTheme.Midnight) },
+    Shot("08-statistics") { DipoleTheme(AppearanceMode.Light) { StatisticsScreen(StoreScreenshotStates.statistics, onBack = {}) } },
 )
 
 private const val CONFETTI_SEED = 7

@@ -123,6 +123,11 @@
     <string name="about_hello">Merci d’avoir téléchargé Dipole, cela compte beaucoup pour moi. Je m’appelle David et j’ai développé ce jeu pour apprendre. J’espère que vous aurez autant de plaisir à y jouer que j’en ai eu à le créer.</string>
     <string name="about_whats_new">Nouveautés</string>
     <string-array name="about_whats_new_items">
+        <item>Un nouveau niveau, Expert, pour quand Difficile ne l’est plus assez.</item>
+        <item>Analysez vos parties terminées : voyez vos erreurs et les meilleurs coups.</item>
+        <item>Des statistiques, une fois 5 parties terminées.</item>
+        <item>Trois plateaux et trois styles de pions à débloquer. À voir dans Apparence !</item>
+        <item>Fermez l’application quand vous voulez : votre partie vous attendra.</item>
         <item>Classements sur Android et iOS : en combien de coups pouvez-vous gagner en Moyen ou Difficile ?</item>
         <item>Cet écran. Touchez le pion, là-haut !</item>
     </string-array>

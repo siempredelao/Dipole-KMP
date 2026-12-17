@@ -123,6 +123,11 @@
     <string name="about_hello">Agradeço por baixar o Dipole, isso significa muito para mim. Eu sou o David e desenvolvi este jogo para aprender. Espero que você goste de jogar tanto quanto eu gostei de criar.</string>
     <string name="about_whats_new">Novidades</string>
     <string-array name="about_whats_new_items">
+        <item>Um novo nível, Especialista, para quando o Difícil já não for suficiente.</item>
+        <item>Analise seus jogos terminados: veja seus erros e as melhores jogadas.</item>
+        <item>Estatísticas, depois de 5 jogos terminados.</item>
+        <item>Três tabuleiros e três estilos de peças para desbloquear. Veja em Aparência!</item>
+        <item>Feche o app quando quiser: seu jogo vai esperar por você.</item>
         <item>Classificações no Android e no iOS: em quantas jogadas você consegue ganhar no Médio ou no Difícil?</item>
         <item>Esta tela. Toque na peça lá em cima!</item>
     </string-array>

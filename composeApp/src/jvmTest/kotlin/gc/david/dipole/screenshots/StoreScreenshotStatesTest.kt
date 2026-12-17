@@ -20,6 +20,9 @@
 
 package gc.david.dipole.screenshots
 
+import gc.david.dipole.game.ComputerPlayer
+import gc.david.dipole.game.GameReview
+import gc.david.dipole.game.MoveQuality
 import gc.david.dipole.game.Player
 import gc.david.dipole.game.Square
 import gc.david.dipole.ui.GameUiStateMapper
@@ -49,6 +52,16 @@ class StoreScreenshotStatesTest {
 
         assertEquals(Square(4, 4), hint.move.to)
         assertFalse(hint.betterMoveElsewhere)
+    }
+
+    @Test
+    fun reviewShowsTheVerdictsTheAppGives() {
+        val review = StoreScreenshotStates.review
+
+        assertEquals(GameReview.movesToJudge(review.game), review.toJudge)
+        val verdicts = review.toJudge.associateWith { GameReview.review(review.game, it, ComputerPlayer.forReview()) }
+        assertEquals(verdicts, review.reviews)
+        assertEquals(MoveQuality.Mistake, review.current?.quality)
     }
 
     @Test

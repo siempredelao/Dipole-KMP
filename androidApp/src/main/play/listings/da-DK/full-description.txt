@@ -3,7 +3,7 @@ Dipole er et strategispil for to spillere, designet af Mark Steere. Reglerne er 
 Hver side starter med én stak på 12 brikker. Når det er din tur, flytter du hele stakken eller en del af den præcis lige så mange felter, som du flytter brikker. Sæt dem på en af dine egne stakke, slå en modstanderstak, der ikke er større end de brikker, du flytter, eller ryk ud over brættets kant. Få alle modstanderens brikker ud af spillet for at vinde.
 
 Spil, som du vil
-• Mod computeren på Let, Mellem eller Svær
+• Mod computeren på Let, Mellem, Svær eller Ekspert
 • Spil som Hvid eller Sort
 • To spillere på samme enhed
 
@@ -12,17 +12,21 @@ Lær, mens du spiller
 • Tryk på en stak for at se, hvor den kan flytte hen, med slag markeret med rødt
 • Kører du fast? Tip viser det bedste træk for den stak, du vælger
 • Fortryd tager dit sidste træk tilbage
+• Analysér et færdigt spil, og se dine fejl og de bedste træk
 • De fulde regler er altid lige ved hånden
 
 Gør det til dit eget
 • Lys eller mørk tilstand, eller som på din enhed
-• Fem brætter: Træ, Turnering, Skifer, Marmor og Høj kontrast, lavet til farveblinde og svagsynede
+• Otte brætter og fire brikstile, hvoraf nogle låses op, når du vinder
+• Et bræt med høj kontrast, lavet til farveblinde og svagsynede
 • Lyd og vibration, som kan slås fra
 
 Og desuden
 • Gem spil, og fortsæt senere
 • Konfetti, når du vinder
+• Statistik: sejre, sejrsrækker og slåede brikker
 • 13 præstationer at låse op med Google Play Spil
+• Ranglister med Google Play Spil: Vind på Mellem eller Svær med færrest mulige træk
 • Virker offline
 • Ingen reklamer
 • På dansk, engelsk, spansk, fransk, italiensk, portugisisk, tysk, polsk, tyrkisk, norsk og svensk

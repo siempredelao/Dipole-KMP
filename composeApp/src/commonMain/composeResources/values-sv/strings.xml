@@ -123,6 +123,11 @@
     <string name="about_hello">Tack för att du laddade ner Dipole, det betyder mycket för mig. Jag heter David och har utvecklat det här spelet för att lära mig. Jag hoppas att du har lika roligt när du spelar som jag hade när jag gjorde det.</string>
     <string name="about_whats_new">Nyheter</string>
     <string-array name="about_whats_new_items">
+        <item>En ny nivå, Expert, när Svår inte längre är svårt nog.</item>
+        <item>Analysera dina avslutade spel: Se dina misstag och de bästa dragen.</item>
+        <item>Statistik, när du har spelat klart 5 spel.</item>
+        <item>Tre bräden och tre pjässtilar att låsa upp. Titta under Utseende!</item>
+        <item>Stäng appen när du vill: Ditt spel väntar på dig.</item>
         <item>Topplistor på Android och iOS: Hur få drag behöver du för att vinna på Medel eller Svår?</item>
         <item>Den här skärmen. Tryck på pjäsen där uppe!</item>
     </string-array>

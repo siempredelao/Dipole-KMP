@@ -27,11 +27,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | First steps | Finish the tutorial. |
 | First victory | Beat the computer. |
 | Friendly match | Finish a 2-player game. |
-| Rising player | Beat the computer on Medium or Hard. |
-| Grandmaster | Beat the computer on Hard. |
+| Rising player | Beat the computer on Medium or higher. |
+| Grandmaster | Beat the computer on Hard or higher. |
 | Both sides | Beat the computer playing Black. |
 | Flawless | Beat the computer without losing a single checker to a capture. |
-| No help needed | Beat the computer on Hard without using Hint or Undo. |
+| No help needed | Beat the computer on Hard or higher without using Hint or Undo. |
 | Big capture | Capture a stack of 6 or more checkers in one move. |
 | Swift victory | Beat the computer in 30 moves or fewer. |
 | Regular | Beat the computer 10 times. |
@@ -45,11 +45,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Primeros pasos | Termina el tutorial. |
 | Primera victoria | Gana al ordenador. |
 | Partida amistosa | Termina una partida de 2 jugadores. |
-| Promesa | Gana al ordenador en Medio o Difícil. |
-| Gran maestro | Gana al ordenador en Difícil. |
+| Promesa | Gana al ordenador en Medio o superior. |
+| Gran maestro | Gana al ordenador en Difícil o superior. |
 | Ambos bandos | Gana al ordenador jugando con negras. |
 | Impecable | Gana al ordenador sin perder ni una ficha por captura. |
-| Sin ayuda | Gana al ordenador en Difícil sin usar Pista ni Deshacer. |
+| Sin ayuda | Gana al ordenador en Difícil o superior sin usar Pista ni Deshacer. |
 | Gran captura | Captura una pila de 6 fichas o más en un solo movimiento. |
 | Victoria rápida | Gana al ordenador en 30 movimientos o menos. |
 | Habitual | Gana al ordenador 10 veces. |
@@ -63,11 +63,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Premiers pas | Terminez le tutoriel. |
 | Première victoire | Battez l’ordinateur. |
 | Match amical | Terminez une partie à 2 joueurs. |
-| Espoir | Battez l’ordinateur en Moyen ou Difficile. |
-| Grand maître | Battez l’ordinateur en Difficile. |
+| Espoir | Battez l’ordinateur en Moyen ou plus. |
+| Grand maître | Battez l’ordinateur en Difficile ou plus. |
 | Des deux côtés | Battez l’ordinateur avec les noirs. |
 | Sans faute | Battez l’ordinateur sans perdre un seul pion par capture. |
-| Sans aide | Battez l’ordinateur en Difficile sans utiliser Indice ni Défaire. |
+| Sans aide | Battez l’ordinateur en Difficile ou plus sans utiliser Indice ni Défaire. |
 | Grosse prise | Capturez une pile de 6 pions ou plus en un seul coup. |
 | Victoire éclair | Battez l’ordinateur en 30 coups ou moins. |
 | Habitué | Battez l’ordinateur 10 fois. |
@@ -81,11 +81,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Primi passi | Completa il tutorial. |
 | Prima vittoria | Batti il computer. |
 | Partita amichevole | Completa una partita a 2 giocatori. |
-| Promessa | Batti il computer a livello Medio o Difficile. |
-| Gran maestro | Batti il computer a livello Difficile. |
+| Promessa | Batti il computer a livello Medio o superiore. |
+| Gran maestro | Batti il computer a livello Difficile o superiore. |
 | Da entrambi i lati | Batti il computer giocando con il nero. |
 | Impeccabile | Batti il computer senza perdere nemmeno una pedina per cattura. |
-| Senza aiuto | Batti il computer a livello Difficile senza usare Suggerimento né Annulla mossa. |
+| Senza aiuto | Batti il computer a livello Difficile o superiore senza usare Suggerimento né Annulla mossa. |
 | Grande cattura | Cattura una pila di 6 o più pedine in una sola mossa. |
 | Vittoria lampo | Batti il computer in 30 mosse o meno. |
 | Habitué | Batti il computer 10 volte. |
@@ -99,11 +99,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Primeiros passos | Termine o tutorial. |
 | Primeira vitória | Vença o computador. |
 | Partida amistosa | Termine uma partida de 2 jogadores. |
-| Promessa | Vença o computador no Médio ou no Difícil. |
-| Grão-mestre | Vença o computador no Difícil. |
+| Promessa | Vença o computador no Médio ou superior. |
+| Grão-mestre | Vença o computador no Difícil ou superior. |
 | Dos dois lados | Vença o computador jogando com as pretas. |
 | Impecável | Vença o computador sem perder nenhuma peça em capturas. |
-| Sem ajuda | Vença o computador no Difícil sem usar Dica nem Desfazer. |
+| Sem ajuda | Vença o computador no Difícil ou superior sem usar Dica nem Desfazer. |
 | Grande captura | Capture uma pilha de 6 peças ou mais em um só movimento. |
 | Vitória relâmpago | Vença o computador em 30 movimentos ou menos. |
 | Frequentador | Vença o computador 10 vezes. |
@@ -117,11 +117,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Erste Schritte | Schließe das Tutorial ab. |
 | Erster Sieg | Besiege den Computer. |
 | Freundschaftsspiel | Beende ein Spiel zu zweit. |
-| Aufsteiger | Besiege den Computer auf Mittel oder Schwer. |
-| Großmeister | Besiege den Computer auf Schwer. |
+| Aufsteiger | Besiege den Computer auf Mittel oder höher. |
+| Großmeister | Besiege den Computer auf Schwer oder höher. |
 | Beide Seiten | Besiege den Computer mit Schwarz. |
 | Makellos | Besiege den Computer ohne einen einzigen Stein durch Schlagen zu verlieren. |
-| Ohne Hilfe | Besiege den Computer auf Schwer ohne Tipp oder Rückgängig zu benutzen. |
+| Ohne Hilfe | Besiege den Computer auf Schwer oder höher ohne Tipp oder Rückgängig zu benutzen. |
 | Großer Fang | Schlage einen Stapel mit 6 oder mehr Steinen in einem Zug. |
 | Blitzsieg | Besiege den Computer in höchstens 30 Zügen. |
 | Stammspieler | Besiege den Computer 10-mal. |
@@ -135,11 +135,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Pierwsze kroki | Ukończ samouczek. |
 | Pierwsze zwycięstwo | Pokonaj komputer. |
 | Mecz towarzyski | Rozegraj do końca grę dla 2 graczy. |
-| Wschodząca gwiazda | Pokonaj komputer na poziomie średnim lub trudnym. |
-| Arcymistrz | Pokonaj komputer na poziomie trudnym. |
+| Wschodząca gwiazda | Pokonaj komputer na poziomie średnim lub wyższym. |
+| Arcymistrz | Pokonaj komputer na poziomie trudnym lub wyższym. |
 | Obie strony | Pokonaj komputer czarnymi pionkami. |
 | Bez skazy | Pokonaj komputer bez utraty choćby jednego pionka przez bicie. |
-| Bez pomocy | Pokonaj komputer na poziomie trudnym bez używania Podpowiedzi i Cofnij. |
+| Bez pomocy | Pokonaj komputer na poziomie trudnym lub wyższym bez używania Podpowiedzi i Cofnij. |
 | Wielkie bicie | Zbij stos 6 lub więcej pionków jednym ruchem. |
 | Błyskawiczne zwycięstwo | Pokonaj komputer w 30 ruchach lub mniej. |
 | Stały bywalec | Pokonaj komputer 10 razy. |
@@ -153,11 +153,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | İlk adımlar | Öğreticiyi bitir. |
 | İlk zafer | Bilgisayarı yen. |
 | Dostluk maçı | 2 oyunculu bir oyunu bitir. |
-| Yükselen oyuncu | Bilgisayarı Orta veya Zor seviyede yen. |
-| Büyük usta | Bilgisayarı Zor seviyede yen. |
+| Yükselen oyuncu | Bilgisayarı Orta veya daha yüksek seviyede yen. |
+| Büyük usta | Bilgisayarı Zor veya daha yüksek seviyede yen. |
 | İki taraf | Bilgisayarı siyahla oynayarak yen. |
 | Kusursuz | Bilgisayarı tek bir taşını bile yedirmeden yen. |
-| Yardıma gerek yok | Bilgisayarı Zor seviyede İpucu ve Geri al kullanmadan yen. |
+| Yardıma gerek yok | Bilgisayarı Zor veya daha yüksek seviyede İpucu ve Geri al kullanmadan yen. |
 | Büyük av | Tek hamlede 6 veya daha fazla taşlık bir yığını ele geçir. |
 | Yıldırım zafer | Bilgisayarı 30 hamle veya daha azında yen. |
 | Müdavim | Bilgisayarı 10 kez yen. |
@@ -171,11 +171,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | De første skridt | Gennemfør vejledningen. |
 | Første sejr | Slå computeren. |
 | Venskabskamp | Spil et spil for 2 spillere færdigt. |
-| Talent | Slå computeren på Mellem eller Svær. |
-| Stormester | Slå computeren på Svær. |
+| Talent | Slå computeren på Mellem eller højere. |
+| Stormester | Slå computeren på Svær eller højere. |
 | Begge sider | Slå computeren som sort. |
 | Fejlfri | Slå computeren uden at miste en eneste brik ved slag. |
-| Ingen hjælp | Slå computeren på Svær uden at bruge Tip eller Fortryd. |
+| Ingen hjælp | Slå computeren på Svær eller højere uden at bruge Tip eller Fortryd. |
 | Stort slag | Slå en stak på 6 brikker eller flere i ét træk. |
 | Lynsejr | Slå computeren på 30 træk eller færre. |
 | Stamgæst | Slå computeren 10 gange. |
@@ -189,11 +189,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | De første stegene | Fullfør veiledningen. |
 | Første seier | Slå datamaskinen. |
 | Vennskapskamp | Spill ferdig et spill for 2 spillere. |
-| Talent | Slå datamaskinen på Middels eller Vanskelig. |
-| Stormester | Slå datamaskinen på Vanskelig. |
+| Talent | Slå datamaskinen på Middels eller høyere. |
+| Stormester | Slå datamaskinen på Vanskelig eller høyere. |
 | Begge sider | Slå datamaskinen som svart. |
 | Feilfri | Slå datamaskinen uten å miste en eneste brikke ved slag. |
-| Ingen hjelp | Slå datamaskinen på Vanskelig uten å bruke Hint eller Angre. |
+| Ingen hjelp | Slå datamaskinen på Vanskelig eller høyere uten å bruke Hint eller Angre. |
 | Stort slag | Slå en stabel på 6 brikker eller flere i ett trekk. |
 | Lynseier | Slå datamaskinen på 30 trekk eller færre. |
 | Stamgjest | Slå datamaskinen 10 ganger. |
@@ -207,11 +207,11 @@ Play rejects commas in names and descriptions, so none of these texts use one. N
 | Första stegen | Slutför guiden. |
 | Första segern | Besegra datorn. |
 | Vänskapsmatch | Spela klart ett spel för 2 spelare. |
-| Talang | Besegra datorn på Medel eller Svår. |
-| Stormästare | Besegra datorn på Svår. |
+| Talang | Besegra datorn på Medel eller högre. |
+| Stormästare | Besegra datorn på Svår eller högre. |
 | Båda sidor | Besegra datorn som svart. |
 | Felfri | Besegra datorn utan att förlora en enda bricka genom slag. |
-| Ingen hjälp behövs | Besegra datorn på Svår utan att använda Tips eller Ångra. |
+| Ingen hjälp behövs | Besegra datorn på Svår eller högre utan att använda Tips eller Ångra. |
 | Stort slag | Slå en stapel med 6 brickor eller fler i ett drag. |
 | Blixtseger | Besegra datorn på 30 drag eller färre. |
 | Stamgäst | Besegra datorn 10 gånger. |

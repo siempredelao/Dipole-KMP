@@ -31,6 +31,8 @@ styles. One of the free boards is a high-contrast one for colour-blind and low-v
   moves of a finished game for the review screen (it has nothing to do with the `review` module below).
 - `core/src/commonMain/.../saves` - saved games (`SavedGame`), created by `SavedGameFactory`,
   turned into text by `SavedGameCodec` and stored with multiplatform-settings.
+  `CurrentGameStore` keeps the unfinished game after every move, so it is still there when the app opens
+  again.
 - `core/src/commonMain/.../sound` - move and capture sounds, synthesized in code (`ToneSynth`) and
   played by each platform's audio API.
 - `core/src/commonMain/.../celebration` - the confetti thrown when a human wins: `ConfettiLauncher`

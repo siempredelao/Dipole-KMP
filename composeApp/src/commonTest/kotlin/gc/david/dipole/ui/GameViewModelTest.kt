@@ -20,6 +20,7 @@
 
 package gc.david.dipole.ui
 
+import androidx.lifecycle.viewModelScope
 import com.russhwolf.settings.MapSettings
 import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.achievements.AchievementTracker
@@ -40,6 +41,7 @@ import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.review.SettingsReviewStore
+import gc.david.dipole.saves.CurrentGameStore
 import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.stats.GameStatistics
 import gc.david.dipole.stats.LevelStatistics
@@ -57,6 +59,7 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -85,9 +88,12 @@ class GameViewModelTest {
     private val achievementStore = SettingsAchievementStore(MapSettings())
     private val statisticsStore = SettingsStatisticsStore(MapSettings())
 
+    private val savedGames = SavedGameFactory(Random(1), clock)
+    private val currentGames = CurrentGameStore(MapSettings(), savedGames)
+
     private fun viewModel(initialSession: GameSession? = null) = GameViewModel(
         repository,
-        SavedGameFactory(Random(1), clock),
+        savedGames,
         preferences,
         computerPlayers = { ComputerPlayer.forDifficulty(it) },
         hinter = ComputerPlayer(depth = 1),
@@ -95,9 +101,9 @@ class GameViewModelTest {
         reviews = ReviewTracker(reviewStore, clock),
         achievements = AchievementTracker(achievementStore),
         statistics = statisticsStore,
+        currentGames = currentGames,
         computeDispatcher = dispatcher,
-        initialSession = initialSession
-            ?: GameSessions.new(GameMode.VsComputer, preferences.lastDifficulty, humanSide = preferences.lastSide),
+        initialSession = initialSession,
     )
 
     /** A game of [mode] starting from [board], with [toMove] to play. */
@@ -116,6 +122,49 @@ class GameViewModelTest {
         assertEquals(GameMode.VsComputer, state.session.mode)
         assertEquals(DipoleRules.initial(), state.state)
         assertFalse(state.hasSavedGames)
+    }
+
+    @Test
+    fun theUnfinishedGameIsStillThereWhenTheAppOpensAgain() = runTest(dispatcher) {
+        val vm = viewModel(GameSessions.new(GameMode.VsComputer, Difficulty.Easy, humanSide = Player.White))
+        play(vm, opening)
+
+        val reopened = viewModel().uiState.value
+        assertEquals(2, reopened.session.moves.size)
+        assertEquals(vm.uiState.value.session, reopened.session)
+    }
+
+    @Test
+    fun theComputerRepliesWhenTheAppWasClosedOnItsTurn() = runTest(dispatcher) {
+        val vm = viewModel()
+        vm.onAction(GameAction.SquareTapped(opening.from))
+        vm.onAction(GameAction.SquareTapped(opening.to))
+        vm.viewModelScope.cancel()
+
+        val reopened = viewModel()
+        assertEquals(listOf(opening), reopened.uiState.value.session.moves)
+        advanceUntilIdle()
+        assertEquals(2, reopened.uiState.value.session.moves.size)
+    }
+
+    @Test
+    fun aHintStillCountsAfterTheAppOpensAgain() = runTest(dispatcher) {
+        val vm = viewModel()
+        vm.onAction(GameAction.HintClicked)
+        play(vm, opening)
+        assertTrue(currentGames.load()!!.tracking.usedHint)
+
+        play(viewModel(), DipoleRules.legalMoves(currentGames.load()!!.session.state).first { it.to.isOnBoard })
+        assertTrue(currentGames.load()!!.tracking.usedHint)
+    }
+
+    @Test
+    fun aFinishedGameIsNotOpenedAgain() = runTest(dispatcher) {
+        val vm = viewModel(oneMoveWinForWhite())
+        play(vm, Move(Square(2, 2), Direction.NorthEast, 1))
+
+        assertNull(currentGames.load())
+        assertEquals(DipoleRules.initial(), viewModel().uiState.value.state)
     }
 
     @Test

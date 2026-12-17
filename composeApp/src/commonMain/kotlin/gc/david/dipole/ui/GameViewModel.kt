@@ -33,7 +33,10 @@ import gc.david.dipole.game.GameSession
 import gc.david.dipole.game.GameSessions
 import gc.david.dipole.game.Move
 import gc.david.dipole.game.Square
+import gc.david.dipole.saves.CurrentGame
+import gc.david.dipole.saves.CurrentGameStore
 import gc.david.dipole.saves.GamePreferences
+import gc.david.dipole.saves.GameTracking
 import gc.david.dipole.saves.SavedGame
 import gc.david.dipole.saves.SavedGameCodec
 import gc.david.dipole.saves.SavedGameFactory
@@ -66,19 +69,22 @@ class GameViewModel(
     private val achievements: AchievementTracker,
     /** Counts finished games, wins and streaks for the statistics screen. */
     private val statistics: StatisticsStore,
+    /** Keeps the unfinished game for the next time the app opens. */
+    private val currentGames: CurrentGameStore,
     private val computeDispatcher: CoroutineDispatcher,
-    /** The game to open with; by default a new one against the computer with the last choices. */
-    initialSession: GameSession = GameSessions.new(
-        GameMode.VsComputer,
-        preferences.lastDifficulty,
-        humanSide = preferences.lastSide,
-    ),
+    /** A position to open with, instead of the player's own game. */
+    initialSession: GameSession? = null,
 ) : ViewModel() {
+
+    /** The unfinished game or, if there is none, a new one against the computer with the last choices. */
+    private val firstGame = initialSession?.let { CurrentGame(it) }
+        ?: currentGames.load()
+        ?: CurrentGame(GameSessions.new(GameMode.VsComputer, preferences.lastDifficulty, humanSide = preferences.lastSide))
 
     private val _uiState = MutableStateFlow(
         GameUiStateMapper.map(
             GameUiState(
-                session = initialSession,
+                session = firstGame.session,
                 hasSavedGames = repository.list().isNotEmpty(),
                 gamesToStatistics = StatisticsRules.gamesLeft(statistics.statistics),
             ),
@@ -88,8 +94,7 @@ class GameViewModel(
 
     private var computerMove: Job? = null
 
-    /** How the current game is being played, for the achievements. */
-    private var tracking = GameTracking()
+    private var tracking = firstGame.tracking
     private var hintJob: Job? = null
 
     init {
@@ -175,7 +180,10 @@ class GameViewModel(
         if (!_uiState.value.canHint) return
 
         updateUi { it.copy(hintsOn = !it.hintsOn, hint = null) }
-        if (_uiState.value.hintsOn) tracking = tracking.copy(usedHint = true)
+        if (_uiState.value.hintsOn) {
+            tracking = tracking.copy(usedHint = true)
+            keepCurrentGame()
+        }
         requestHint()
     }
 
@@ -292,7 +300,18 @@ class GameViewModel(
         updateUi {
             it.copy(session = session, selected = null, dialog = null, message = message, hintsOn = false, hint = null)
         }
+        keepCurrentGame()
         playComputerIfItsTurn()
+    }
+
+    /** Stores the game as it is now, or forgets it if it has ended. Called after every change to it. */
+    private fun keepCurrentGame() {
+        val session = _uiState.value.session
+        if (DipoleRules.winner(session.state) == null) {
+            currentGames.save(CurrentGame(session, tracking))
+        } else {
+            currentGames.clear()
+        }
     }
 
     private fun playComputerIfItsTurn() {
@@ -307,6 +326,7 @@ class GameViewModel(
 
             val next = GameSessions.play(session, move)
             updateUi { it.copy(session = next, selected = null, hintsOn = false, hint = null) }
+            keepCurrentGame()
             // The computer can lose on its own move, by moving its last checkers off the board.
             onMovePlayed(next)
             playComputerIfItsTurn()
@@ -320,14 +340,6 @@ class GameViewModel(
             if (new.session === old.session && new.selected == old.selected) new else GameUiStateMapper.map(new)
         }
     }
-
-    /** Whether Hint or Undo were used in this game, and which human moves were the hinted ones. */
-    private data class GameTracking(
-        val usedHint: Boolean = false,
-        val usedUndo: Boolean = false,
-        val hintedMoves: Set<Int> = emptySet(),
-        val loaded: Boolean = false,
-    )
 
     private companion object {
 

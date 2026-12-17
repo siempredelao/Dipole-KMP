@@ -20,12 +20,12 @@
 
 package gc.david.dipole.screenshots
 
+import gc.david.dipole.feature.game.GameUiStateMapper
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.GameReview
 import gc.david.dipole.game.MoveQuality
 import gc.david.dipole.game.Player
 import gc.david.dipole.game.Square
-import gc.david.dipole.ui.GameUiStateMapper
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

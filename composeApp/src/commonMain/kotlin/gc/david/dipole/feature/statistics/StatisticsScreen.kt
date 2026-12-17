@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.statistics
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -59,6 +59,9 @@ import gc.david.dipole.resources.statistics_what_counts
 import gc.david.dipole.resources.statistics_won
 import gc.david.dipole.stats.GameStatistics
 import gc.david.dipole.stats.LevelStatistics
+import gc.david.dipole.ui.common.OnBack
+import gc.david.dipole.ui.common.label
+import gc.david.dipole.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 

@@ -28,8 +28,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import gc.david.dipole.achievements.PlayGamesAchievementsClient
+import gc.david.dipole.app.DipoleApp
 import gc.david.dipole.review.PlayReviewPrompter
-import gc.david.dipole.ui.DipoleApp
 
 class MainActivity : ComponentActivity() {
 

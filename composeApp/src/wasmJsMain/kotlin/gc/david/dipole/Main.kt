@@ -22,7 +22,7 @@ package gc.david.dipole
 
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
-import gc.david.dipole.ui.DipoleApp
+import gc.david.dipole.app.DipoleApp
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {

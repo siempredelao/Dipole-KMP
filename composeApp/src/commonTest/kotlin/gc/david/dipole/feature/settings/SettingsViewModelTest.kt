@@ -18,8 +18,9 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.settings
 
+import gc.david.dipole.FakeGamePreferences
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
 import gc.david.dipole.appearance.CheckerStyle

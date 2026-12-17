@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.about
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -71,6 +71,11 @@ import gc.david.dipole.resources.Res
 import gc.david.dipole.resources.about_version
 import gc.david.dipole.resources.back
 import gc.david.dipole.resources.ic_arrow_back
+import gc.david.dipole.ui.board.arrow
+import gc.david.dipole.ui.theme.BlackChecker
+import gc.david.dipole.ui.theme.LocalAppColors
+import gc.david.dipole.ui.theme.LocalBoardColors
+import gc.david.dipole.ui.theme.WhiteChecker
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

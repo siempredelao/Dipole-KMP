@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.ui.common
 
 import androidx.compose.ui.platform.UriHandler
 import gc.david.dipole.review.StoreApp

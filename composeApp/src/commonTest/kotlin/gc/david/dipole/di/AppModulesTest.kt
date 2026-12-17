@@ -22,6 +22,10 @@ package gc.david.dipole.di
 
 import com.russhwolf.settings.MapSettings
 import com.russhwolf.settings.Settings
+import gc.david.dipole.feature.game.GameViewModel
+import gc.david.dipole.feature.gamereview.GameReviewViewModel
+import gc.david.dipole.feature.settings.SettingsViewModel
+import gc.david.dipole.feature.tutorial.TutorialViewModel
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.GameSessions
 import gc.david.dipole.review.ReviewTracker
@@ -29,10 +33,6 @@ import gc.david.dipole.saves.GamePreferences
 import gc.david.dipole.saves.SavedGameCodec
 import gc.david.dipole.saves.SavedGameFactory
 import gc.david.dipole.saves.SavedGamesRepository
-import gc.david.dipole.ui.GameReviewViewModel
-import gc.david.dipole.ui.GameViewModel
-import gc.david.dipole.ui.SettingsViewModel
-import gc.david.dipole.ui.TutorialViewModel
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

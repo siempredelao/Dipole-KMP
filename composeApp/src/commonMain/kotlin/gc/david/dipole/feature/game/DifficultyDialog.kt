@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +48,9 @@ import gc.david.dipole.resources.cancel
 import gc.david.dipole.resources.mode_vs_computer
 import gc.david.dipole.resources.side_title
 import gc.david.dipole.resources.side_white_first
+import gc.david.dipole.ui.common.PopUpMaxWidth
+import gc.david.dipole.ui.common.description
+import gc.david.dipole.ui.common.label
 import org.jetbrains.compose.resources.stringResource
 
 /**

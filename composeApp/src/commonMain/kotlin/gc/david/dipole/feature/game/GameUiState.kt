@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.achievements.Look

@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.gamereview
 
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.Difficulty

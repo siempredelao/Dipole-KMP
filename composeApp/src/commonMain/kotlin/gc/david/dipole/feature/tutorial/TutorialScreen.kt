@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.tutorial
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -84,6 +84,10 @@ import gc.david.dipole.resources.tutorial_tips
 import gc.david.dipole.resources.tutorial_tips_title
 import gc.david.dipole.resources.tutorial_title
 import gc.david.dipole.tutorial.TutorialPage
+import gc.david.dipole.ui.board.Board
+import gc.david.dipole.ui.board.arrow
+import gc.david.dipole.ui.common.OnBack
+import gc.david.dipole.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

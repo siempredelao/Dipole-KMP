@@ -18,12 +18,13 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.Player
+import gc.david.dipole.ui.theme.DipoleTheme
 
 @Preview
 @Composable

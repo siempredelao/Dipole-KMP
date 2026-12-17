@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,6 +26,7 @@ import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
 import gc.david.dipole.appearance.CheckerStyle
+import gc.david.dipole.ui.theme.DipoleTheme
 
 @Preview
 @Composable

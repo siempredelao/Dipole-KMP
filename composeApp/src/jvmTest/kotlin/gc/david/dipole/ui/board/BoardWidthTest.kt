@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.ui.board
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -28,7 +28,12 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import gc.david.dipole.appearance.AppearanceMode
+import gc.david.dipole.feature.game.GameScreen
+import gc.david.dipole.feature.game.GameUiStateMapper
+import gc.david.dipole.feature.gamereview.GameReviewScreen
+import gc.david.dipole.feature.settings.SettingsUiState
 import gc.david.dipole.screenshots.StoreScreenshotStates
+import gc.david.dipole.ui.theme.DipoleTheme
 import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.Test

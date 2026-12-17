@@ -18,12 +18,13 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.tutorial
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.tutorial.TutorialPage
+import gc.david.dipole.ui.theme.DipoleTheme
 
 @Composable
 private fun TutorialPreview(page: TutorialPage, mode: AppearanceMode = AppearanceMode.Dark) {

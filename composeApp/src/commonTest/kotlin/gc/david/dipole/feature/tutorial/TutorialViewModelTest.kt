@@ -18,9 +18,10 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.tutorial
 
 import com.russhwolf.settings.MapSettings
+import gc.david.dipole.FakeGamePreferences
 import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.SettingsAchievementStore

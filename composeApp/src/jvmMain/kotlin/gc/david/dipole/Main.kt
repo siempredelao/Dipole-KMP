@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import gc.david.dipole.ui.DipoleApp
+import gc.david.dipole.app.DipoleApp
 import javax.imageio.ImageIO
 
 private val appIcon = object {}.javaClass.getResourceAsStream("/icon.png")?.use { ImageIO.read(it) }?.toPainter()

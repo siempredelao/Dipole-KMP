@@ -22,8 +22,8 @@ package gc.david.dipole
 
 import androidx.compose.ui.window.ComposeUIViewController
 import gc.david.dipole.achievements.GameCenterAchievementsClient
+import gc.david.dipole.app.DipoleApp
 import gc.david.dipole.review.IosReviewPrompter
-import gc.david.dipole.ui.DipoleApp
 import platform.UIKit.UIViewController
 
 fun MainViewController(): UIViewController {

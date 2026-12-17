@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.settings
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -90,6 +90,8 @@ import gc.david.dipole.resources.unlock_first_victory
 import gc.david.dipole.resources.unlock_grandmaster
 import gc.david.dipole.resources.unlock_regular
 import gc.david.dipole.resources.unlock_rising_player
+import gc.david.dipole.ui.theme.checkerFace
+import gc.david.dipole.ui.theme.colors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

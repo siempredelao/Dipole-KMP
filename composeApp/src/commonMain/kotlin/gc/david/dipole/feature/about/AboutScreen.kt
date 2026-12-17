@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.about
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -88,6 +88,17 @@ import gc.david.dipole.resources.licenses
 import gc.david.dipole.review.StoreLinks
 import gc.david.dipole.sound.GameSound
 import gc.david.dipole.sound.playSound
+import gc.david.dipole.ui.common.CONTACT_EMAIL
+import gc.david.dipole.ui.common.ConfettiOverlay
+import gc.david.dipole.ui.common.DIPOLE_IN_STORES
+import gc.david.dipole.ui.common.GITHUB_PROFILE_URL
+import gc.david.dipole.ui.common.OnBack
+import gc.david.dipole.ui.common.PRIVACY_POLICY_URL
+import gc.david.dipole.ui.common.writeEmail
+import gc.david.dipole.ui.theme.BlackChecker
+import gc.david.dipole.ui.theme.LocalAppColors
+import gc.david.dipole.ui.theme.LocalBoardColors
+import gc.david.dipole.ui.theme.WhiteChecker
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource

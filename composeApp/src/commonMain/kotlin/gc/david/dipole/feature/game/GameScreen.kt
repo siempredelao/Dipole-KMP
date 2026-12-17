@@ -18,14 +18,13 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,7 +32,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -66,32 +64,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gc.david.dipole.appearance.CheckerStyle
-import gc.david.dipole.game.BOARD_SIZE
+import gc.david.dipole.feature.settings.AppearanceDialog
+import gc.david.dipole.feature.settings.SettingsAction
+import gc.david.dipole.feature.settings.SettingsUiState
 import gc.david.dipole.game.DipoleRules
-import gc.david.dipole.game.Direction
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.GameSession
-import gc.david.dipole.game.GameState
 import gc.david.dipole.game.Hint
-import gc.david.dipole.game.Move
 import gc.david.dipole.game.Player
-import gc.david.dipole.game.Square
-import gc.david.dipole.game.Stack
 import gc.david.dipole.resources.Res
 import gc.david.dipole.resources.about
 import gc.david.dipole.resources.achievements
@@ -135,6 +124,20 @@ import gc.david.dipole.review.StoreLinks
 import gc.david.dipole.sound.GameSound
 import gc.david.dipole.sound.playSound
 import gc.david.dipole.stats.StatisticsRules
+import gc.david.dipole.ui.board.Board
+import gc.david.dipole.ui.board.arrow
+import gc.david.dipole.ui.board.maxBoardWidth
+import gc.david.dipole.ui.board.rememberFlight
+import gc.david.dipole.ui.common.ConfettiOverlay
+import gc.david.dipole.ui.common.DIPOLE_IN_STORES
+import gc.david.dipole.ui.common.PopUpMaxWidth
+import gc.david.dipole.ui.common.label
+import gc.david.dipole.ui.theme.AppColors
+import gc.david.dipole.ui.theme.BoardColors
+import gc.david.dipole.ui.theme.LocalAppColors
+import gc.david.dipole.ui.theme.LocalBoardColors
+import gc.david.dipole.ui.theme.LocalCheckerStyle
+import gc.david.dipole.ui.theme.color
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -691,216 +694,3 @@ private fun RemovedPile(player: Player, count: Int) {
 }
 
 private val DiscShape = RoundedCornerShape(50)
-
-/** The board; with no [onSquareClick] it is a still diagram, as in the tutorial. */
-@Composable
-internal fun Board(
-    state: GameState,
-    flipped: Boolean,
-    flight: Flight?,
-    selected: Square?,
-    movable: Set<Square>,
-    targets: Map<Square, Move>,
-    captureTargets: Set<Square>,
-    lastMove: Move?,
-    onSquareClick: ((Square) -> Unit)?,
-    hintedSquare: Square? = null,
-    hintAlpha: Float = 0f,
-    modifier: Modifier = Modifier,
-) {
-    val colors = boardColors
-    BoxWithConstraints(modifier.aspectRatio(1f).border(3.dp, colors.border)) {
-        val cell = maxWidth / BOARD_SIZE
-        Column {
-            for (screenRow in 0 until BOARD_SIZE) {
-                Row {
-                    for (screenCol in 0 until BOARD_SIZE) {
-                        val square = squareAt(screenRow, screenCol, flipped)
-                        val target = targets[square]
-                        val highlighted = square == lastMove?.from || square == lastMove?.to
-                        Box(
-                            modifier = Modifier
-                                .size(cell)
-                                .background(if (square.isDark) colors.darkSquare else colors.lightSquare)
-                                .then(if (highlighted) lastMoveMark(colors) else Modifier)
-                                .then(
-                                    if (square.isDark && onSquareClick != null) {
-                                        Modifier.clickable { onSquareClick(square) }
-                                    } else {
-                                        Modifier
-                                    },
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            // While checkers are flying in, their landing square still shows what was there.
-                            val landing = flight?.takeIf { square == it.animation.move.to }
-                            val shown =
-                                if (landing != null) landing.animation.before.board[square] else state.board[square]
-                            shown?.let { stack ->
-                                // A captured stack fades out as the capturing checkers arrive.
-                                val fade =
-                                    if (landing?.animation?.isCapture == true) 1f - landing.progress else 1f
-                                Checker(
-                                    stack = stack,
-                                    isSelected = square == selected,
-                                    isMovable = square in movable,
-                                    modifier = Modifier.fillMaxSize(0.8f).alpha(fade),
-                                )
-                            }
-
-                            if (target != null) {
-                                val capture = square in captureTargets
-                                val color = if (capture) colors.capture else colors.target
-                                Box(
-                                    Modifier
-                                        .fillMaxSize(if (state.board[square] == null) 0.45f else 0.9f)
-                                        .then(
-                                            targetRing(
-                                                color,
-                                                dashed = capture && colors.strongMarks
-                                            )
-                                        )
-                                        .background(color.copy(alpha = 0.35f), CircleShape),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text(
-                                        "${target.count}",
-                                        color = colors.targetText,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
-                            }
-
-                            if (square == hintedSquare) {
-                                Box(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .background(colors.hint.copy(alpha = 0.45f * hintAlpha))
-                                        .border(4.dp, colors.hint.copy(alpha = hintAlpha)),
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        flight?.let { FlyingChecker(it, flipped, cell) }
-    }
-}
-
-/** The last move's squares: tinted, or outlined on boards that don't rely on colour alone. */
-private fun lastMoveMark(colors: BoardColors): Modifier =
-    if (colors.strongMarks) {
-        Modifier.border(3.dp, colors.lastMove)
-    } else {
-        Modifier.background(colors.lastMove)
-    }
-
-/** The ring around a target square; captures get a thick dashed ring on high-contrast boards. */
-private fun targetRing(color: Color, dashed: Boolean): Modifier =
-    if (!dashed) {
-        Modifier.border(3.dp, color, CircleShape)
-    } else {
-        Modifier.drawBehind {
-            val width = 5.dp.toPx()
-            drawCircle(
-                color = color,
-                radius = size.minDimension / 2 - width / 2,
-                style = Stroke(
-                    width = width,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))
-                ),
-            )
-        }
-    }
-
-/** The moving checkers, part way between their start and landing squares. */
-@Composable
-private fun FlyingChecker(flight: Flight, flipped: Boolean, cell: Dp) {
-    val move = flight.animation.move
-    val p = flight.progress
-    val (fromRow, fromCol) = screenPosition(move.from, flipped)
-    val (toRow, toCol) = screenPosition(move.to, flipped)
-    val x = cell * (fromCol + (toCol - fromCol) * p)
-    val y = cell * (fromRow + (toRow - fromRow) * p)
-    // Checkers leaving the board fade out on their way off it.
-    val fade = if (move.to.isOnBoard) 1f else 1f - p
-    Box(Modifier.offset(x, y).size(cell).alpha(fade), contentAlignment = Alignment.Center) {
-        Checker(
-            flight.animation.mover,
-            isSelected = false,
-            isMovable = false,
-            modifier = Modifier.fillMaxSize(0.8f)
-        )
-    }
-}
-
-/** Where [square] is drawn, as (row, column) counted from the top left; works off the board too. */
-private fun screenPosition(square: Square, flipped: Boolean): Pair<Int, Int> =
-    if (flipped) {
-        square.row to BOARD_SIZE - 1 - square.col
-    } else {
-        BOARD_SIZE - 1 - square.row to square.col
-    }
-
-@Composable
-private fun Checker(
-    stack: Stack,
-    isSelected: Boolean,
-    isMovable: Boolean,
-    modifier: Modifier = Modifier
-) {
-    val colors = boardColors
-    val ring = when {
-        isSelected -> colors.selectedRing
-        isMovable -> colors.movableRing
-        else -> colors.checkerOutline
-    }
-
-    Box(
-        modifier
-            .checkerFace(checkerStyle, stack.owner)
-            .border(
-                if (isSelected) colors.checkerOutlineWidth + 2.dp else colors.checkerOutlineWidth,
-                ring,
-                CircleShape
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            "${stack.size}",
-            color = if (stack.owner == Player.White) Color.Black else Color.White,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-        )
-    }
-}
-
-/**
- * The square drawn at [screenRow], [screenCol] (counted from the top left). Normally row 8 (Black's
- * home row) is at the top, like a printed diagram; [flipped] turns the board round for Black.
- */
-private fun squareAt(screenRow: Int, screenCol: Int, flipped: Boolean): Square =
-    if (flipped) {
-        Square(screenRow, BOARD_SIZE - 1 - screenCol)
-    } else {
-        Square(BOARD_SIZE - 1 - screenRow, screenCol)
-    }
-
-/** Arrow for a direction as seen on screen, which is turned round when the board is [flipped]. */
-internal fun arrow(direction: Direction, flipped: Boolean): String {
-    if (!flipped) return arrow(direction)
-    return arrow(Direction.entries.first { it.dRow == -direction.dRow && it.dCol == -direction.dCol })
-}
-
-/** Arrow for a direction as seen on screen, with White at the bottom. */
-private fun arrow(direction: Direction): String = when (direction) {
-    Direction.North -> "↑"
-    Direction.NorthEast -> "↗"
-    Direction.NorthWest -> "↖"
-    Direction.South -> "↓"
-    Direction.SouthEast -> "↘"
-    Direction.SouthWest -> "↙"
-    Direction.East -> "→"
-    Direction.West -> "←"
-}

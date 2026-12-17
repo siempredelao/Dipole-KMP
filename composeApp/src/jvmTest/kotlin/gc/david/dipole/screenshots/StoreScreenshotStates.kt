@@ -21,6 +21,9 @@
 package gc.david.dipole.screenshots
 
 import gc.david.dipole.achievements.Achievement
+import gc.david.dipole.feature.game.GameDialog
+import gc.david.dipole.feature.game.GameUiState
+import gc.david.dipole.feature.gamereview.GameReviewUiState
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.DipoleRules
@@ -37,9 +40,6 @@ import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
 import gc.david.dipole.stats.GameStatistics
 import gc.david.dipole.stats.LevelStatistics
-import gc.david.dipole.ui.GameDialog
-import gc.david.dipole.ui.GameReviewUiState
-import gc.david.dipole.ui.GameUiState
 
 /** The games shown in the Play Store screenshots, kept apart from the drawing so a test can check them. */
 internal object StoreScreenshotStates {

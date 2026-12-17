@@ -18,13 +18,14 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import gc.david.dipole.appearance.AppearanceMode
 import gc.david.dipole.appearance.BoardTheme
 import gc.david.dipole.appearance.CheckerStyle
+import gc.david.dipole.feature.settings.SettingsUiState
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.DipoleRules
 import gc.david.dipole.game.Direction
@@ -35,6 +36,7 @@ import gc.david.dipole.game.Move
 import gc.david.dipole.game.Player
 import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
+import gc.david.dipole.ui.theme.DipoleTheme
 
 @Preview(widthDp = 420, heightDp = 900)
 @Composable

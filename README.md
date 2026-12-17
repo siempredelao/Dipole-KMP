@@ -37,7 +37,7 @@ styles. One of the free boards is a high-contrast one for colour-blind and low-v
 - `core/src/commonMain/.../sound` - move and capture sounds, synthesized in code (`ToneSynth`) and
   played by each platform's audio API.
 - `core/src/commonMain/.../celebration` - the confetti thrown when a human wins: `ConfettiLauncher`
-  throws it, `ConfettiPhysics` moves it and `ui/ConfettiOverlay.kt` draws it.
+  throws it, `ConfettiPhysics` moves it and `ui/common/ConfettiOverlay.kt` draws it.
 - `core/src/commonMain/.../tutorial` - the tutorial's pages and their example positions,
   shown on first launch and from the rules screen.
 - `core/src/commonMain/.../stats` - the player's statistics (`GameStatistics`): `StatisticsRules` adds each
@@ -51,12 +51,17 @@ styles. One of the free boards is a high-contrast one for colour-blind and low-v
   Games (`androidMain`) or Game Center (`iosMain`). It reads games from `core`; `core` doesn't know it.
 - `composeApp/src/commonMain/composeResources` - UI strings: English in `values`, translations in
   `values-<language>`.
-- `composeApp/src/commonMain/.../ui` - the shared Compose UI. `DipoleApp` navigates between seven
-  screens: the game (`GameViewModel` + `GameScreen`), the review of a finished game
-  (`GameReviewViewModel` + `GameReviewScreen`), the rules, the tutorial (`TutorialViewModel` +
-  `TutorialScreen`), the statistics, About and the licenses. `SettingsViewModel` holds the appearance
-  and sound settings for the whole app. `GameUiStateMapper` works out what the game
-  screen shows (movable stacks, targets, status), so the composables only read fields.
+- `composeApp/src/commonMain/.../app` - `DipoleApp` and its routes. It navigates between seven
+  screens: the game, the review of a finished game, the rules, the tutorial, the statistics, About
+  and the licenses.
+- `composeApp/src/commonMain/.../feature` - one package per feature: `game`, `gamereview`,
+  `tutorial`, `rules`, `statistics`, `about` (with the licenses) and `settings`. A screen that has a
+  ViewModel keeps it next to it. `SettingsViewModel` holds the appearance and sound settings for the
+  whole app. `GameUiStateMapper` works out what the game screen shows (movable stacks, targets,
+  status), so the composables only read fields.
+- `composeApp/src/commonMain/.../ui` - the Compose code that features share: `theme` (colours and
+  checkers), `board` (the board and its move animation) and `common`. Dependencies go one way:
+  `app` uses `feature`, which uses `ui`. The only link between features is `game` using `settings`.
 - `composeApp/src/commonMain/.../di` - dependency injection with Koin: `AppModules.kt` declares
   storage, the computer players and the ViewModels, and `DipoleApp` starts Koin on every platform.
   `AppModulesTest` builds the whole graph, so a missing binding fails the tests.

@@ -22,6 +22,7 @@ package gc.david.dipole.video
 
 import gc.david.dipole.appearance.BoardTheme
 import gc.david.dipole.appearance.CheckerStyle
+import gc.david.dipole.feature.settings.SettingsAction
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.GameSession
@@ -37,7 +38,6 @@ import gc.david.dipole.resources.checkers_ringed
 import gc.david.dipole.resources.done
 import gc.david.dipole.resources.hint
 import gc.david.dipole.screenshots.StoreScreenshotStates
-import gc.david.dipole.ui.SettingsAction
 import kotlinx.coroutines.delay
 
 /** The words of the video. To make it in another language, add its translation to [videoTexts]. */

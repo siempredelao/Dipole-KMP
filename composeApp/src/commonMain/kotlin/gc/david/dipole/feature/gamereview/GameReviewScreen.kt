@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.gamereview
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -80,6 +80,13 @@ import gc.david.dipole.resources.review_position
 import gc.david.dipole.resources.review_previous
 import gc.david.dipole.resources.review_show_best
 import gc.david.dipole.resources.review_show_played
+import gc.david.dipole.ui.board.Board
+import gc.david.dipole.ui.board.arrow
+import gc.david.dipole.ui.board.maxBoardWidth
+import gc.david.dipole.ui.board.rememberFlight
+import gc.david.dipole.ui.common.OnBack
+import gc.david.dipole.ui.common.label
+import gc.david.dipole.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource

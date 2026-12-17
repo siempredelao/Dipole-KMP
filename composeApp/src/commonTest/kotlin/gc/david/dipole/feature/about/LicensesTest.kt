@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.about
 
 import com.mikepenz.aboutlibraries.Libs
 import gc.david.dipole.resources.Res

@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.settings
 
 import androidx.lifecycle.ViewModel
 import gc.david.dipole.appearance.AppearanceMode

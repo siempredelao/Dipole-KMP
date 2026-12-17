@@ -18,10 +18,12 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.lifecycle.viewModelScope
 import com.russhwolf.settings.MapSettings
+import gc.david.dipole.FakeGamePreferences
+import gc.david.dipole.FakeSavedGamesRepository
 import gc.david.dipole.achievements.Achievement
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.Look

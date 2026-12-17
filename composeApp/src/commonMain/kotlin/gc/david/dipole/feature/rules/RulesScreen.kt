@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.rules
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,6 +52,8 @@ import gc.david.dipole.resources.ic_arrow_back
 import gc.david.dipole.resources.rules
 import gc.david.dipole.resources.rules_title
 import gc.david.dipole.resources.tutorial_show
+import gc.david.dipole.ui.common.OnBack
+import gc.david.dipole.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 

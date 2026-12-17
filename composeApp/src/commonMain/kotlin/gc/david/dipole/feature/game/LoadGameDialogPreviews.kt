@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,6 +27,7 @@ import gc.david.dipole.game.Direction
 import gc.david.dipole.game.GameMode
 import gc.david.dipole.game.Move
 import gc.david.dipole.saves.SavedGame
+import gc.david.dipole.ui.theme.DipoleTheme
 
 @Preview
 @Composable

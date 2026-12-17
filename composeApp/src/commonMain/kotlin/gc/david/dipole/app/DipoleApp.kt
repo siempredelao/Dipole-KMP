@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -37,11 +37,24 @@ import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.AchievementsClient
 import gc.david.dipole.appVersion
 import gc.david.dipole.di.appModules
+import gc.david.dipole.feature.about.AboutScreen
+import gc.david.dipole.feature.about.LicensesScreen
+import gc.david.dipole.feature.game.GameAction
+import gc.david.dipole.feature.game.GameScreen
+import gc.david.dipole.feature.game.GameViewModel
+import gc.david.dipole.feature.gamereview.GameReviewScreen
+import gc.david.dipole.feature.gamereview.GameReviewViewModel
+import gc.david.dipole.feature.rules.RulesScreen
+import gc.david.dipole.feature.settings.SettingsViewModel
+import gc.david.dipole.feature.statistics.StatisticsScreen
+import gc.david.dipole.feature.tutorial.TutorialScreen
+import gc.david.dipole.feature.tutorial.TutorialViewModel
 import gc.david.dipole.resources.Res
 import gc.david.dipole.review.ReviewPrompter
 import gc.david.dipole.review.ReviewTracker
 import gc.david.dipole.saves.GamePreferences
 import gc.david.dipole.stats.StatisticsStore
+import gc.david.dipole.ui.theme.DipoleTheme
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel

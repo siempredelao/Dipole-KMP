@@ -24,6 +24,10 @@ import com.russhwolf.settings.Settings
 import gc.david.dipole.achievements.AchievementStore
 import gc.david.dipole.achievements.AchievementTracker
 import gc.david.dipole.achievements.SettingsAchievementStore
+import gc.david.dipole.feature.game.GameViewModel
+import gc.david.dipole.feature.gamereview.GameReviewViewModel
+import gc.david.dipole.feature.settings.SettingsViewModel
+import gc.david.dipole.feature.tutorial.TutorialViewModel
 import gc.david.dipole.game.ComputerPlayer
 import gc.david.dipole.game.ComputerPlayerFactory
 import gc.david.dipole.review.ReviewStore
@@ -37,10 +41,6 @@ import gc.david.dipole.saves.SettingsGamePreferences
 import gc.david.dipole.saves.SettingsSavedGamesRepository
 import gc.david.dipole.stats.SettingsStatisticsStore
 import gc.david.dipole.stats.StatisticsStore
-import gc.david.dipole.ui.GameReviewViewModel
-import gc.david.dipole.ui.GameViewModel
-import gc.david.dipole.ui.SettingsViewModel
-import gc.david.dipole.ui.TutorialViewModel
 import kotlin.random.Random
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineDispatcher

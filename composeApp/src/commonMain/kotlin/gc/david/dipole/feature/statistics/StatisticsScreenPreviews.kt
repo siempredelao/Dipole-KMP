@@ -18,13 +18,14 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.statistics
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import gc.david.dipole.game.Difficulty
 import gc.david.dipole.stats.GameStatistics
 import gc.david.dipole.stats.LevelStatistics
+import gc.david.dipole.ui.theme.DipoleTheme
 
 /** Someone who has played a while but hasn't tried Expert yet. */
 internal val SampleStatistics = GameStatistics(

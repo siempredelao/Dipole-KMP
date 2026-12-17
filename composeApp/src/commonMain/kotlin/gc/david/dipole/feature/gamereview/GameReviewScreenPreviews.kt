@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.gamereview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
@@ -32,6 +32,7 @@ import gc.david.dipole.game.Player
 import gc.david.dipole.game.ReviewedMove
 import gc.david.dipole.game.Square
 import gc.david.dipole.game.Stack
+import gc.david.dipole.ui.theme.DipoleTheme
 
 /** White stepped forward with one checker from c3 instead of taking e5. */
 internal val SampleReview = GameReviewUiState(

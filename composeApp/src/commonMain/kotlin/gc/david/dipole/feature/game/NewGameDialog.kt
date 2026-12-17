@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,6 +37,7 @@ import gc.david.dipole.resources.cancel
 import gc.david.dipole.resources.mode_two_players
 import gc.david.dipole.resources.mode_vs_computer
 import gc.david.dipole.resources.new_game
+import gc.david.dipole.ui.common.PopUpMaxWidth
 import org.jetbrains.compose.resources.stringResource
 
 /** Asks which mode to play before starting a new game. Cancelling keeps the current game. */

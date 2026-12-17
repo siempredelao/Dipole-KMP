@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.feature.game
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -47,6 +47,7 @@ import gc.david.dipole.resources.mode_two_players
 import gc.david.dipole.resources.mode_vs_computer
 import gc.david.dipole.resources.moves
 import gc.david.dipole.saves.SavedGame
+import gc.david.dipole.ui.common.label
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Instant

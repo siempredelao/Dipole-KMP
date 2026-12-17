@@ -18,7 +18,7 @@
  * limitations under the License.
  */
 
-package gc.david.dipole.ui
+package gc.david.dipole.ui.common
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +41,8 @@ import gc.david.dipole.celebration.ConfettiFrame
 import gc.david.dipole.celebration.ConfettiLauncher
 import gc.david.dipole.celebration.ConfettiPhysics
 import gc.david.dipole.celebration.ConfettiShape
+import gc.david.dipole.ui.board.MOVE_MILLIS
+import gc.david.dipole.ui.theme.LocalAppColors
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 

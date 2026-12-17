@@ -20,8 +20,9 @@ On `main`, with a clean working tree:
      characters
 4. **Libraries:** run `./gradlew :composeApp:exportLibraryDefinitions` and include the result if it changed.
 5. **Tests:** run `./gradlew jvmTest`. If one fails, stop and report it.
-6. **Commit** as `Release version <name> (build <code>)`, once the user has seen the diff and approved it, and push
-   `main`. The upload script only accepts that commit.
+6. **Commit**, once the user has seen the diff and approved it, one commit per task: the texts, the libraries if they
+   changed, and so on. The version goes **last and alone**, as `Release version <name> (build <code>)`, because that is
+   the commit that gets the tag. Then push `main`. The upload script only accepts that commit.
 
 ## Phase 2: upload
 

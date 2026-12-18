@@ -142,8 +142,8 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Dipole"
-            // The installers need MAJOR.MINOR.BUILD, so the app's "1.1" becomes "1.1.0".
-            packageVersion = "${libs.versions.android.versionName.get()}.0"
+            // The installers need MAJOR.MINOR.BUILD, so the app's "1.1" becomes "1.1.0", and "1.2.1" stays as it is.
+            packageVersion = libs.versions.android.versionName.get().let { if (it.count { c -> c == '.' } == 1) "$it.0" else it }
             macOS { iconFile.set(project.file("icons/icon.icns")) }
             windows { iconFile.set(project.file("icons/icon.ico")) }
             linux { iconFile.set(project.file("icons/icon.png")) }

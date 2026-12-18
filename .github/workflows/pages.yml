@@ -30,6 +30,9 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
+      # A failing test stops the deploy.
+      - name: Run the tests
+        run: ./gradlew :core:jvmTest :review:jvmTest :achievements:jvmTest :composeApp:jvmTest --no-daemon
       - name: Build the web app
         run: ./gradlew :composeApp:wasmJsBrowserDistribution --no-daemon
       - uses: actions/configure-pages@v5

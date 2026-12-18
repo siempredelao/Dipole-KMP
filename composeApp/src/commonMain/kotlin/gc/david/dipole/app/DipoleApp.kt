@@ -25,8 +25,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -82,8 +84,14 @@ fun DipoleApp(
 private fun DipoleNavigation(reviewPrompter: ReviewPrompter, achievements: AchievementsClient) {
     val preferences = koinInject<GamePreferences>()
     val reviews = koinInject<ReviewTracker>()
-    // Saveable, so a rotation doesn't count as another launch.
-    rememberSaveable { reviews.onAppLaunched(); true }
+    // Saveable, so a rotation doesn't count as another launch. Counted in an effect, because
+    // composition must not write to storage.
+    var launchCounted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (launchCounted) return@LaunchedEffect
+        launchCounted = true
+        reviews.onAppLaunched()
+    }
     val achievementTracker = koinInject<AchievementTracker>()
     DisposableEffect(achievements) {
         achievementTracker.attach(achievements)

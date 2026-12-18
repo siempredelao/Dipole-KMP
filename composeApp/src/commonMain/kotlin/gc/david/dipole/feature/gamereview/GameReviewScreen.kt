@@ -220,7 +220,7 @@ private fun ReviewBoard(uiState: GameReviewUiState, modifier: Modifier = Modifie
         lastMove = null,
         onSquareClick = null,
         hintedSquare = best.to.takeIf { staysOnBoard },
-        hintAlpha = 1f,
+        hintAlpha = { 1f },
         modifier = modifier,
     )
     if (!staysOnBoard) {

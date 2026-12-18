@@ -314,7 +314,7 @@ fun GameScreen(
                     bearOffs.forEach { move ->
                         val border = if (move == hintedMove) BorderStroke(
                             3.dp,
-                            appColors.hint.copy(alpha = hintAlpha)
+                            appColors.hint.copy(alpha = hintAlpha())
                         ) else null
                         OutlinedButton(
                             onClick = { onAction(GameAction.BearOffChosen(move)) },
@@ -557,11 +557,15 @@ private const val BLINK_HALF_MILLIS = 200
 
 /**
  * Fades in and out [BLINKS] times whenever a new [hint] arrives, then stays at 0. Previews don't
- * animate, so there the hint is simply shown.
+ * animate, so there the hint is simply shown. The strength comes as a function, read only when
+ * drawing, so the blinking doesn't compose the screen again for every frame.
  */
 @Composable
-private fun blinkAlpha(hint: Hint?): Float {
-    if (LocalInspectionMode.current) return if (hint == null) 0f else 1f
+private fun blinkAlpha(hint: Hint?): () -> Float {
+    if (LocalInspectionMode.current) {
+        val strength = if (hint == null) 0f else 1f
+        return { strength }
+    }
     val alpha = remember { Animatable(0f) }
 
     LaunchedEffect(hint) {
@@ -573,7 +577,7 @@ private fun blinkAlpha(hint: Hint?): Float {
         }
     }
 
-    return alpha.value
+    return { alpha.value }
 }
 
 private fun hintText(uiState: GameUiState): StringResource? {

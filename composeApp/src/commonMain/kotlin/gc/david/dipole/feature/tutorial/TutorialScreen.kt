@@ -197,7 +197,7 @@ private fun TutorialPageContent(page: TutorialPage, captureTargets: Set<Square>)
             lastMove = null,
             onSquareClick = null,
             hintedSquare = page.hinted,
-            hintAlpha = if (page.hinted != null) pulse() else 0f,
+            hintAlpha = if (page.hinted != null) pulse() else ({ 0f }),
             modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth(),
         )
         val offBoard = page.examples.filter { !it.to.isOnBoard }
@@ -243,10 +243,13 @@ private fun TutorialPageContent(page: TutorialPage, captureTargets: Set<Square>)
     }
 }
 
-/** The hint highlight's strength, pulsing like the hint on the game screen (full in previews). */
+/**
+ * The hint highlight's strength, pulsing like the hint on the game screen (full in previews). A
+ * function, read only when drawing, so the pulse doesn't compose the page again for every frame.
+ */
 @Composable
-private fun pulse(): Float {
-    if (LocalInspectionMode.current) return 1f
+private fun pulse(): () -> Float {
+    if (LocalInspectionMode.current) return { 1f }
 
     val transition = rememberInfiniteTransition()
     val alpha = transition.animateFloat(
@@ -254,7 +257,7 @@ private fun pulse(): Float {
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(PULSE_MILLIS), RepeatMode.Reverse),
     )
-    return alpha.value
+    return { alpha.value }
 }
 
 private const val PULSE_MILLIS = 600

@@ -39,6 +39,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -75,7 +77,7 @@ internal fun Board(
     lastMove: Move?,
     onSquareClick: ((Square) -> Unit)?,
     hintedSquare: Square? = null,
-    hintAlpha: Float = 0f,
+    hintAlpha: () -> Float = { 0f },
     modifier: Modifier = Modifier,
 ) {
     val colors = boardColors
@@ -142,12 +144,7 @@ internal fun Board(
                             }
 
                             if (square == hintedSquare) {
-                                Box(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .background(colors.hint.copy(alpha = 0.45f * hintAlpha))
-                                        .border(4.dp, colors.hint.copy(alpha = hintAlpha)),
-                                )
+                                Box(Modifier.fillMaxSize().hintHighlight(colors.hint, hintAlpha))
                             }
                         }
                     }
@@ -156,6 +153,22 @@ internal fun Board(
         }
         flight?.let { FlyingChecker(it, flipped, cell) }
     }
+}
+
+/**
+ * The hint's tint and outline on a square. [alpha] is read while drawing, so as the hint blinks only
+ * this square is redrawn, and the board isn't composed again for every frame.
+ */
+private fun Modifier.hintHighlight(color: Color, alpha: () -> Float): Modifier = drawBehind {
+    val strength = alpha()
+    val width = 4.dp.toPx()
+    drawRect(color.copy(alpha = 0.45f * strength))
+    drawRect(
+        color.copy(alpha = strength),
+        topLeft = Offset(width / 2, width / 2),
+        size = Size(size.width - width, size.height - width),
+        style = Stroke(width),
+    )
 }
 
 /** The last move's squares: tinted, or outlined on boards that don't rely on colour alone. */

@@ -20,4 +20,4 @@
   -->
 <!-- The Play Games IDs are looked up by name, so resource shrinking must keep them. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@string/game_services_project_id,@string/achievement_*" />
+    tools:keep="@string/game_services_project_id,@string/achievement_*,@string/leaderboard_*" />

@@ -97,7 +97,9 @@ class GameViewModelTest {
         repository,
         savedGames,
         preferences,
-        computerPlayers = { ComputerPlayer.forDifficulty(it) },
+        // Always the best move, never a random one: Easy's random reply can end the game by moving
+        // its whole stack off the board, and a finished game is not kept.
+        computerPlayers = { ComputerPlayer(depth = 1, random = Random(1)) },
         hinter = ComputerPlayer(depth = 1),
         clock = clock,
         reviews = ReviewTracker(reviewStore, clock),

@@ -17,32 +17,45 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Uploads the store listing to Google Play: the title, the two descriptions and
-# the video link, in every language, in one Play edit. Run it once the version it
-# describes is on the beta track. There is one listing for every track: it goes
-# out when the changes are published in Play Console, together with the version.
-# The graphics go in by hand in Play Console.
+# Uploads the store listing to Google Play: the title, the two descriptions, the
+# video link and the screenshots, in every language, in one Play edit. Run it once
+# the version it describes is on the beta track. There is one listing for every
+# track: it goes out when the changes are published in Play Console, together
+# with the version. The icon and the feature graphic go in by hand in Play Console.
 #
 #   scripts/upload_listing.sh
+#   scripts/upload_listing.sh --skip-images
 #   scripts/upload_listing.sh --validate-only
 #   scripts/upload_listing.sh --track production
 #
+# --skip-images     uploads only the texts and the video link.
 # --track TRACK     a track that holds the version (default: beta).
 # --validate-only   sends everything to Play to be checked, and changes nothing.
 #
 # The track and the version change nothing: supply only sends a listing along
 # with a release, and stops with "Could not find release" if the track doesn't
 # have this version. The texts are in androidApp/src/main/play/listings/<language>,
-# and the version is the one in gradle/libs.versions.toml. PLAY_JSON_KEY is the
-# service account's key file. See RELEASING.md.
+# and the version is the one in gradle/libs.versions.toml. The screenshots are
+# rendered by ./gradlew :composeApp:storeScreenshots. PLAY_JSON_KEY is the service
+# account's key file. See RELEASING.md.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 package_name=gc.david.dipole
 listings=androidApp/src/main/play/listings
+screenshots=composeApp/build/store-screenshots
+min_screenshots=4
+max_screenshots=8 # Play's limits for the screenshots of one device.
+# Our folder for each device, and supply's.
+declare -A supply_folder_of=(
+  [phone]=phoneScreenshots
+  [tablet-7-inch]=sevenInchScreenshots
+  [tablet-10-inch]=tenInchScreenshots
+)
 track=beta
 validate_only=false
+skip_images=false
 
 # supply reads its options from these too, so one set in the shell could change
 # what is sent.
@@ -59,6 +72,7 @@ while [[ $# -gt 0 ]]; do
       track="${2:?--track needs a track name}"
       shift
       ;;
+    --skip-images) skip_images=true ;;
     --validate-only) validate_only=true ;;
     *)
       echo "Unknown option: $1" >&2
@@ -95,6 +109,23 @@ stage_text() {
   printf '%s' "$text" >"$target"
 }
 
+# supply keeps Play's own screenshots for a device without any here, which would
+# mix old and new ones, so every device needs them. supply uploads them in the
+# order of their names, which start with their number.
+stage_screenshots() {
+  local stage="$1" language="$2" device folder pictures
+  for device in "${!supply_folder_of[@]}"; do
+    folder="$screenshots/$language/$device"
+    pictures=("$folder"/*.png)
+    [[ -f "${pictures[0]}" ]] ||
+      fail "No screenshots in $folder: run ./gradlew :composeApp:storeScreenshots"
+    ((${#pictures[@]} >= min_screenshots && ${#pictures[@]} <= max_screenshots)) ||
+      fail "${#pictures[@]} screenshots, not $min_screenshots to $max_screenshots, in $folder"
+    mkdir -p "$stage/$language/images/${supply_folder_of[$device]}"
+    cp "${pictures[@]}" "$stage/$language/images/${supply_folder_of[$device]}/"
+  done
+}
+
 stage_listing() {
   local stage="$1" folder language
   for folder in "$listings"/*/; do
@@ -106,6 +137,9 @@ stage_listing() {
     stage_text "$folder/short-description.txt" "$stage/$language/short_description.txt" 80
     stage_text "$folder/full-description.txt" "$stage/$language/full_description.txt" 4000
     stage_text "$folder/video-url.txt" "$stage/$language/video.txt" 200
+    if [[ "$skip_images" == false ]]; then
+      stage_screenshots "$stage" "$language"
+    fi
   done
 }
 
@@ -114,6 +148,12 @@ confirm_upload() {
   [[ -t 0 && -t 1 ]] || fail 'An upload has to be run in a terminal.'
   local answer
   echo "This replaces the store listing with the one for $version_name ($version_code), for every track, once the changes are published."
+  if [[ "$skip_images" == false ]]; then
+    # They come from the build folder, so they may be older than the code.
+    local oldest
+    oldest=$(find "$screenshots" -name '*.png' -printf '%T@ %p\n' | sort -n | head -1 | cut -d ' ' -f 2-)
+    echo "The oldest screenshot was rendered on $(date -r "$oldest" '+%-d %B %Y at %H:%M')."
+  fi
   read -r -p "Type the version name ($version_name) to upload: " answer
   [[ "$answer" == "$version_name" ]] || fail 'Not uploaded.'
 }
@@ -125,6 +165,11 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 stage_listing "$stage"
 [[ "$validate_only" == true ]] || confirm_upload
+
+image_arguments=(--sync_image_upload) # Screenshots Play already has are not sent again.
+if [[ "$skip_images" == true ]]; then
+  image_arguments=(--skip_upload_screenshots)
+fi
 
 # supply only sends a listing along with a release, which it looks up but does
 # not change. The flags are explicit because it also picks up any APK, bundle or
@@ -139,5 +184,5 @@ fastlane supply \
   --skip_upload_aab \
   --skip_upload_changelogs \
   --skip_upload_images \
-  --skip_upload_screenshots \
+  "${image_arguments[@]}" \
   --validate_only "$validate_only"

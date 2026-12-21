@@ -215,8 +215,9 @@ each upload; Google Play rejects a code it has already seen.
 ### Google Play listing
 
 The store texts and graphics live in `androidApp/src/main/play`. `scripts/upload_release.sh` uploads the
-release notes, and `scripts/upload_listing.sh` the texts and the video link, once the version is on
-the beta track (see [RELEASING.md](RELEASING.md)). The graphics go in by hand in Play Console:
+release notes, and `scripts/upload_listing.sh` the texts, the video link and the screenshots, once the
+version is on the beta track (see [RELEASING.md](RELEASING.md)). The icon and the feature graphic go in
+by hand in Play Console:
 
 - `listings/<language>/title.txt`, `short-description.txt` and `full-description.txt` for each
   of the 11 languages (Play's limits: 30, 80 and 4000 characters).
@@ -231,7 +232,8 @@ the beta track (see [RELEASING.md](RELEASING.md)). The graphics go in by hand in
 `./gradlew :composeApp:storeScreenshots` renders the screenshots from the real screens on the
 desktop JVM, in every language, for phones and for 7- and 10-inch tablets, into
 `composeApp/build/store-screenshots/<language>/<device>/`, named like `es-ES-phone-01-game.png`
-because Play won't take two files with the same name. The games they show are in
+because Play won't take two files with the same name. Render them again before uploading the listing,
+as the script takes them from there. The games they show are in
 `composeApp/src/jvmTest/.../screenshots/StoreScreenshotStates.kt`, checked by
 `StoreScreenshotStatesTest`. Text is drawn with the computer's default font, not Android's.
 

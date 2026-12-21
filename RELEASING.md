@@ -36,8 +36,10 @@ On `main`, with a clean working tree:
    scripts/upload_release.sh
    ```
 3. **Store listing:** once the version is on the beta track, `scripts/upload_listing.sh` uploads the title, the
-   descriptions and the video link in all 11 languages. Check them with Play first, which changes nothing there:
+   descriptions, the video link and the screenshots in all 11 languages. Render the screenshots again first, then
+   check everything with Play, which changes nothing there:
    ```bash
+   ./gradlew :composeApp:storeScreenshots
    scripts/upload_listing.sh --validate-only
    ```
    Then upload them. Only the user does this, from a terminal, and the script asks for the version name first:
@@ -45,7 +47,8 @@ On `main`, with a clean working tree:
    scripts/upload_listing.sh
    ```
    There is one listing for every track, so the user publishes it in Play Console together with the version in
-   production. New screenshots and graphics go in by hand in Play Console.
+   production. `--skip-images` leaves the screenshots out. The icon and the feature graphic go in by hand in Play
+   Console.
 4. **Test it** from open testing. The user then promotes it to production in Play Console.
 
 ## Phase 3: once it is in production

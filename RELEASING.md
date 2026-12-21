@@ -35,12 +35,20 @@ On `main`, with a clean working tree:
    ```bash
    scripts/upload_release.sh
    ```
-3. **Test it** from open testing. The user then promotes it to production in Play Console.
+3. **Store listing:** once the version is on the beta track, `scripts/upload_listing.sh` uploads the title, the
+   descriptions and the video link in all 11 languages. Check them with Play first, which changes nothing there:
+   ```bash
+   scripts/upload_listing.sh --validate-only
+   ```
+   Then upload them. Only the user does this, from a terminal, and the script asks for the version name first:
+   ```bash
+   scripts/upload_listing.sh
+   ```
+   There is one listing for every track, so the user publishes it in Play Console together with the version in
+   production. New screenshots and graphics go in by hand in Play Console.
+4. **Test it** from open testing. The user then promotes it to production in Play Console.
 
 ## Phase 3: once it is in production
-
-Do the store listing as soon as the version is in production. It is public, so before that it would describe features
-that most players don't have yet.
 
 1. **Tag** the release commit and push the tag:
    ```bash
@@ -53,16 +61,6 @@ that most players don't have yet.
    ```bash
    gh release edit v<name> --notes-file <file>
    ```
-3. **Store listing:** `scripts/upload_listing.sh` uploads the title, the descriptions and the video link in all 11
-   languages. Check them with Play first, which changes nothing there:
-   ```bash
-   scripts/upload_listing.sh --validate-only
-   ```
-   Then upload them. Only the user does this, from a terminal, and the script asks for the version name first:
-   ```bash
-   scripts/upload_listing.sh
-   ```
-   New screenshots and graphics go in by hand in Play Console.
 
 ## Building without uploading
 

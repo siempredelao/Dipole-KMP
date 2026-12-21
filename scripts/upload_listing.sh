@@ -18,25 +18,30 @@
 # limitations under the License.
 
 # Uploads the store listing to Google Play: the title, the two descriptions and
-# the video link, in every language, in one Play edit. It is public as soon as
-# Play has reviewed it, so run it once the version it describes is in
-# production: until then, Play has no such release and the upload stops. The
-# graphics go in by hand in Play Console.
+# the video link, in every language, in one Play edit. Run it once the version it
+# describes is on the beta track. There is one listing for every track: it goes
+# out when the changes are published in Play Console, together with the version.
+# The graphics go in by hand in Play Console.
 #
 #   scripts/upload_listing.sh
 #   scripts/upload_listing.sh --validate-only
+#   scripts/upload_listing.sh --track production
 #
+# --track TRACK     a track that holds the version (default: beta).
 # --validate-only   sends everything to Play to be checked, and changes nothing.
 #
-# The texts are in androidApp/src/main/play/listings/<language>, and the version
-# is the one in gradle/libs.versions.toml. PLAY_JSON_KEY is the service account's
-# key file. See RELEASING.md.
+# The track and the version change nothing: supply only sends a listing along
+# with a release, and stops with "Could not find release" if the track doesn't
+# have this version. The texts are in androidApp/src/main/play/listings/<language>,
+# and the version is the one in gradle/libs.versions.toml. PLAY_JSON_KEY is the
+# service account's key file. See RELEASING.md.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 package_name=gc.david.dipole
 listings=androidApp/src/main/play/listings
+track=beta
 validate_only=false
 
 # supply reads its options from these too, so one set in the shell could change
@@ -50,6 +55,10 @@ fail() {
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --track)
+      track="${2:?--track needs a track name}"
+      shift
+      ;;
     --validate-only) validate_only=true ;;
     *)
       echo "Unknown option: $1" >&2
@@ -104,7 +113,7 @@ stage_listing() {
 confirm_upload() {
   [[ -t 0 && -t 1 ]] || fail 'An upload has to be run in a terminal.'
   local answer
-  echo "This replaces the public store listing with the one for $version_name ($version_code)."
+  echo "This replaces the store listing with the one for $version_name ($version_code), for every track, once the changes are published."
   read -r -p "Type the version name ($version_name) to upload: " answer
   [[ "$answer" == "$version_name" ]] || fail 'Not uploaded.'
 }
@@ -124,7 +133,7 @@ fastlane supply \
   --package_name "$package_name" \
   --json_key "$PLAY_JSON_KEY" \
   --metadata_path "$stage" \
-  --track production \
+  --track "$track" \
   --version_code "$version_code" \
   --skip_upload_apk \
   --skip_upload_aab \

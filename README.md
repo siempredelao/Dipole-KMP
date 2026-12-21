@@ -215,8 +215,8 @@ each upload; Google Play rejects a code it has already seen.
 ### Google Play listing
 
 The store texts and graphics live in `androidApp/src/main/play`. `scripts/upload_release.sh` uploads the
-release notes, and `scripts/upload_listing.sh` the texts and the video link, once the version is in
-production (see [RELEASING.md](RELEASING.md)). The graphics go in by hand in Play Console:
+release notes, and `scripts/upload_listing.sh` the texts and the video link, once the version is on
+the beta track (see [RELEASING.md](RELEASING.md)). The graphics go in by hand in Play Console:
 
 - `listings/<language>/title.txt`, `short-description.txt` and `full-description.txt` for each
   of the 11 languages (Play's limits: 30, 80 and 4000 characters).

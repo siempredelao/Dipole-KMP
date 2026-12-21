@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  # To build the installers again for a tag that is already pushed.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The tag to build, such as v1.2.1'
+        required: true
 
 permissions:
   contents: write
@@ -15,7 +21,7 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists, nothing to do."
@@ -29,6 +35,8 @@ jobs:
 
   # Each installer format can only be built on its own OS, so one job per OS builds its
   # package and attaches it to the release created above.
+  # They are built without ProGuard: the release tasks shrink the app with it, and it needs the
+  # JDK's jmods, which Temurin no longer includes since JDK 24.
   installers:
     needs: release
     strategy:
@@ -36,17 +44,19 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            task: packageReleaseDeb
-            files: composeApp/build/compose/binaries/main-release/deb/*.deb
+            task: packageDeb
+            files: composeApp/build/compose/binaries/main/deb/*.deb
           - os: macos-latest
-            task: packageReleaseDmg
-            files: composeApp/build/compose/binaries/main-release/dmg/*.dmg
+            task: packageDmg
+            files: composeApp/build/compose/binaries/main/dmg/*.dmg
           - os: windows-latest
-            task: packageReleaseMsi
-            files: composeApp/build/compose/binaries/main-release/msi/*.msi
+            task: packageMsi
+            files: composeApp/build/compose/binaries/main/msi/*.msi
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -58,5 +68,5 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: gh release upload "$TAG" ${{ matrix.files }} --repo "$GITHUB_REPOSITORY" --clobber

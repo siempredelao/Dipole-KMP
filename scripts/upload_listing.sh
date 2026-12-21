@@ -36,8 +36,9 @@
 # with a release, and stops with "Could not find release" if the track doesn't
 # have this version. The texts are in androidApp/src/main/play/listings/<language>,
 # and the version is the one in gradle/libs.versions.toml. The screenshots are
-# rendered by ./gradlew :composeApp:storeScreenshots. PLAY_JSON_KEY is the service
-# account's key file. See RELEASING.md.
+# rendered by ./gradlew :composeApp:storeScreenshots, and in a terminal the script
+# offers to render them again first. PLAY_JSON_KEY is the service account's key
+# file. See RELEASING.md.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -143,17 +144,30 @@ stage_listing() {
   done
 }
 
+# In a terminal, says how old the screenshots are and offers to render them
+# again. They come from the build folder, so they may be older than the code.
+offer_to_render_screenshots() {
+  [[ -t 0 && -t 1 ]] || return 0
+  local oldest answer
+  # Not head, which would stop sort early and fail the pipe.
+  oldest=$(find "$screenshots" -name '*.png' -printf '%T@ %p\n' 2>/dev/null | sort -n | sed -n '1s/^[^ ]* //p')
+  if [[ -n "$oldest" ]]; then
+    echo "The oldest screenshot was rendered on $(date -r "$oldest" '+%-d %B %Y at %H:%M')."
+  else
+    echo 'There are no screenshots yet.'
+  fi
+  read -r -p 'Render them again first? [y/N] ' answer
+  [[ "$answer" == [yY]* ]] || return 0
+  # The task doesn't delete anything, so a screenshot no longer rendered would stay.
+  rm -rf "$screenshots"
+  ./gradlew :composeApp:storeScreenshots --quiet
+}
+
 # Stops unless someone at a terminal types the version name.
 confirm_upload() {
   [[ -t 0 && -t 1 ]] || fail 'An upload has to be run in a terminal.'
   local answer
   echo "This replaces the store listing with the one for $version_name ($version_code), for every track, once the changes are published."
-  if [[ "$skip_images" == false ]]; then
-    # They come from the build folder, so they may be older than the code.
-    local oldest
-    oldest=$(find "$screenshots" -name '*.png' -printf '%T@ %p\n' | sort -n | head -1 | cut -d ' ' -f 2-)
-    echo "The oldest screenshot was rendered on $(date -r "$oldest" '+%-d %B %Y at %H:%M')."
-  fi
   read -r -p "Type the version name ($version_name) to upload: " answer
   [[ "$answer" == "$version_name" ]] || fail 'Not uploaded.'
 }
@@ -161,6 +175,7 @@ confirm_upload() {
 read_version
 require_play_access
 [[ -z "$(git status --porcelain -- "$listings")" ]] || fail 'The listing has uncommitted changes.'
+[[ "$skip_images" == true ]] || offer_to_render_screenshots
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 stage_listing "$stage"

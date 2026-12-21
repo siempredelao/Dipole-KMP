@@ -36,10 +36,9 @@ On `main`, with a clean working tree:
    scripts/upload_release.sh
    ```
 3. **Store listing:** once the version is on the beta track, `scripts/upload_listing.sh` uploads the title, the
-   descriptions, the video link and the screenshots in all 11 languages. Render the screenshots again first, then
-   check everything with Play, which changes nothing there:
+   descriptions, the video link and the screenshots in all 11 languages. It says how old the screenshots are and
+   offers to render them again. Check everything with Play first, which changes nothing there:
    ```bash
-   ./gradlew :composeApp:storeScreenshots
    scripts/upload_listing.sh --validate-only
    ```
    Then upload them. Only the user does this, from a terminal, and the script asks for the version name first:
